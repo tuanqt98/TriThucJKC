@@ -42,7 +42,7 @@ UI-05 đã thêm 4 trường **chỉ đọc** vào `ContentView`: `process_id`, 
 | DATA-17 | P3 | **Lượt xem, bình luận, lưu bài (bookmark), "nổi bật tuần"** | Không có dữ liệu. Khung bên phải đang là "Mới được duyệt" (xếp theo thời điểm duyệt) | Bảng sự kiện xem/lưu, có chính sách riêng tư | Có cần đo lượt xem không |
 | DATA-18 | P3 | **Hỏi đáp** ("Đặt câu hỏi" trong mockup) | Chưa có module/route. UI-05 thay bằng nút "Chia sẻ kiến thức" | Module Q&A riêng | Phạm vi MVP |
 | DATA-19 | P3 | **Ảnh đại diện bài viết** | Card dùng ảnh minh họa DEMO theo công đoạn (có nhãn "Ảnh minh họa"), không phải ảnh của bài | Cho chọn ảnh bìa từ tệp đính kèm đã quét sạch | Có cần không |
-| DATA-20 | Đã triển khai | **Lọc phía server theo loại/bộ phận** | `/knowledge` và `/documents` dùng `/library`, trả một trang và facet/count theo ACL | Có loại, bộ phận, công đoạn, thẻ/thiết bị và sắp xếp; xem [ưu tiên 6–7](SEARCH_LEARNING.md) | Migration 014–015 |
+| DATA-20 | Đã triển khai | **Lọc phía server theo loại/bộ phận** | `/knowledge` và `/documents` dùng `/library`, trả một trang và facet/count theo ACL | Có loại, bộ phận, công đoạn, thẻ/thiết bị và sắp xếp; xem [ưu tiên 6–7](SEARCH_LEARNING.md); đặc tả và số đo gốc: `docs/specs/DATA-20_SERVER_SEARCH.md` | Migration 014–015 |
 | DATA-21 | P2 | **Index cho tìm kiếm** | Tìm không dấu và tìm trong nội dung đang quét tuần tự (biểu thức trong câu truy vấn); ổn ở quy mô DEMO / vài nghìn bài | Migration 008: hàm `IMMUTABLE` chuẩn hóa + index GIN `pg_trgm` trên tiêu đề và nội dung phiên bản; cập nhật readiness check (`main.py` đang đòi đúng `007`), `database_drill.py`, `migration_cycle.py`, runbook | Khi nào cần (ngưỡng số bài) |
 
 ## Bổ sung từ UI-05B (Chi tiết bài tri thức, đề xuất)
