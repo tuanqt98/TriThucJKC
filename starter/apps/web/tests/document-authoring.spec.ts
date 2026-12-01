@@ -99,7 +99,7 @@ test("Tài liệu: phân loại, ngày hiệu lực, thứ tự, ảnh và lịc
       .setInputFiles("public/images/login-approved/logo.jpg");
     await expect(
       editor.getByLabel("Mục hiển thị của logo.jpg", { exact: true }),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 20000 }); // Original + normalized bytes are both scanned before upload completes.
     await expect(
       editor.getByLabel("Tải tệp tài liệu", { exact: true }),
     ).toBeEnabled();
