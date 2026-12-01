@@ -748,6 +748,7 @@ function UserEditor({
           Phòng ban
           <select
             name="department_id"
+            aria-label="Phòng ban"
             required
             defaultValue={row?.department_id || ""}
           >
@@ -766,7 +767,11 @@ function UserEditor({
           <>
             <label>
               Trạng thái
-              <select name="is_active" defaultValue={String(row.is_active)}>
+              <select
+                name="is_active"
+                aria-label="Trạng thái"
+                defaultValue={String(row.is_active)}
+              >
                 <option value="true">Hoạt động</option>
                 <option value="false">Khóa tài khoản</option>
               </select>
@@ -903,6 +908,7 @@ function DepartmentEditor({
           Mã phòng ban
           <input
             name="code"
+            aria-label="Mã phòng ban"
             required
             minLength={2}
             maxLength={30}
@@ -916,7 +922,11 @@ function DepartmentEditor({
         </label>
         <label>
           Trực thuộc
-          <select name="parent_id" defaultValue={row?.parent_id || ""}>
+          <select
+            name="parent_id"
+            aria-label="Trực thuộc"
+            defaultValue={row?.parent_id || ""}
+          >
             <option value="">Không có — phòng ban cấp gốc</option>
             {possibleParents.map((d) => (
               <option key={d.id} value={d.id}>
@@ -927,7 +937,11 @@ function DepartmentEditor({
         </label>
         <label>
           Trạng thái
-          <select name="active" defaultValue={String(row?.active ?? true)}>
+          <select
+            name="active"
+            aria-label="Trạng thái phòng ban"
+            defaultValue={String(row?.active ?? true)}
+          >
             <option value="true">Hoạt động</option>
             <option value="false">Ngừng hoạt động</option>
           </select>
