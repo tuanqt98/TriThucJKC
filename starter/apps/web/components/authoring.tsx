@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
@@ -37,6 +37,8 @@ const states: Record<string, string> = {
 
 export function Authoring() {
   const router = useRouter();
+  const params = useSearchParams();
+  const target = params.get("id");
   const [user, setUser] = useState<User | null>(null);
   const [rows, setRows] = useState<Version[]>([]);
   const [selected, setSelected] = useState<Version | null>(null);
@@ -59,13 +61,14 @@ export function Authoring() {
     ]);
     setUser(me);
     setRows(items);
-    const target = new URLSearchParams(window.location.search).get("id");
     if (target)
-      setSelected(
-        (current) => current || items.find((v) => v.id === target) || null,
+      setSelected((current) =>
+        current?.id === target
+          ? current
+          : items.find((v) => v.id === target) || null,
       );
     setProcesses(stages);
-  }, []);
+  }, [target]);
   useEffect(() => {
     Promise.resolve()
       .then(load)

@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const evidence = process.env.UI_EVIDENCE_DIR || "../../../docs/reports/sprint1";
+test.use({ actionTimeout: 10000 });
 async function login(page: Page, username: string) {
   await page.goto("/login");
   await page.getByLabel("Tên đăng nhập", { exact: true }).fill(username);
