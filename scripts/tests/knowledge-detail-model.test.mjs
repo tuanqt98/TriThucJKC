@@ -44,7 +44,7 @@ test('Ẩn mã kỹ thuật S1-<uuid>, giữ mã nghiệp vụ', () => {
 
 test('Hướng dẫn giữ thứ tự đã lưu và đặt ảnh sạch vào mục, không lặp ảnh tham chiếu', () => {
   const files = [{...file('a','anh.jpg'),section_key:'Z. Kết quả'}, {...file('b','loi.jpg','image/jpeg','PENDING'),section_key:'A. Bước'}];
-  const sections = articleSections({'A. Bước':'x','Z. Kết quả':'Ảnh: anh.jpg'}, files, ['Z. Kết quả','A. Bước']);
+  const sections = articleSections({'A. Bước':'x\nẢnh: anh.jpg','Z. Kết quả':'Ảnh: anh.jpg'}, files, ['Z. Kết quả','A. Bước']);
   assert.deepEqual(sections.map(s=>s.title),['Z. Kết quả','A. Bước']);
   assert.equal(sections[0].blocks.filter(b=>b.type==='image').length,1);
   assert.equal(sections[1].blocks.filter(b=>b.type==='image').length,0);

@@ -66,9 +66,14 @@ export function articleSections(
       for (const line of text.replace(/\r\n?/g, "\n").split("\n")) {
         const value = line.trim();
         if (!value) continue;
-        const image = images.get(
+        const referenced = images.get(
           value.replace(IMAGE_REF, "").trim().toLowerCase(),
         );
+        const image =
+          referenced &&
+          (!referenced.section_key || referenced.section_key === sourceKey)
+            ? referenced
+            : undefined;
         const kind = BULLET.test(value)
           ? "ul"
           : NUMBERED.test(value)
