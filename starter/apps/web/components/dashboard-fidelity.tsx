@@ -414,8 +414,7 @@ export function DashboardFidelity({
               </p>
             )}
             <p className={styles.feedNote}>
-              Hoạt động gần đây và thông báo sẽ hiển thị khi có nguồn dữ liệu
-              được kết nối.
+              Mở chuông thông báo để xem nhiệm vụ mới, kết quả duyệt và nhắc hạn.
             </p>
           </section>
         </div>

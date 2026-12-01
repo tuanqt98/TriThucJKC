@@ -43,6 +43,7 @@ def provision(conn, username, password):
             )
         )
     conn.execute(sql.SQL("GRANT SELECT(id,question_id,answer_text) ON quiz_options TO {}").format(sql.Identifier(username)))
+    conn.execute(sql.SQL("GRANT SELECT,UPDATE(read_at) ON notifications TO {}").format(sql.Identifier(username)))
     conn.execute(sql.SQL("GRANT UPDATE(password_hash,must_change_password,token_version) ON users TO {}").format(sql.Identifier(username)))
     for signature in [
         "jkc_user()",
@@ -66,6 +67,8 @@ def provision(conn, username, password):
         "jkc_course_workflow(text,jsonb,text)",
         "jkc_training_status(uuid)",
         "jkc_training_progress()",
+        "jkc_notification_visible(text,uuid,text)",
+        "jkc_refresh_due_notifications()",
     ]:
         conn.execute(sql.SQL("REVOKE ALL ON FUNCTION {} FROM PUBLIC").format(sql.SQL(signature)))
         conn.execute(sql.SQL("GRANT EXECUTE ON FUNCTION {} TO {}").format(sql.SQL(signature), sql.Identifier(username)))

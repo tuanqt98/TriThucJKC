@@ -1,9 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useState, type ReactNode, type FormEvent } from "react";
+import { useRef, useState, type ReactNode, type FormEvent } from "react";
 import { Icon } from "./icon";
 import type { User } from "./api";
 import styles from "./app-frame.module.css";
+import {
+  useNotifications,
+  NotificationBadge,
+  NotificationPanel,
+} from "./notification-center";
 
 export function Bell() {
   return (
@@ -51,6 +56,10 @@ export function AppFrame({
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [notifications, setNotifications] = useState(false);
+  const inbox = useNotifications(user, notifications);
+  const notificationTrigger = useRef<HTMLButtonElement>(null);
+  const [notificationAnchor, setNotificationAnchor] =
+    useState<HTMLButtonElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const head = !!user?.roles.some(
     (r) => r.code === "DEPARTMENT_HEAD" && r.scope_department_id,
@@ -76,7 +85,15 @@ export function AppFrame({
               other.startsWith(href + "/") &&
               path.startsWith(other),
           ));
-  const toggleNotice = () => setNotifications((v) => !v);
+  const toggleNotice = (event: React.MouseEvent<HTMLButtonElement>) => {
+    notificationTrigger.current = event.currentTarget;
+    setNotificationAnchor(event.currentTarget);
+    setNotifications((v) => !v);
+  };
+  const closeNotice = () => {
+    setNotifications(false);
+    notificationTrigger.current?.focus();
+  };
   return (
     <div className={`${styles.frame} ${collapsed ? styles.collapsed : ""}`}>
       <a className="skip" href="#main">
@@ -193,12 +210,14 @@ export function AppFrame({
           </form>
           <button
             className={styles.bell}
-            aria-label="Thông báo"
+            aria-label={`Thông báo${inbox.feed.unread_count ? ` (${inbox.feed.unread_count} chưa đọc)` : ""}`}
+            disabled={!user || user.must_change_password}
             aria-expanded={notifications}
             aria-controls="notification-panel"
             onClick={toggleNotice}
           >
             <Bell />
+            <NotificationBadge count={inbox.feed.unread_count} />
           </button>
           <Link href="/account" className={styles.user}>
             <span className={styles.avatar}>
@@ -241,29 +260,13 @@ export function AppFrame({
             ))}
           </nav>
         )}
-        {notifications && (
-          <section
-            id="notification-panel"
-            className={styles.notifications}
-            aria-label="Thông báo hệ thống"
-          >
-            <div>
-              <h2>Thông báo</h2>
-              <button
-                aria-label="Đóng thông báo"
-                onClick={() => setNotifications(false)}
-              >
-                ×
-              </button>
-            </div>
-            <p>
-              Luồng thông báo chưa được kết nối. Xem nhiệm vụ đọc và học tập của
-              bạn tại Trang chủ.
-            </p>
-            <Link href="/" onClick={() => setNotifications(false)}>
-              Xem việc cần làm →
-            </Link>
-          </section>
+        {notifications && user && (
+          <NotificationPanel
+            user={user}
+            inbox={inbox}
+            onClose={closeNotice}
+            anchor={notificationAnchor}
+          />
         )}
         {children}
       </div>
@@ -283,12 +286,14 @@ export function AppFrame({
           </Link>
         ))}
         <button
-          aria-label="Thông báo"
+          aria-label={`Thông báo${inbox.feed.unread_count ? ` (${inbox.feed.unread_count} chưa đọc)` : ""}`}
+          disabled={!user || user.must_change_password}
           aria-expanded={notifications}
           aria-controls="notification-panel"
           onClick={toggleNotice}
         >
           <Bell />
+          <NotificationBadge count={inbox.feed.unread_count} />
           <span>Thông báo</span>
         </button>
         <Link
