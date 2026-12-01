@@ -175,14 +175,16 @@ test("Tài liệu: phân loại, ngày hiệu lực, thứ tự, ảnh và lịc
   row = await write(page, "/workspace/contents/approve", input(row));
   await login(page, fixtures[info.project.name].username);
   await page.goto(`/documents/${row.id}`);
-  await page
-    .getByRole("tab", { name: "Lịch sử phiên bản", exact: true })
-    .click();
+  if (info.project.name === "mobile")
+    await page
+      .getByRole("tab", { name: "Lịch sử phiên bản", exact: true })
+      .click();
   await expect(
     page.getByText("DEMO · Sửa lần hai", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Xem v1", exact: true }).click();
-  await page.getByRole("tab", { name: "Nội dung", exact: true }).click();
+  if (info.project.name === "mobile")
+    await page.getByRole("tab", { name: "Nội dung", exact: true }).click();
   await expect(
     page.getByText("Đang xem bản lưu trữ.", { exact: false }),
   ).toBeVisible();
@@ -211,6 +213,7 @@ test("Tài liệu: phân loại, ngày hiệu lực, thứ tự, ảnh và lịc
 test("Bản nháp tri thức: xóa tệp và giữ nội dung đang soạn", async ({
   page,
 }, info) => {
+  test.skip(!process.env.UI_UAT_FIXTURES, "Cần staging với ClamAV thật.");
   await login(page, "employee");
   const row: Version = await write(page, "/workspace/contents", {
     kind: "ARTICLE",
@@ -237,7 +240,8 @@ test("Bản nháp tri thức: xóa tệp và giữ nội dung đang soạn", asy
   expect(uploaded.status()).toBe(201);
   const file = await uploaded.json();
   await page.goto(`/knowledge/new?id=${row.id}`);
-  await page.getByRole("tab", { name: /Đính kèm/ }).click();
+  if (info.project.name === "mobile")
+    await page.getByRole("tab", { name: /Đính kèm/ }).click();
   await page
     .getByRole("button", { name: "Xóa tệp remove-demo.jpg", exact: true })
     .click();
