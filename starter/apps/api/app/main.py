@@ -17,6 +17,8 @@ from app.notifications import router as notifications_router
 from app.administration import router as administration_router
 from app.document_versions import router as document_versions_router
 from app.draft_files import router as draft_files_router
+from app.incident_guides import router as incident_guides_router
+from app.reports import router as reports_router
 from app.config import settings
 from app.db import DB
 from app.schemas import ErrorResponse, Health
@@ -93,7 +95,7 @@ def create_app():
     @app.get("/api/v1/health/ready", response_model=Health, tags=["System"])
     def ready(conn=DB):
         row = conn.execute("SELECT version_num FROM alembic_version").fetchone()
-        if not row or row["version_num"] != "011":
+        if not row or row["version_num"] != "013":
             raise HTTPException(503, {"code": "NOT_READY", "message": "Database chưa được migration."})
         if settings().require_runtime_role:
             role = conn.execute(
@@ -124,6 +126,8 @@ def create_app():
     app.include_router(administration_router)
     app.include_router(document_versions_router)
     app.include_router(draft_files_router)
+    app.include_router(incident_guides_router)
+    app.include_router(reports_router)
     # Explicit cookie security in generated contract (dependencies perform actual checks).
     original = app.openapi
 

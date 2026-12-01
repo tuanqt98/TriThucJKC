@@ -1,8 +1,8 @@
 "use client";
 // UI-06 · Chi tiết sự cố & giải pháp (/incidents/[id]), mockup 05.
 // Data: the approved INCIDENT_GUIDE content (GET /incidents/{id}, ACL/RLS-checked; else 404), its attachments
-// and approved guides of the same process. Incident records (severity, field verification, recurrences) live in
-// /workspace/incidents and are not linked to guides yet (REPORT GAP), so they are never invented here.
+// and approved guides of the same process. The protected source endpoint links verified incident records
+// and recurrence counts where a provenance link exists; older guides keep an explicit missing-source state.
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -15,6 +15,7 @@ import {
 } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
+import { IncidentGuideSource } from "./incident-guide-links";
 import {
   fileKind,
   formatBytes,
@@ -294,7 +295,9 @@ export function IncidentDetail() {
     } catch {}
   }
 
-  const sections = guide ? articleSections(guide.body, files || []) : [];
+  const sections = guide
+    ? articleSections(guide.body, files || [], guide.section_order)
+    : [];
   const expanded = open ?? defaultOpen(sections);
   const images = splitImages(files || [], sections);
   const strip = [images.cover, ...images.gallery].filter(
@@ -522,17 +525,8 @@ export function IncidentDetail() {
                       <dd>{day(guide.approved_at)}</dd>
                     </div>
                   )}
-                  <div>
-                    <dt>Xác minh hiện trường</dt>
-                    <dd className={styles.neutralText}>Chưa liên kết hồ sơ</dd>
-                  </div>
                 </dl>
-                <p className={styles.muted}>
-                  Nội dung đã được trưởng bộ phận duyệt để tra cứu. Hướng dẫn
-                  này chưa liên kết với hồ sơ sự cố, nên chưa có người xác minh,
-                  thời gian xác minh hay nguyên nhân đã xác minh tại hiện
-                  trường.
-                </p>
+                <IncidentGuideSource key={guide.id} contentId={guide.id} />
               </section>
 
               <section
@@ -544,7 +538,8 @@ export function IncidentDetail() {
                   Tái diễn
                 </h2>
                 <p className={styles.muted}>
-                  Chưa có dữ liệu tái diễn liên kết với hướng dẫn này.
+                  Mở hồ sơ nguồn ở trên để xem các lần tái diễn hoặc bổ sung ghi
+                  nhận mới.
                 </p>
                 {user?.department_id ? (
                   <Link className={styles.action} href="/incidents/manage">

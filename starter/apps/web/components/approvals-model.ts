@@ -34,12 +34,13 @@ export type HistoryRow = {
   status: string;
   requested_at: string;
 };
-export type Kind = "ARTICLE" | "DOCUMENT";
+export type Kind = "ARTICLE" | "DOCUMENT" | "INCIDENT_GUIDE";
 export type Decision = "approve" | "request-changes" | "reject";
 
 export const kindLabel: Record<string, string> = {
   ARTICLE: "Tri thức",
   DOCUMENT: "Tài liệu",
+  INCIDENT_GUIDE: "Hướng dẫn sự cố",
 };
 export const decisionLabel: Record<Decision, string> = {
   approve: "Phê duyệt",

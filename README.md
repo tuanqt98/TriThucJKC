@@ -10,6 +10,8 @@ Trang `/admin/users` dành cho TECH_ADMIN đã có quản lý tài khoản, phò
 
 Tài liệu trong `/workspace` hỗ trợ phân loại, ngày hiệu lực, ghi chú thay đổi, sắp xếp mục và ảnh theo mục. `/documents` lọc theo loại/hiệu lực và xem lại phiên bản đã ban hành. Tác giả được xóa tệp trong bản nháp tài liệu/bài viết. Cần migration `011` và provision lại runtime; xem [biên soạn và lịch sử tài liệu](docs/DOCUMENT_AUTHORING.md).
 
+Hồ sơ sự cố đã nối giải pháp được xác minh → bản nháp hướng dẫn → trưởng bộ phận duyệt → thư viện `/incidents`, giữ nguồn gốc và số lần tái diễn. `/reports` có báo cáo đọc, học/thi, giờ chờ duyệt và sự cố tái diễn; lọc theo phạm vi quản lý và xuất Excel. Cần migration `012`–`013` và provision lại runtime; xem [luồng sử dụng và cách tính báo cáo](docs/INCIDENT_REPORTING.md).
+
 ## Thông báo và nhắc hạn
 
 Đã có chuông thông báo giao đọc/giao học, yêu cầu và kết quả duyệt; lọc chưa đọc và đánh dấu đã đọc. Service `notifications` trong Compose nhắc trước hạn 24 giờ và khi quá hạn, quét mỗi 5 phút. Chỉ thông báo trong website, chưa email/push. Cần migration `009` và provision lại runtime. Xem [hành vi, API và vận hành](docs/NOTIFICATIONS.md).
@@ -30,7 +32,7 @@ docker compose --project-name jkc-staging --env-file deploy/.env -f deploy/compo
 
 Seed tạo `employee`, `head`, `other`, `admin`, mật khẩu từ DEMO_PASSWORD. Không tự seed mỗi lần API khởi động. **G-2:** mọi seed DEMO/UAT (`app.seed`, `app.seed_uat`, `app.seed_incident_guides`) qua `app/demo_guard.py` từ chối khi `APP_ENV` không thuộc development/test/staging, khi DB được đánh dấu `jkc.environment=production`, hoặc khi DB có tài khoản ngoài namespace DEMO/`uat_`. Service seed kế thừa `APP_ENV` của triển khai, không ép development. Seed idempotent, không đổi mật khẩu đã có, không dùng tài khoản này cho nhân viên thật.
 
-DB/API/scanner không publish cổng. Chỉ Caddy bind loopback, admin API Caddy bị tắt. Migrate dùng `jkc_owner`, API chỉ dùng `jkc_runtime` không owner/superuser/BYPASSRLS. Readiness kiểm tra migration 011, runtime role, storage có thể ghi và chữ ký ClamAV không quá 7 ngày. API/web chạy non-root, read-only root filesystem.
+DB/API/scanner không publish cổng. Chỉ Caddy bind loopback, admin API Caddy bị tắt. Migrate dùng `jkc_owner`, API chỉ dùng `jkc_runtime` không owner/superuser/BYPASSRLS. Readiness kiểm tra migration 013, runtime role, storage có thể ghi và chữ ký ClamAV không quá 7 ngày. API/web chạy non-root, read-only root filesystem.
 
 Lấy **public CA certificate**, không xuất private key:
 

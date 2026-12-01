@@ -1,7 +1,7 @@
 """UI-06 DEMO fixtures: approved incident solution guides (kind INCIDENT_GUIDE) for review and E2E tests.
 
-The authoring workflow (jkc_content_workflow) only creates DOCUMENT/ARTICLE, so INCIDENT_GUIDE content can
-only come from seed data today (the base seed does the same). Two steps keep files on the real path:
+Legacy fixture helper; real guides can now be drafted from verified solutions through the protected
+incident-guide workflow. These fixtures remain unlinked DEMO examples. Two steps keep files on the real path:
 
     python -m app.seed_incident_guides draft            -> DRAFT versions, prints JSON ids
     (author uploads attachments through POST /content-versions/{id}/attachments: scan + normalisation)

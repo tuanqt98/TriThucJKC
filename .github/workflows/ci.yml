@@ -170,6 +170,7 @@ jobs:
           path: |
             docs/reports/sprint1/*.json
             docs/reports/sprint1/**/*.png
+            docs/reports/sprint1/**/*.xlsx
             starter/apps/web/playwright-report
       - name: Remove only ephemeral CI stacks
         if: always()

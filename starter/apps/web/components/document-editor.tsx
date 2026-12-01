@@ -13,6 +13,7 @@ export type DocumentDraft = {
   body: Record<string, unknown>;
   status: string;
   can_edit: boolean;
+  kind?: string;
   process_id?: string | null;
   category_id?: string | null;
   effective_at?: string | null;
@@ -207,42 +208,46 @@ export function DocumentEditor({
             }}
           />
         </label>
-        <div className={styles.metadata}>
-          <label>
-            Loại tài liệu
-            <select
-              aria-label="Loại tài liệu"
-              value={category}
-              onChange={(e) => {
-                setCategory(e.target.value);
-                setDirty(true);
-              }}
-            >
-              <option value="">Chưa phân loại</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Ngày hiệu lực (giờ Việt Nam)
-            <input
-              aria-label="Ngày hiệu lực"
-              type="date"
-              value={effective}
-              onChange={(e) => {
-                setEffective(e.target.value);
-                setDirty(true);
-              }}
-            />
-          </label>
-        </div>
-        <p className={styles.hint}>
-          Để trống ngày hiệu lực để dùng thời điểm ban hành. Tài liệu sắp hiệu
-          lực chưa được xác nhận đã đọc.
-        </p>
+        {doc.kind !== "INCIDENT_GUIDE" && (
+          <>
+            <div className={styles.metadata}>
+              <label>
+                Loại tài liệu
+                <select
+                  aria-label="Loại tài liệu"
+                  value={category}
+                  onChange={(e) => {
+                    setCategory(e.target.value);
+                    setDirty(true);
+                  }}
+                >
+                  <option value="">Chưa phân loại</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Ngày hiệu lực (giờ Việt Nam)
+                <input
+                  aria-label="Ngày hiệu lực"
+                  type="date"
+                  value={effective}
+                  onChange={(e) => {
+                    setEffective(e.target.value);
+                    setDirty(true);
+                  }}
+                />
+              </label>
+            </div>
+            <p className={styles.hint}>
+              Để trống ngày hiệu lực để dùng thời điểm ban hành. Tài liệu sắp
+              hiệu lực chưa được xác nhận đã đọc.
+            </p>
+          </>
+        )}
         <label>
           Tóm tắt thay đổi
           <textarea

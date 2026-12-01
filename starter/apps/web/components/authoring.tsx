@@ -7,6 +7,7 @@ import { api, ApiError, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
 import { ReadingManager } from "./reading-manager";
 import { DocumentEditor } from "./document-editor";
+import { IncidentGuideSource } from "./incident-guide-links";
 
 type Version = {
   id: string;
@@ -58,6 +59,11 @@ export function Authoring() {
     ]);
     setUser(me);
     setRows(items);
+    const target = new URLSearchParams(window.location.search).get("id");
+    if (target)
+      setSelected(
+        (current) => current || items.find((v) => v.id === target) || null,
+      );
     setProcesses(stages);
   }, []);
   useEffect(() => {
@@ -238,8 +244,12 @@ export function Authoring() {
             >
               <strong>{v.title}</strong>
               <span>
-                {v.kind === "DOCUMENT" ? "Nội quy" : "Tri thức"} · v
-                {v.version_number} · {states[v.status] || v.status}
+                {v.kind === "DOCUMENT"
+                  ? "Nội quy"
+                  : v.kind === "INCIDENT_GUIDE"
+                    ? "Hướng dẫn sự cố"
+                    : "Tri thức"}{" "}
+                · v{v.version_number} · {states[v.status] || v.status}
               </span>
             </button>
           ))}
@@ -255,7 +265,11 @@ export function Authoring() {
             {selected.remark && (
               <p className="notice">Phản hồi: {selected.remark}</p>
             )}
-            {selected.kind === "DOCUMENT" ? (
+            {selected.kind === "INCIDENT_GUIDE" && (
+              <IncidentGuideSource key={selected.id} contentId={selected.id} />
+            )}
+            {selected.kind === "DOCUMENT" ||
+            selected.kind === "INCIDENT_GUIDE" ? (
               <DocumentEditor
                 key={`${selected.version_id}-${selected.revision}`}
                 doc={selected}

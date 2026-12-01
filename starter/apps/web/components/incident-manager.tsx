@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { useManagement } from "./use-management";
+import { IncidentGuideLinks } from "./incident-guide-links";
 type Solution = {
   proposed_by: string;
   id: string;
@@ -37,7 +38,11 @@ export function IncidentManager() {
     [],
   );
   const [processError, setProcessError] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(() =>
+    typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("id"),
+  );
   const [query, setQuery] = useState("");
   const item = m.rows.find((r) => r.id === selected);
   useEffect(() => {
@@ -209,6 +214,7 @@ export function IncidentManager() {
                 </details>
               )}
             <h3>Nguyên nhân, phương án và kết quả</h3>
+            {m.user && <IncidentGuideLinks incident={item} user={m.user} />}
             {!item.solutions.length && <p>Chưa có phương án.</p>}
             {item.solutions.map((s) => (
               <article className="version-choice" key={s.id}>

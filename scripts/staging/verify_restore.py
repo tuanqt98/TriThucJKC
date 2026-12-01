@@ -41,6 +41,7 @@ TABLES = [
     "content_tags",
     "incidents",
     "incident_solutions",
+    "incident_guide_links",
     "incident_occurrences",
     "login_limits",
     "password_resets",

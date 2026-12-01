@@ -42,6 +42,15 @@ test('Ẩn mã kỹ thuật S1-<uuid>, giữ mã nghiệp vụ', () => {
   assert.equal(businessCode(null), '');
 });
 
+test('Hướng dẫn giữ thứ tự đã lưu và đặt ảnh sạch vào mục, không lặp ảnh tham chiếu', () => {
+  const files = [{...file('a','anh.jpg'),section_key:'Z. Kết quả'}, {...file('b','loi.jpg','image/jpeg','PENDING'),section_key:'A. Bước'}];
+  const sections = articleSections({'A. Bước':'x','Z. Kết quả':'Ảnh: anh.jpg'}, files, ['Z. Kết quả','A. Bước']);
+  assert.deepEqual(sections.map(s=>s.title),['Z. Kết quả','A. Bước']);
+  assert.equal(sections[0].blocks.filter(b=>b.type==='image').length,1);
+  assert.equal(sections[1].blocks.filter(b=>b.type==='image').length,0);
+  assert.equal(splitImages(files,sections).cover,null);
+});
+
 test('Cùng công đoạn bỏ bài hiện tại, tối đa 3 bài', () => {
   const items = ['x', 'cur', 'y', 'z', 'w'].map((id) => ({ id }));
   assert.deepEqual(relatedArticles(items, 'cur').map((i) => i.id), ['x', 'y', 'z']);

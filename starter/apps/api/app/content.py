@@ -182,7 +182,7 @@ def approvals(user=Depends(current_user), conn=DB):
         FROM approvals a JOIN content_versions v ON v.id=a.version_id JOIN contents c ON c.id=v.content_id
         JOIN users u ON u.id=c.creator_id WHERE a.assigned_department_id=ANY(%(scopes)s::uuid[])
         AND (a.assigned_user_id IS NULL OR a.assigned_user_id=%(user)s)
-        AND c.creator_id<>%(user)s AND c.kind='ARTICLE' AND """
+        AND c.creator_id<>%(user)s AND c.kind IN ('ARTICLE','INCIDENT_GUIDE') AND """
         + READ_ACL
         + """ ORDER BY a.requested_at DESC""",
         {**acl_params(user), "scopes": scopes},

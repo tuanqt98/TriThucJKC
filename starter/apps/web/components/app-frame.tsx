@@ -38,6 +38,7 @@ const links = [
   ["/incidents/manage", "Hồ sơ / tái diễn", "incident"],
   ["/learning/manage", "Quản lý đào tạo", "learning"],
   ["/admin/users", "Quản trị nhân sự", "team"],
+  ["/reports", "Báo cáo quản lý", "approval"],
 ];
 export function AppFrame({
   user,
@@ -71,6 +72,9 @@ export function AppFrame({
           (href !== "/admin/users" ||
             user.roles.some((r) => r.code === "TECH_ADMIN")) &&
           (href !== "/approvals" || head) &&
+          (href !== "/reports" ||
+            head ||
+            user.roles.some((r) => r.code === "HR")) &&
           (!["/workspace", "/incidents/manage", "/learning/manage"].includes(
             href,
           ) ||

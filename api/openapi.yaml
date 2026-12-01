@@ -4853,7 +4853,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Catalog'
+                $ref: '#/components/schemas/app__administration__Catalog'
         '400':
           description: Bad Request
           content:
@@ -5535,6 +5535,584 @@ paths:
           description: Service Unavailable
       security:
       - sessionCookie: []
+  /api/v1/workspace/incidents/guides:
+    post:
+      tags:
+      - Incident guides
+      summary: Create
+      operationId: create_api_v1_workspace_incidents_guides_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GuideInput'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResult'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+  /api/v1/workspace/incidents/{id}/guides:
+    get:
+      tags:
+      - Incident guides
+      summary: Links
+      operationId: links_api_v1_workspace_incidents__id__guides_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GuideLink'
+                title: Response Links Api V1 Workspace Incidents  Id  Guides Get
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/incident-guides/{id}/source:
+    get:
+      tags:
+      - Incident guides
+      summary: Source
+      operationId: source_api_v1_incident_guides__id__source_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuideSource'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/reports/catalog:
+    get:
+      tags:
+      - Management reports
+      summary: Catalog
+      operationId: catalog_api_v1_reports_catalog_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/app__reports__Catalog'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+  /api/v1/reports/{kind}:
+    get:
+      tags:
+      - Management reports
+      summary: Report
+      operationId: report_api_v1_reports__kind__get
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          enum:
+          - reading
+          - training
+          - approvals
+          - incidents
+          type: string
+          title: Kind
+      - name: departmentId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Departmentid
+      - name: since
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Since
+      - name: until
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Until
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 30
+          default: ''
+          title: Status
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+          default: ''
+          title: Q
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100000
+          minimum: 1
+          default: 1
+          title: Page
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 25
+          title: Pagesize
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportPage'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/reports/{kind}/export:
+    get:
+      tags:
+      - Management reports
+      summary: Export
+      operationId: export_api_v1_reports__kind__export_get
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          enum:
+          - reading
+          - training
+          - approvals
+          - incidents
+          type: string
+          title: Kind
+      - name: departmentId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Departmentid
+      - name: since
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Since
+      - name: until
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Until
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 30
+          default: ''
+          title: Status
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+          default: ''
+          title: Q
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {}
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
 components:
   schemas:
     AcknowledgeInput:
@@ -5961,23 +6539,23 @@ components:
       required:
       - file
       title: Body_upload_api_v1_content_versions__id__attachments_post
-    Catalog:
+    Column:
       properties:
-        departments:
-          items:
-            $ref: '#/components/schemas/Department'
-          type: array
-          title: Departments
-        roles:
-          items:
-            $ref: '#/components/schemas/AdminRole'
-          type: array
-          title: Roles
+        key:
+          type: string
+          title: Key
+        label:
+          type: string
+          title: Label
+        type:
+          type: string
+          title: Type
       type: object
       required:
-      - departments
-      - roles
-      title: Catalog
+      - key
+      - label
+      - type
+      title: Column
     ContentPage:
       properties:
         items:
@@ -6561,53 +7139,6 @@ components:
       required:
       - expectedVersion
       title: DecisionInput
-    Department:
-      properties:
-        id:
-          type: string
-          format: uuid
-          title: Id
-        code:
-          type: string
-          title: Code
-        name:
-          type: string
-          title: Name
-        parent_id:
-          anyOf:
-          - type: string
-            format: uuid
-          - type: 'null'
-          title: Parent Id
-        parent_name:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Parent Name
-        active:
-          type: boolean
-          title: Active
-        revision:
-          type: integer
-          title: Revision
-        member_count:
-          type: integer
-          title: Member Count
-        active_member_count:
-          type: integer
-          title: Active Member Count
-      type: object
-      required:
-      - id
-      - code
-      - name
-      - parent_id
-      - parent_name
-      - active
-      - revision
-      - member_count
-      - active_member_count
-      title: Department
     DepartmentSaved:
       properties:
         message:
@@ -6688,6 +7219,110 @@ components:
       required:
       - error
       title: ErrorResponse
+    GuideInput:
+      properties:
+        incident_id:
+          type: string
+          format: uuid
+          title: Incident Id
+        solution_id:
+          type: string
+          format: uuid
+          title: Solution Id
+        incident_revision:
+          type: integer
+          minimum: 1.0
+          title: Incident Revision
+        solution_revision:
+          type: integer
+          minimum: 1.0
+          title: Solution Revision
+      additionalProperties: false
+      type: object
+      required:
+      - incident_id
+      - solution_id
+      - incident_revision
+      - solution_revision
+      title: GuideInput
+    GuideLink:
+      properties:
+        solution_id:
+          type: string
+          format: uuid
+          title: Solution Id
+        content_id:
+          type: string
+          format: uuid
+          title: Content Id
+        version_id:
+          type: string
+          format: uuid
+          title: Version Id
+        version_number:
+          type: integer
+          title: Version Number
+        title:
+          type: string
+          title: Title
+        status:
+          type: string
+          title: Status
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - solution_id
+      - content_id
+      - version_id
+      - version_number
+      - title
+      - status
+      - created_at
+      title: GuideLink
+    GuideSource:
+      properties:
+        incident_id:
+          type: string
+          format: uuid
+          title: Incident Id
+        incident_code:
+          type: string
+          title: Incident Code
+        incident_title:
+          type: string
+          title: Incident Title
+        solution_id:
+          type: string
+          format: uuid
+          title: Solution Id
+        verified_at:
+          type: string
+          format: date-time
+          title: Verified At
+        verified_by:
+          type: string
+          title: Verified By
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        recurrences:
+          type: integer
+          title: Recurrences
+      type: object
+      required:
+      - incident_id
+      - incident_code
+      - incident_title
+      - solution_id
+      - verified_at
+      - verified_by
+      - created_at
+      - recurrences
+      title: GuideSource
     Health:
       properties:
         status:
@@ -7496,6 +8131,70 @@ components:
       - acknowledged_at
       - is_current
       title: ReadingTask
+    ReportPage:
+      properties:
+        kind:
+          type: string
+          enum:
+          - reading
+          - training
+          - approvals
+          - incidents
+          title: Kind
+        items:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        pageSize:
+          type: integer
+          title: Pagesize
+        columns:
+          items:
+            $ref: '#/components/schemas/Column'
+          type: array
+          title: Columns
+        summary:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Summary
+        generated_at:
+          type: string
+          format: date-time
+          title: Generated At
+        since:
+          type: string
+          format: date
+          title: Since
+        until:
+          type: string
+          format: date
+          title: Until
+        note:
+          type: string
+          title: Note
+      type: object
+      required:
+      - kind
+      - items
+      - total
+      - page
+      - pageSize
+      - columns
+      - summary
+      - generated_at
+      - since
+      - until
+      - note
+      title: ReportPage
     ResetInput:
       properties:
         token:
@@ -7973,6 +8672,101 @@ components:
       - revision
       - status
       title: VersionResult
+    app__administration__Catalog:
+      properties:
+        departments:
+          items:
+            $ref: '#/components/schemas/app__administration__Department'
+          type: array
+          title: Departments
+        roles:
+          items:
+            $ref: '#/components/schemas/AdminRole'
+          type: array
+          title: Roles
+      type: object
+      required:
+      - departments
+      - roles
+      title: Catalog
+    app__administration__Department:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        code:
+          type: string
+          title: Code
+        name:
+          type: string
+          title: Name
+        parent_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Parent Id
+        parent_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Parent Name
+        active:
+          type: boolean
+          title: Active
+        revision:
+          type: integer
+          title: Revision
+        member_count:
+          type: integer
+          title: Member Count
+        active_member_count:
+          type: integer
+          title: Active Member Count
+      type: object
+      required:
+      - id
+      - code
+      - name
+      - parent_id
+      - parent_name
+      - active
+      - revision
+      - member_count
+      - active_member_count
+      title: Department
+    app__reports__Catalog:
+      properties:
+        departments:
+          items:
+            $ref: '#/components/schemas/app__reports__Department'
+          type: array
+          title: Departments
+        statuses:
+          additionalProperties:
+            type: string
+          type: object
+          title: Statuses
+      type: object
+      required:
+      - departments
+      - statuses
+      title: Catalog
+    app__reports__Department:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        name:
+          type: string
+          title: Name
+      type: object
+      required:
+      - id
+      - name
+      title: Department
   securitySchemes:
     sessionCookie:
       type: apiKey

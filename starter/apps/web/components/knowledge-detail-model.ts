@@ -32,6 +32,7 @@ export const isImage = (f: AttachmentFile) =>
 export function articleSections(
   body: unknown,
   files: AttachmentFile[] = [],
+  order: readonly string[] = [],
 ): ArticleSection[] {
   if (!body || typeof body !== "object" || Array.isArray(body)) return [];
   const images = new Map(
@@ -42,13 +43,18 @@ export function articleSections(
       const m = key.match(ORDER);
       return {
         key: m ? key.slice(m[0].length) : key,
+        sourceKey: key,
         raw,
-        rank: m ? Number(m[1]) : Number.MAX_SAFE_INTEGER,
+        rank: order.includes(key)
+          ? order.indexOf(key)
+          : m
+            ? Number(m[1]) + order.length
+            : Number.MAX_SAFE_INTEGER,
         i,
       };
     })
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
-    .flatMap(({ key, raw }) => {
+    .flatMap(({ key, raw, sourceKey }) => {
       if (raw === null || raw === undefined) return [];
       const text =
         typeof raw === "string"
@@ -79,7 +85,14 @@ export function articleSections(
           });
         else blocks.push({ type: "p", text: value });
       }
-      if (!blocks.length) return [];
+      const placed = new Set(
+        blocks.flatMap((b) => (b.type === "image" ? [b.file.id] : [])),
+      );
+      for (const file of files.filter(
+        (f) => isImage(f) && f.section_key === sourceKey && !placed.has(f.id),
+      ))
+        blocks.push({ type: "image", file });
+      if (!blocks.length && !order.includes(sourceKey)) return [];
       const title = sectionTitle(key);
       return [{ title, caution: CAUTION.test(title), blocks }];
     });
@@ -106,7 +119,7 @@ export function splitImages(
 /** Workflow-generated codes ("S1-<uuid>") are technical identifiers, not business document numbers. */
 export function businessCode(code: string | null | undefined) {
   if (!code) return "";
-  return /^S1-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+  return /^(?:S1|GUIDE)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     code,
   )
     ? ""
