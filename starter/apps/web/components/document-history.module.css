@@ -1,0 +1,40 @@
+.history {
+  display: grid;
+  gap: 12px;
+}
+.historyItem {
+  display: grid;
+  gap: 6px;
+  border: 1px solid #dce7f3;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.historyItem > div {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.historyItem span,
+.historyItem small {
+  font-size: 11px;
+  color: #6b819b;
+}
+.historyItem p {
+  margin: 4px 0;
+  font-size: 12px;
+}
+.historyItem button,
+.historyNav button {
+  min-height: 40px;
+  padding: 6px 10px;
+  color: #1265b2;
+  background: #f2f7ff;
+}
+.historyNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}

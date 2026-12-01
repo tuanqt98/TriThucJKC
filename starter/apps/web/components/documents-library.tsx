@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { api, ApiError, type ContentPage, type User } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
+import type { DocumentCategory } from "./document-editor";
 import {
   documentRows,
   filterDocuments,
@@ -46,6 +47,20 @@ export function DocumentsLibrary() {
     [draft, setDraft] = useState(""),
     [page, setPage] = useState(1),
     [moreFilters, setMoreFilters] = useState(false);
+  const [categories, setCategories] = useState<DocumentCategory[]>([]);
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+    api<DocumentCategory[]>("/document-categories", {
+      signal: controller.signal,
+    })
+      .then((data) => {
+        if (!controller.signal.aborted) setCategories(data);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [userId]);
   useEffect(() => {
     let active = true;
     Promise.resolve().then(async () => {
@@ -273,20 +288,31 @@ export function DocumentsLibrary() {
                 aria-label="Thư viện tài liệu"
               >
                 <nav className={styles.tabs} aria-label="Loại tài liệu">
-                  <button aria-current="page" onClick={reset}>
+                  <button
+                    aria-current={!filters.category ? "page" : undefined}
+                    onClick={reset}
+                  >
                     Tất cả <span>({documents.length})</span>
                   </button>
-                  {["Nội quy", "Quy trình", "An toàn", "Biểu mẫu"].map(
-                    (label) => (
-                      <button
-                        disabled
-                        title="Chưa có dữ liệu phân loại tài liệu"
-                        key={label}
-                      >
-                        {label}
-                      </button>
-                    ),
-                  )}
+                  {categories.map((category) => (
+                    <button
+                      key={category.id}
+                      aria-current={
+                        filters.category === category.id ? "page" : undefined
+                      }
+                      onClick={() => change("category", category.id)}
+                    >
+                      {category.name}{" "}
+                      <span>
+                        (
+                        {
+                          documents.filter((d) => d.category_id === category.id)
+                            .length
+                        }
+                        )
+                      </span>
+                    </button>
+                  ))}
                 </nav>
                 <form
                   className={`filter-search ${styles.search}`}
@@ -350,7 +376,8 @@ export function DocumentsLibrary() {
                     >
                       <option value="">Tất cả trạng thái</option>
                       <option value="APPROVED">Đã ban hành</option>
-                      <option disabled>Hiệu lực: chưa có dữ liệu</option>
+                      <option value="EFFECTIVE">Đang hiệu lực</option>
+                      <option value="SCHEDULED">Sắp hiệu lực</option>
                     </select>
                   </label>
                   <label>
@@ -403,8 +430,9 @@ export function DocumentsLibrary() {
                   </button>
                 </div>
                 <p className={styles.dataNote}>
-                  Loại tài liệu và ngày hiệu lực chưa được cung cấp. Bộ phận
-                  hiển thị là bộ phận phụ trách.
+                  Loại và ngày hiệu lực theo phiên bản đã ban hành. Tài liệu cũ
+                  chưa có ngày hiệu lực được ghi rõ, không suy đoán ngày áp
+                  dụng.
                 </p>
                 {readingError && (
                   <div className={styles.readingError} role="alert">
@@ -455,6 +483,10 @@ export function DocumentsLibrary() {
                                   <Icon name="document" />
                                   {row.document.title}
                                 </Link>
+                                <small>
+                                  {row.document.category_name ||
+                                    "Chưa phân loại"}
+                                </small>
                               </td>
                               <td>
                                 {row.document.department_name ||
@@ -466,11 +498,18 @@ export function DocumentsLibrary() {
                                 </span>
                               </td>
                               <td>
-                                <span title="Chưa có dữ liệu ngày hiệu lực">
-                                  —
+                                <span>
+                                  {row.document.effective_at
+                                    ? date(row.document.effective_at)
+                                    : "—"}
                                 </span>
                                 <small className={styles.dateNote}>
-                                  Chưa cung cấp
+                                  {row.document.effective_at
+                                    ? Date.parse(row.document.effective_at) >
+                                      clock
+                                      ? "Sắp hiệu lực"
+                                      : "Đang hiệu lực"
+                                    : "Chưa cung cấp"}
                                 </small>
                               </td>
                               <td className={styles.statusCell}>
@@ -525,7 +564,13 @@ export function DocumentsLibrary() {
                               {row.document.department_name ||
                                 "Chưa có bộ phận"}
                             </p>
-                            <small>Hiệu lực: chưa có dữ liệu</small>
+                            <small>
+                              {row.document.category_name || "Chưa phân loại"} ·
+                              Hiệu lực:{" "}
+                              {row.document.effective_at
+                                ? date(row.document.effective_at)
+                                : "Chưa xác định"}
+                            </small>
                             {row.task?.due_at && (
                               <small className={styles.due}>
                                 Hạn: {date(row.task.due_at)}

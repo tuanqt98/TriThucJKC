@@ -83,6 +83,12 @@ class ContentView(BaseModel):
     approver_name: Optional[str] = None
     process_id: Optional[UUID] = None
     process_name: Optional[str] = None
+    category_id: Optional[UUID] = None
+    category_name: Optional[str] = None
+    effective_at: Optional[datetime] = None
+    section_order: list[str] = []
+    change_note: str = ""
+    is_current: bool = True
 
 
 class ContentPage(BaseModel):

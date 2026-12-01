@@ -1,0 +1,210 @@
+.editor {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  gap: 14px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fields label,
+.file label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.metadata {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fields input,
+.fields textarea,
+.fields select,
+.file select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d8e4f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #173c65;
+  font: inherit;
+  font-size: 13px;
+}
+.hint {
+  margin: 0;
+  color: #71839a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sectionHeading h3 {
+  margin: 0;
+}
+.sectionHeading span {
+  color: #70839a;
+  font-size: 11px;
+}
+.section {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #dfe9f4;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+.sectionControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #246aab;
+}
+.sectionControls > div {
+  display: flex;
+  gap: 6px;
+}
+.sectionControls button {
+  min-width: 36px;
+  min-height: 36px;
+  background: white;
+  color: #315d8b;
+  padding: 4px 10px;
+}
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  color: #087bea;
+  background: #edf6ff;
+  border: 1px dashed #9bc6f3;
+}
+.attachments {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border-top: 1px solid #e1e9f2;
+  padding-top: 14px;
+}
+.attachments h3 {
+  margin: 0;
+}
+.file {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #e0e8f2;
+  border-radius: 10px;
+  min-width: 0;
+}
+.file > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.file b {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.file .image {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  margin: 0;
+  flex-shrink: 0;
+}
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+.fileActions button {
+  color: #be3848;
+  background: #fff3f4;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 11px;
+}
+.upload {
+  font-size: 12px;
+  display: grid;
+  gap: 7px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.actions small {
+  color: #a56e26;
+  font-size: 11px;
+}
+.preview {
+  padding: 18px;
+  border: 1px solid #dfe9f4;
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.preview > h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #70849c;
+}
+.preview h2 {
+  font-size: 21px;
+}
+.preview p {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.error {
+  padding: 12px;
+  background: #fff2f3;
+  color: #a82c3b;
+  border-radius: 8px;
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .metadata {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 12px;
+  }
+  .sectionControls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .actions > button {
+    flex: 1;
+  }
+}

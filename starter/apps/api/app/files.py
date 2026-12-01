@@ -33,6 +33,7 @@ class Attachment(BaseModel):
     sha256: str
     malware_scan_status: str
     created_at: datetime
+    section_key: str | None = None
 
 
 class Scanner(Protocol):
@@ -172,7 +173,7 @@ def version_access(conn, user, id):
 def attachments(id: UUID, user=Depends(current_user), conn=DB):
     version_access(conn, user, id)
     return conn.execute(
-        "SELECT id,filename,mime_type,byte_size,sha256,malware_scan_status,created_at FROM attachments WHERE content_version_id=%s ORDER BY created_at,id",
+        "SELECT id,filename,mime_type,byte_size,sha256,malware_scan_status,created_at,section_key FROM attachments WHERE content_version_id=%s AND deleted_at IS NULL ORDER BY created_at,id",
         (id,),
     ).fetchall()
 
@@ -237,7 +238,7 @@ def upload(id: UUID, request: Request, file: UploadFile = File(...), user=Depend
 
 @router.get("/attachments/{id}/download", response_class=Response, responses={200: {"content": {"application/octet-stream": {}}}})
 def download(id: UUID, user=Depends(current_user), conn=DB):
-    row = conn.execute("SELECT * FROM attachments WHERE id=%s", (id,)).fetchone()
+    row = conn.execute("SELECT * FROM attachments WHERE id=%s AND deleted_at IS NULL", (id,)).fetchone()
     if not row:
         fail(404, "RESOURCE_NOT_FOUND", "Không tìm thấy tệp được quyền tải.")
     version_access(conn, user, row["content_version_id"])

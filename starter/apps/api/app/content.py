@@ -23,10 +23,13 @@ router = APIRouter(prefix="/api/v1", tags=["Knowledge"])
 # process uses the version's process, falling back to the legacy content_processes link.
 # UI-05B: approver_name of the published version (read-only LEFT JOIN, never filters rows).
 SELECT = """SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,
-    v.id AS version_id,v.version_number,v.body,v.status,v.created_at,v.approved_at,
+    v.id AS version_id,v.version_number,v.body,v.status,v.created_at,v.approved_at,v.effective_at,
+    coalesce(v.category_id,c.category_id) AS category_id,cat.name AS category_name,v.section_order,v.change_note,
+    c.current_published_version_id=v.id AS is_current,
     u.full_name AS author_name,ua.full_name AS approver_name,pp.id AS process_id,pp.name AS process_name
     FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id
     LEFT JOIN departments d ON d.id=c.owner_department_id
+    LEFT JOIN categories cat ON cat.id=coalesce(v.category_id,c.category_id)
     LEFT JOIN users u ON u.id=c.creator_id
     LEFT JOIN users ua ON ua.id=v.approved_by
     LEFT JOIN LATERAL (SELECT p.id,p.name FROM production_processes p WHERE p.id=coalesce(v.process_id,
@@ -60,17 +63,19 @@ def match(count):
     )
 
 
-def listing(conn, user, kind=None, q="", page=1, size=12, process_id=None):
+def listing(conn, user, kind=None, q="", page=1, size=12, process_id=None, category_id=None):
     terms = q.split()[:MAX_TERMS]
     params = {
         **acl_params(user),
         **{f"t{i}": like_pattern(t) for i, t in enumerate(terms)},
         "kind": kind,
         "process": process_id,
+        "category": category_id,
         "limit": size,
         "offset": (page - 1) * size,
     }
     where = BASE + " AND (%(kind)s::text IS NULL OR c.kind=%(kind)s) AND " + match(len(terms))
+    where += " AND (%(category)s::uuid IS NULL OR coalesce(v.category_id,c.category_id)=%(category)s)"
     where += " AND (%(process)s::uuid IS NULL OR v.process_id=%(process)s OR (v.process_id IS NULL AND EXISTS (SELECT 1 FROM content_processes cp WHERE cp.content_id=c.id AND cp.process_id=%(process)s)))"
     items = conn.execute(
         SELECT + " WHERE " + where + " ORDER BY v.created_at DESC,c.id LIMIT %(limit)s OFFSET %(offset)s", params
@@ -87,10 +92,11 @@ def documents(
     page: int = Query(1, ge=1),
     pageSize: int = Query(12, ge=1, le=100),
     processId: uuid.UUID = Query(None),
+    categoryId: uuid.UUID = Query(None),
     user=Depends(current_user),
     conn=DB,
 ):
-    return listing(conn, user, "DOCUMENT", q, page, pageSize, processId)
+    return listing(conn, user, "DOCUMENT", q, page, pageSize, processId, categoryId)
 
 
 @router.get("/articles", response_model=ContentPage)

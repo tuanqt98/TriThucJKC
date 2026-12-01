@@ -44,6 +44,12 @@ test('Mục có số thứ tự được sắp theo số, không phụ thuộc t
   const s = parseSections({ 'Ghi chú': 'x', '10. Mười': 'a', '2) Hai': 'b', '1. Một': 'c' });
   assert.deepEqual(s.map((x) => x.title), ['Một', 'Hai', 'Mười', 'Ghi chú']);
 });
+
+test('Thứ tự đã lưu ưu tiên hơn tiền tố số và giữ mục rỗng có ảnh', () => {
+  const s = parseSections({ '1. Đầu': 'x', 'Z. Ảnh': '', 'A. Cuối': 'y' }, ['Z. Ảnh', 'A. Cuối', '1. Đầu']);
+  assert.deepEqual(s.map(x => x.title), ['Z. Ảnh', 'A. Cuối', 'Đầu']);
+  assert.deepEqual(s[0].paragraphs, []);
+});
 test('Dung lượng và loại tệp', () => {
   assert.equal(formatBytes(78), '78 B');
   assert.equal(formatBytes(2048), '2 KB');

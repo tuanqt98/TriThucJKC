@@ -24,6 +24,10 @@ class ContentWorkspace(VersionResult):
     can_edit: bool
     can_review: bool
     remark: Optional[str]
+    category_id: Optional[UUID] = None
+    effective_at: Optional[datetime] = None
+    section_order: list[str] = []
+    change_note: str = ""
 
 
 class PersonView(BaseModel):

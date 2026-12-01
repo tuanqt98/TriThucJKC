@@ -4,12 +4,12 @@ Ngày 07/11/2026, cập nhật 09/11/2026. Nguồn: [báo cáo UI-03](reports/ui
 
 Mục đích: liệt kê các trường mà mockup đã duyệt (02, 03) cần hiển thị nhưng API hiện chưa trả về. UI hiện ghi rõ "Chưa cung cấp" thay vì hiển thị dữ liệu giả.
 
-**Chưa task nào dưới đây được triển khai.** Trong UI-03/UI-04 không đổi API, schema, nghiệp vụ hay giao diện đã duyệt. Mỗi mục cần PO chốt trước khi BE làm. Thứ tự ưu tiên chỉ là đề xuất.
+**Cập nhật 01/12/2026:** migration 011 đã triển khai phân loại, ngày hiệu lực, thứ tự mục/ảnh, lịch sử phiên bản và xóa tệp bản nháp; xem [phạm vi và giới hạn](DOCUMENT_AUTHORING.md). Bảng dưới giữ đề xuất ban đầu để đối chiếu, không phải toàn bộ hiện trạng.
 
 ## Quy ước
 
 - Mọi trường mới đi qua ACL hiện hành (`READ_ACL`, RLS). TECH_ADMIN không có quyền vượt.
-- Chỉ bổ sung trường hoặc endpoint đọc; không đổi logic ban hành, giao đọc hay ACK.
+- Giữ ACL, phê duyệt và lịch sử ACK theo phiên bản; mọi thay đổi nghiệp vụ được mô tả trong tài liệu triển khai tương ứng.
 - Mỗi task kèm migration có downgrade, cập nhật `api/openapi.yaml` và test quyền.
 
 ## Danh sách

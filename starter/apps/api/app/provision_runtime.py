@@ -74,6 +74,7 @@ def provision(conn, username, password):
         "jkc_admin_department_available(uuid)",
         "jkc_admin_user_update(uuid,jsonb,text)",
         "jkc_admin_department_save(uuid,jsonb,text)",
+        "jkc_remove_draft_attachment(uuid,integer,text)",
     ]:
         conn.execute(sql.SQL("REVOKE ALL ON FUNCTION {} FROM PUBLIC").format(sql.SQL(signature)))
         conn.execute(sql.SQL("GRANT EXECUTE ON FUNCTION {} TO {}").format(sql.SQL(signature), sql.Identifier(username)))

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
 import { ReadingManager } from "./reading-manager";
+import { DocumentEditor } from "./document-editor";
 
 type Version = {
   id: string;
@@ -20,6 +21,10 @@ type Version = {
   can_edit: boolean;
   can_review: boolean;
   remark: string | null;
+  category_id?: string | null;
+  effective_at?: string | null;
+  section_order?: string[];
+  change_note?: string;
 };
 const states: Record<string, string> = {
   DRAFT: "Bản nháp",
@@ -227,6 +232,7 @@ export function Authoring() {
             <button
               className="version-choice"
               key={v.version_id}
+              disabled={busy}
               onClick={() => choose(v)}
               aria-pressed={selected?.version_id === v.version_id}
             >
@@ -249,67 +255,89 @@ export function Authoring() {
             {selected.remark && (
               <p className="notice">Phản hồi: {selected.remark}</p>
             )}
-            <label>
-              Tiêu đề phiên bản
-              <input
-                value={title}
-                maxLength={200}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setTitle(e.target.value)}
+            {selected.kind === "DOCUMENT" ? (
+              <DocumentEditor
+                key={`${selected.version_id}-${selected.revision}`}
+                doc={selected}
+                user={user}
+                disabled={busy}
+                onBusy={setBusy}
+                onSubmit={() => void act("submit")}
+                onUpdated={async (versionId) => {
+                  await load();
+                  const items = await api<Version[]>("/workspace/contents");
+                  const updated = items.find((v) => v.version_id === versionId);
+                  if (updated) choose(updated);
+                  setNotice(
+                    "Đã lưu thay đổi và nhật ký. Lịch sử phiên bản cũ được giữ nguyên.",
+                  );
+                }}
               />
-            </label>
-            <label>
-              Nội dung phiên bản
-              <textarea
-                rows={10}
-                value={text}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setText(e.target.value)}
-              />
-            </label>
-            <label>
-              Công đoạn
-              <select
-                value={process}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setProcess(e.target.value)}
-              >
-                <option value="">Chọn công đoạn</option>
-                {processes.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <AttachmentsPanel
-              versionId={selected.version_id}
-              user={user}
-              canUpload={selected.can_edit && selected.status === "DRAFT"}
-            />
-            {selected.can_edit && selected.status === "DRAFT" && (
-              <div className="action-row">
-                <button
-                  className="button"
-                  disabled={busy}
-                  onClick={() => act("save")}
-                >
-                  Lưu chỉnh sửa
-                </button>
-                <button
-                  className="button"
-                  disabled={busy}
-                  onClick={() => act("submit")}
-                >
-                  Gửi duyệt bản đã lưu
-                </button>
-              </div>
+            ) : (
+              <>
+                <label>
+                  Tiêu đề phiên bản
+                  <input
+                    value={title}
+                    maxLength={200}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => setTitle(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Nội dung phiên bản
+                  <textarea
+                    rows={10}
+                    value={text}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => setText(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Công đoạn
+                  <select
+                    value={process}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => setProcess(e.target.value)}
+                  >
+                    <option value="">Chọn công đoạn</option>
+                    {processes.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <AttachmentsPanel
+                  versionId={selected.version_id}
+                  user={user}
+                  canUpload={selected.can_edit && selected.status === "DRAFT"}
+                />
+                {selected.can_edit && selected.status === "DRAFT" && (
+                  <div className="action-row">
+                    <button
+                      className="button"
+                      disabled={busy}
+                      onClick={() => act("save")}
+                    >
+                      Lưu chỉnh sửa
+                    </button>
+                    <button
+                      className="button"
+                      disabled={busy}
+                      onClick={() => act("submit")}
+                    >
+                      Gửi duyệt bản đã lưu
+                    </button>
+                  </div>
+                )}
+              </>
             )}
             {selected.can_edit &&
               ["APPROVED", "CHANGES_REQUESTED", "REJECTED"].includes(

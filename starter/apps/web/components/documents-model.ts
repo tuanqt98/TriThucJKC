@@ -25,6 +25,7 @@ export type Filters = {
   reading: string;
   required: string;
   publication: string;
+  category: string;
 };
 export const emptyFilters: Filters = {
   query: "",
@@ -33,6 +34,7 @@ export const emptyFilters: Filters = {
   reading: "",
   required: "",
   publication: "",
+  category: "",
 };
 export const readingLabels: Record<ReadingState, string> = {
   PENDING: "Chờ xác nhận",
@@ -74,7 +76,11 @@ function normalize(value: string) {
     .toLowerCase()
     .trim();
 }
-export function filterDocuments(rows: DocumentRow[], filters: Filters) {
+export function filterDocuments(
+  rows: DocumentRow[],
+  filters: Filters,
+  now = Date.now(),
+) {
   const query = normalize(filters.query);
   return rows.filter(
     ({ document: d, readingState, task }) =>
@@ -83,7 +89,15 @@ export function filterDocuments(rows: DocumentRow[], filters: Filters) {
         (d.owner_department_id || "unknown") === filters.department) &&
       (!filters.version || String(d.version_number) === filters.version) &&
       (!filters.reading || readingState === filters.reading) &&
-      (!filters.publication || d.status === filters.publication) &&
+      (!filters.category || d.category_id === filters.category) &&
+      (!filters.publication ||
+        d.status === filters.publication ||
+        (filters.publication === "EFFECTIVE" &&
+          !!d.effective_at &&
+          Date.parse(d.effective_at) <= now) ||
+        (filters.publication === "SCHEDULED" &&
+          !!d.effective_at &&
+          Date.parse(d.effective_at) > now)) &&
       (!filters.required ||
         (readingState !== "UNKNOWN" &&
           (filters.required === "yes" ? !!task : !task))),

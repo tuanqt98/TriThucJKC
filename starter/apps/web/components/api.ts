@@ -27,6 +27,12 @@ export type Content = {
   approver_name?: string | null;
   process_id?: string | null;
   process_name?: string | null;
+  category_id?: string | null;
+  category_name?: string | null;
+  effective_at?: string | null;
+  section_order?: string[];
+  change_note?: string;
+  is_current?: boolean;
 };
 export type ContentPage = {
   items: Content[];

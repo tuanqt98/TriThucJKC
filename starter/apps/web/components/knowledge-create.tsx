@@ -783,6 +783,32 @@ export function KnowledgeCreate() {
                     ))}
                     {files.map((f) => (
                       <li key={f.id} data-state="done">
+                        {editable && (
+                          <button
+                            type="button"
+                            disabled={!!busy}
+                            className={styles.dismiss}
+                            aria-label={`Xóa tệp ${f.filename}`}
+                            onClick={() =>
+                              void run("save", async () => {
+                                const target = await persist("save");
+                                if (!target) return;
+                                const result = await api<Draft>(
+                                  `/attachments/${f.id}?revision=${target.revision}`,
+                                  { method: "DELETE" },
+                                  user!.csrf_token,
+                                );
+                                setDraft(result);
+                                setFiles((rows) =>
+                                  rows.filter((file) => file.id !== f.id),
+                                );
+                                setNotice("Đã xóa tệp khỏi bản nháp.");
+                              })
+                            }
+                          >
+                            ×
+                          </button>
+                        )}
                         {isImage(f) ? (
                           // eslint-disable-next-line @next/next/no-img-element -- ACL-protected API file
                           <img src={fileUrl(f)} alt="" />
@@ -823,8 +849,8 @@ export function KnowledgeCreate() {
                 )}
                 <p className={styles.muted}>
                   Muốn ảnh hiện cạnh một mục, ghi một dòng “Ảnh: tên-tệp.jpg”
-                  trong mục đó (DATA-23). Chưa hỗ trợ xóa tệp đã tải lên khỏi
-                  bản nháp.
+                  trong mục đó. Có thể xóa tệp khỏi bản nháp trước khi gửi
+                  duyệt.
                 </p>
               </section>
 
