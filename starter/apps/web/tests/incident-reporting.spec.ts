@@ -203,9 +203,9 @@ test("Sự cố đã xác minh thành hướng dẫn được duyệt; báo cáo
     { times: 1 },
   );
   await page.getByRole("button", { name: "Làm mới", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText(
-    "DEMO · Mất kết nối báo cáo",
-  );
+  await expect(
+    page.getByRole("alert").filter({ hasText: "DEMO · Mất kết nối báo cáo" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("cell", { name: title, exact: true }),
   ).toHaveCount(0);
