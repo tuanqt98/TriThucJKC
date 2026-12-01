@@ -370,7 +370,7 @@ export function Administration() {
                       </p>
                     )}
                     <div className={styles.tableScroll}>
-                      <table className={styles.table}>
+                      <table className={styles.table} role="table">
                         <thead>
                           <tr>
                             <th>Nhân sự</th>

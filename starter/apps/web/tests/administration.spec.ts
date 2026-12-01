@@ -62,8 +62,13 @@ test("Quản trị nhân sự: tạo và khóa tài khoản DEMO, phòng ban và
   await expect(create).toBeEnabled();
   await main.getByLabel("Tìm nhân sự", { exact: true }).fill(name);
   await main.getByRole("button", { name: "Tìm kiếm", exact: true }).click();
-  const row = main.getByRole("row").filter({ hasText: name });
+  const row = main.locator("tbody tr").filter({ hasText: name });
   await expect(row).toHaveCount(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
   await row.getByRole("button", { name: "Chỉnh sửa", exact: true }).click();
   await form.getByLabel("Trạng thái", { exact: true }).selectOption("false");
   await form

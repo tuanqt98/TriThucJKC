@@ -1,4 +1,6 @@
 .main {
+  width: 100%;
+  min-width: 0;
   max-width: 1600px;
   margin: 0 auto;
   padding: 24px 28px 64px;
@@ -127,6 +129,8 @@
 }
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 20px;
   align-items: start;
 }
@@ -226,6 +230,8 @@
   color: #234767;
 }
 .tableScroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 .table {
@@ -273,6 +279,7 @@
   font-size: 12px;
 }
 .person small {
+  overflow-wrap: anywhere;
   display: block;
   color: #7388a0;
   font-size: 10px;
@@ -693,7 +700,43 @@
     min-width: 115px;
   }
   .table {
-    min-width: 620px;
+    min-width: 0;
+    display: block;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f6;
+  }
+  .table td {
+    display: block;
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+  }
+  .table td:last-child {
+    text-align: right;
+  }
+  .person {
+    min-width: 0;
+  }
+  .person > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .roleTags {
+    max-width: 100%;
+  }
+  .edit {
+    min-height: 44px;
   }
   .roleGrid {
     grid-template-columns: 1fr;
