@@ -69,6 +69,11 @@ def provision(conn, username, password):
         "jkc_training_progress()",
         "jkc_notification_visible(text,uuid,text)",
         "jkc_refresh_due_notifications()",
+        "jkc_admin_users(text,uuid,text,integer,integer)",
+        "jkc_admin_catalog()",
+        "jkc_admin_department_available(uuid)",
+        "jkc_admin_user_update(uuid,jsonb,text)",
+        "jkc_admin_department_save(uuid,jsonb,text)",
     ]:
         conn.execute(sql.SQL("REVOKE ALL ON FUNCTION {} FROM PUBLIC").format(sql.SQL(signature)))
         conn.execute(sql.SQL("GRANT EXECUTE ON FUNCTION {} TO {}").format(sql.SQL(signature), sql.Identifier(username)))

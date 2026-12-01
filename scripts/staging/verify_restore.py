@@ -72,6 +72,10 @@ base = [
     "-f",
     "deploy/compose.yml",
 ]
+# Keep the scheduled writer paused from fingerprint capture until snapshot.py resumes it.
+# Restore starts HTTP services only; verify resumes the scheduler after comparing rows.
+if args.action == "capture":
+    subprocess.run([*base, "stop", "-t", "45", "notifications"], check=True)
 rows = {}
 for table in TABLES:
     query = f"SELECT jsonb_build_object('rows',count(*),'sha256',encode(digest(COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,'[]'),'sha256'),'hex')) FROM {table} t"
@@ -165,4 +169,18 @@ else:
     )
     print(
         "Restore verified: exact data, attachments, reading history and quiz history retained."
+    )
+    subprocess.run(
+        [
+            *base,
+            "up",
+            "-d",
+            "--no-deps",
+            "--no-build",
+            "--wait",
+            "--wait-timeout",
+            "90",
+            "notifications",
+        ],
+        check=True,
     )

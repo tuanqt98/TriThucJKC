@@ -1,0 +1,12 @@
+DROP FUNCTION jkc_admin_users(text,uuid,text,integer,integer);
+DROP FUNCTION jkc_admin_catalog();
+DROP FUNCTION jkc_admin_department_available(uuid);
+DROP FUNCTION jkc_admin_user_update(uuid,jsonb,text);
+DROP FUNCTION jkc_admin_department_save(uuid,jsonb,text);
+DROP TRIGGER user_role_admin_revision ON user_roles;
+DROP FUNCTION jkc_admin_role_revision();
+DROP TRIGGER user_admin_revision ON users;
+DROP TRIGGER department_admin_revision ON departments;
+DROP FUNCTION jkc_admin_revision();
+ALTER TABLE users DROP COLUMN admin_revision;
+ALTER TABLE departments DROP COLUMN admin_revision;

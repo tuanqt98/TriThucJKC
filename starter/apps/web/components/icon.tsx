@@ -13,6 +13,10 @@ const paths: Record<string, string> = {
   logout: "M10 3H3v18h7M9 12h13m-5-5 5 5-5 5",
   plus: "M12 4v16M4 12h16",
   clock: "M12 7v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+  team: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+  building: "M4 22V4h11v18M15 10h5v12M8 8h3M8 12h3M8 16h3M2 22h20M8 22v-3h3v3",
+  shield: "m12 3 9 4v5c0 5-4 8-9 10-5-2-9-5-9-10V7ZM8 12l3 3 5-6",
+  lock: "M6 10h12v11H6ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
 };
 export function Icon({
   name,

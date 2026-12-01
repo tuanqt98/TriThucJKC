@@ -114,7 +114,7 @@ def reset(data: ResetInput, request: Request, conn=DB):
 @router.post("/users", response_model=Message, status_code=201)
 def create_user(data: UserInput, request: Request, user=Depends(current_user), conn=DB):
     require_role(user, "TECH_ADMIN")
-    if not conn.execute("SELECT 1 FROM departments WHERE id=%s AND active", (data.department_id,)).fetchone():
+    if not conn.execute("SELECT jkc_admin_department_available(%s) AS available", (data.department_id,)).fetchone()["available"]:
         fail(422, "VALIDATION_ERROR", "Bộ phận không hợp lệ.")
     try:
         row = conn.execute(

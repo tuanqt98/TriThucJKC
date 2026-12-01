@@ -37,6 +37,7 @@ const links = [
   ["/workspace", "Biên soạn / phiên bản", "document"],
   ["/incidents/manage", "Hồ sơ / tái diễn", "incident"],
   ["/learning/manage", "Quản lý đào tạo", "learning"],
+  ["/admin/users", "Quản trị nhân sự", "team"],
 ];
 export function AppFrame({
   user,
@@ -67,6 +68,8 @@ export function AppFrame({
   const nav = user
     ? links.filter(
         ([href]) =>
+          (href !== "/admin/users" ||
+            user.roles.some((r) => r.code === "TECH_ADMIN")) &&
           (href !== "/approvals" || head) &&
           (!["/workspace", "/incidents/manage", "/learning/manage"].includes(
             href,

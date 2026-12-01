@@ -43,4 +43,49 @@ class SnapshotReadinessTest(unittest.TestCase):
                     command = run.call_args_list[-1].args[0]
                     self.assertIn("--wait", command)
                     self.assertIn("--wait-timeout", command)
-                    self.assertEqual(command[-1], "240")
+                    self.assertEqual(
+                        command[command.index("--wait-timeout") + 1], "240"
+                    )
+                    self.assertEqual(command[-3:], ["api", "web", "proxy"])
+                    self.assertNotIn("notifications", command)
+
+    def test_backup_pauses_and_resumes_scheduler_even_on_failure(self):
+        script = Path(__file__).resolve().parents[1] / "staging/snapshot.py"
+        for failed in (False, True):
+            with (
+                self.subTest(failed=failed),
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        str(script),
+                        "backup",
+                        "--project",
+                        "jkc-s01-test",
+                        "--env-file",
+                        "test.env",
+                        "--set",
+                        "test",
+                    ],
+                ),
+                patch("subprocess.run") as run,
+                patch("pathlib.Path.write_text"),
+                patch("pathlib.Path.mkdir"),
+            ):
+                if failed:
+                    import subprocess
+
+                    run.side_effect = [
+                        None,
+                        subprocess.CalledProcessError(1, "backup"),
+                        None,
+                    ]
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        runpy.run_path(str(script), run_name="__main__")
+                else:
+                    runpy.run_path(str(script), run_name="__main__")
+                commands = [call.args[0] for call in run.call_args_list]
+                self.assertIn("notifications", commands[0])
+                self.assertIn("stop", commands[0])
+                self.assertIn("notifications", commands[-1])
+                self.assertIn("start", commands[-1])

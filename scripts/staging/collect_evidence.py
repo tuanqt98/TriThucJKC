@@ -40,7 +40,7 @@ for s in services:
         "ports": s["Ports"],
         "image_id": image_id,
     }
-assert set(summary) == {"api", "web", "db", "clamav", "proxy"} and all(
+assert set(summary) == {"api", "web", "db", "clamav", "proxy", "notifications"} and all(
     s["health"] == "healthy" for s in summary.values()
 )
 script = """import json

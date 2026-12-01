@@ -4631,6 +4631,556 @@ paths:
           description: Service Unavailable
       security:
       - sessionCookie: []
+  /api/v1/admin/users:
+    get:
+      tags:
+      - Administration
+      summary: Users
+      operationId: users_api_v1_admin_users_get
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 150
+          default: ''
+          title: Q
+      - name: departmentId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Departmentid
+      - name: state
+        in: query
+        required: false
+        schema:
+          enum:
+          - all
+          - active
+          - inactive
+          type: string
+          default: all
+          title: State
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100000
+          minimum: 1
+          default: 1
+          title: Page
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Pagesize
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserPage'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+    post:
+      tags:
+      - Administration
+      summary: New User
+      operationId: new_user_api_v1_admin_users_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCreateUser'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+  /api/v1/admin/catalog:
+    get:
+      tags:
+      - Administration
+      summary: Catalog
+      operationId: catalog_api_v1_admin_catalog_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+  /api/v1/admin/users/{id}:
+    put:
+      tags:
+      - Administration
+      summary: Update User
+      operationId: update_user_api_v1_admin_users__id__put
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSaved'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/admin/departments:
+    post:
+      tags:
+      - Administration
+      summary: New Department
+      operationId: new_department_api_v1_admin_departments_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveDepartment'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentSaved'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+  /api/v1/admin/departments/{id}:
+    put:
+      tags:
+      - Administration
+      summary: Save Department
+      operationId: save_department_api_v1_admin_departments__id__put
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveDepartment'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentSaved'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
 components:
   schemas:
     AcknowledgeInput:
@@ -4644,6 +5194,158 @@ components:
       required:
       - version_id
       title: AcknowledgeInput
+    AdminCreateUser:
+      properties:
+        username:
+          type: string
+          pattern: ^[a-zA-Z0-9._-]{3,50}$
+          title: Username
+        employee_code:
+          type: string
+          maxLength: 50
+          minLength: 1
+          title: Employee Code
+        full_name:
+          type: string
+          maxLength: 150
+          minLength: 2
+          title: Full Name
+        department_id:
+          type: string
+          format: uuid
+          title: Department Id
+        password:
+          type: string
+          maxLength: 256
+          minLength: 12
+          title: Password
+      additionalProperties: false
+      type: object
+      required:
+      - username
+      - employee_code
+      - full_name
+      - department_id
+      - password
+      title: AdminCreateUser
+    AdminRole:
+      properties:
+        code:
+          type: string
+          title: Code
+        name:
+          type: string
+          title: Name
+        scope_department_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Scope Department Id
+        scope_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Scope Name
+        operator_only:
+          type: boolean
+          title: Operator Only
+          default: false
+      type: object
+      required:
+      - code
+      - name
+      title: AdminRole
+    AdminUser:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        username:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Username
+        employee_code:
+          type: string
+          title: Employee Code
+        full_name:
+          type: string
+          title: Full Name
+        department_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Department Id
+        department_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Department Name
+        is_active:
+          type: boolean
+          title: Is Active
+        must_change_password:
+          type: boolean
+          title: Must Change Password
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        revision:
+          type: integer
+          title: Revision
+        can_manage:
+          type: boolean
+          title: Can Manage
+        roles:
+          items:
+            $ref: '#/components/schemas/AdminRole'
+          type: array
+          title: Roles
+      type: object
+      required:
+      - id
+      - username
+      - employee_code
+      - full_name
+      - department_id
+      - department_name
+      - is_active
+      - must_change_password
+      - created_at
+      - revision
+      - can_manage
+      - roles
+      title: AdminUser
+    AdminUserPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/AdminUser'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        pageSize:
+          type: integer
+          title: Pagesize
+        summary:
+          $ref: '#/components/schemas/UserSummary'
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - pageSize
+      - summary
+      title: AdminUserPage
     Answer:
       properties:
         question_id:
@@ -4900,6 +5602,23 @@ components:
       required:
       - file
       title: Body_upload_api_v1_content_versions__id__attachments_post
+    Catalog:
+      properties:
+        departments:
+          items:
+            $ref: '#/components/schemas/Department'
+          type: array
+          title: Departments
+        roles:
+          items:
+            $ref: '#/components/schemas/AdminRole'
+          type: array
+          title: Roles
+      type: object
+      required:
+      - departments
+      - roles
+      title: Catalog
     ContentPage:
       properties:
         items:
@@ -5430,6 +6149,71 @@ components:
       required:
       - expectedVersion
       title: DecisionInput
+    Department:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        code:
+          type: string
+          title: Code
+        name:
+          type: string
+          title: Name
+        parent_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Parent Id
+        parent_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Parent Name
+        active:
+          type: boolean
+          title: Active
+        revision:
+          type: integer
+          title: Revision
+        member_count:
+          type: integer
+          title: Member Count
+        active_member_count:
+          type: integer
+          title: Active Member Count
+      type: object
+      required:
+      - id
+      - code
+      - name
+      - parent_id
+      - parent_name
+      - active
+      - revision
+      - member_count
+      - active_member_count
+      title: Department
+    DepartmentSaved:
+      properties:
+        message:
+          type: string
+          title: Message
+        id:
+          type: string
+          format: uuid
+          title: Id
+        revision:
+          type: integer
+          title: Revision
+      type: object
+      required:
+      - message
+      - id
+      - revision
+      title: DepartmentSaved
     DraftView:
       properties:
         id:
@@ -6380,6 +7164,45 @@ components:
       - revision
       - body
       title: SaveContent
+    SaveDepartment:
+      properties:
+        revision:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Revision
+        code:
+          type: string
+          pattern: ^[A-Z0-9][A-Z0-9_-]{1,29}$
+          title: Code
+        name:
+          type: string
+          maxLength: 150
+          minLength: 2
+          title: Name
+        parent_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Parent Id
+        active:
+          type: boolean
+          title: Active
+          default: true
+        reason:
+          type: string
+          maxLength: 500
+          minLength: 8
+          title: Reason
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - name
+      - reason
+      title: SaveDepartment
     SolutionInput:
       properties:
         incident_id:
@@ -6470,6 +7293,52 @@ components:
       - completed_at
       - status
       title: TrainingProgress
+    UpdateUser:
+      properties:
+        revision:
+          type: integer
+          minimum: 1.0
+          title: Revision
+        full_name:
+          type: string
+          maxLength: 150
+          minLength: 2
+          title: Full Name
+        employee_code:
+          type: string
+          maxLength: 50
+          minLength: 1
+          title: Employee Code
+        department_id:
+          type: string
+          format: uuid
+          title: Department Id
+        is_active:
+          type: boolean
+          title: Is Active
+        head_departments:
+          items:
+            type: string
+            format: uuid
+          type: array
+          maxItems: 100
+          title: Head Departments
+        reason:
+          type: string
+          maxLength: 500
+          minLength: 8
+          title: Reason
+      additionalProperties: false
+      type: object
+      required:
+      - revision
+      - full_name
+      - employee_code
+      - department_id
+      - is_active
+      - head_departments
+      - reason
+      title: UpdateUser
     UserInput:
       properties:
         username:
@@ -6503,6 +7372,40 @@ components:
       - department_id
       - password
       title: UserInput
+    UserSaved:
+      properties:
+        message:
+          type: string
+          title: Message
+        revision:
+          type: integer
+          title: Revision
+        sessions_revoked:
+          type: boolean
+          title: Sessions Revoked
+      type: object
+      required:
+      - message
+      - revision
+      - sessions_revoked
+      title: UserSaved
+    UserSummary:
+      properties:
+        total:
+          type: integer
+          title: Total
+        active:
+          type: integer
+          title: Active
+        inactive:
+          type: integer
+          title: Inactive
+      type: object
+      required:
+      - total
+      - active
+      - inactive
+      title: UserSummary
     UserView:
       properties:
         id:
