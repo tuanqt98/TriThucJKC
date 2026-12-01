@@ -69,6 +69,7 @@ export function ManagementReports() {
     const abort = new AbortController();
     async function load() {
       setLoading(true);
+      setData(null);
       setError("");
       setNotice("");
       try {
@@ -118,7 +119,7 @@ export function ManagementReports() {
         { credentials: "same-origin", cache: "no-store" },
       );
       if (!response.ok) {
-        const body = await response.json();
+        const body = await response.json().catch(() => ({}));
         throw new Error(body.error?.message || "Không thể xuất báo cáo.");
       }
       const url = URL.createObjectURL(await response.blob());

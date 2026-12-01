@@ -174,7 +174,7 @@ def test_report_scope_pagination_filters_and_export_agree(runtime_client, hr):
     assert set(pages) == set(ids)
     filtered = c.get(B + "/reports/reading", params={"q": prefix, "status": "OVERDUE"}).json()
     assert filtered["total"] == 2
-    export = c.get(B + "/reports/reading/export", params={"q": prefix, "status": "OVERDUE"})
+    export = c.get(B + "/reports/reading/export", params={"q": prefix, "status": "OVERDUE", "departmentId": str(uid("PRODUCTION"))})
     assert export.status_code == 200, export.text if export.status_code != 200 else ""
     assert export.headers["cache-control"] == "no-store"
     with ZipFile(BytesIO(export.content)) as archive:
@@ -184,6 +184,8 @@ def test_report_scope_pagination_filters_and_export_agree(runtime_client, hr):
         sheet = ET.fromstring(archive.read("xl/worksheets/sheet1.xml"))
         ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
         assert len(sheet.findall("s:sheetData/s:row", ns)) == 3  # header plus both filtered rows, not just the UI page
+        metadata = archive.read("xl/worksheets/sheet2.xml").decode()
+        assert "Sản xuất" in metadata and str(uid("PRODUCTION")) not in metadata
     for endpoint in ["reading", "training", "approvals", "incidents"]:
         denied = c.get(f"{B}/reports/{endpoint}", params={"departmentId": str(uid("TECHNICAL"))})
         assert denied.status_code == 403, denied.text

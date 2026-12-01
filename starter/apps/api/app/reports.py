@@ -12,6 +12,11 @@ from app.report_excel import workbook
 router = APIRouter(prefix="/api/v1/reports", tags=["Management reports"])
 Kind = Literal["reading", "training", "approvals", "incidents"]
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+REPORT_LABELS = {"reading": "Đọc tài liệu", "training": "Học và thi", "approvals": "Phê duyệt", "incidents": "Sự cố tái diễn"}
+TEXT_LABELS = {
+    "kind": {"ARTICLE": "Tri thức", "DOCUMENT": "Tài liệu", "INCIDENT_GUIDE": "Hướng dẫn sự cố", "COURSE": "Khóa học"},
+    "severity": {"LOW": "Thấp", "MEDIUM": "Trung bình", "HIGH": "Cao", "CRITICAL": "Nghiêm trọng"},
+}
 STATUS = {
     "READ": "Đã đọc",
     "UNREAD": "Chưa đọc",
@@ -219,14 +224,17 @@ def export(
                 value = STATUS.get(value, value)
             elif column["type"] == "datetime" and value:
                 value = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(TZ).strftime("%d/%m/%Y %H:%M:%S")
+            elif column["key"] in TEXT_LABELS:
+                value = TEXT_LABELS[column["key"]].get(value, value)
             values.append(value)
         rows.append(values)
+    department = conn.execute("SELECT name FROM departments WHERE id=%s", (departmentId,)).fetchone() if departmentId else None
     metadata = [
         ["Thông tin", "Giá trị"],
-        ["Báo cáo", kind],
+        ["Báo cáo", REPORT_LABELS[kind]],
         ["Từ ngày", str(data["since"])],
         ["Đến hết ngày", str(data["until"])],
-        ["Bộ phận", str(departmentId) if departmentId else "Tất cả trong phạm vi được cấp"],
+        ["Bộ phận", department["name"] if department else "Tất cả trong phạm vi được cấp"],
         ["Trạng thái", STATUS.get(status, status) if status else "Tất cả"],
         ["Tìm kiếm", q],
         ["Người xuất", user["full_name"]],

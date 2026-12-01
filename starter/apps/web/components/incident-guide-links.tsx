@@ -41,7 +41,12 @@ export function IncidentGuideLinks({
     api<GuideLink[]>(`/workspace/incidents/${incident.id}/guides`, {
       signal: abort.signal,
     })
-      .then(setLinks)
+      .then((result) => {
+        if (!abort.signal.aborted) {
+          setLinks(result);
+          setError("");
+        }
+      })
       .catch((e) => {
         if (!abort.signal.aborted) setError(e.message);
       });
@@ -150,7 +155,12 @@ export function IncidentGuideSource({ contentId }: { contentId: string }) {
     api<Source>(`/incident-guides/${contentId}/source`, {
       signal: abort.signal,
     })
-      .then(setSource)
+      .then((result) => {
+        if (!abort.signal.aborted) {
+          setSource(result);
+          setError("");
+        }
+      })
       .catch((e) => {
         if (
           !abort.signal.aborted &&

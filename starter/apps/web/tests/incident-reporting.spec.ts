@@ -189,6 +189,34 @@ test("Sự cố đã xác minh thành hướng dẫn được duyệt; báo cáo
     page.getByRole("cell", { name: title, exact: true }),
   ).toBeVisible();
   await screenshot(page, `reports-incidents-${info.project.name}`);
+  await page.route(
+    (url) => url.pathname === "/api/v1/reports/incidents",
+    (route) =>
+      route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: { message: "DEMO · Mất kết nối báo cáo" },
+        }),
+      }),
+    { times: 1 },
+  );
+  await page.getByRole("button", { name: "Làm mới", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "DEMO · Mất kết nối báo cáo",
+  );
+  await expect(
+    page.getByRole("cell", { name: title, exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Xuất Excel (.xlsx)", exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Tải lại báo cáo", exact: true })
+    .click();
+  await expect(
+    page.getByRole("cell", { name: title, exact: true }),
+  ).toBeVisible();
 });
 
 test("Nhân viên không xem hoặc xuất báo cáo quản lý", async ({ page }) => {
