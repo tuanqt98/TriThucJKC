@@ -19,6 +19,8 @@ class StrictInput(BaseModel):
 
 
 class CreateContent(StrictInput):
+    equipment_id: Optional[UUID] = None
+    tag_ids: Optional[list[UUID]] = Field(default=None, max_length=20)
     kind: Literal["DOCUMENT", "ARTICLE"]
     title: str = Field(min_length=1, max_length=200)
     body: dict
@@ -33,6 +35,8 @@ class VersionInput(StrictInput):
 
 
 class SaveContent(VersionInput):
+    equipment_id: Optional[UUID] = None
+    tag_ids: Optional[list[UUID]] = Field(default=None, max_length=20)
     title: Optional[str] = Field(default=None, min_length=1, max_length=200)
     body: dict
     process_id: Optional[UUID] = None
@@ -50,7 +54,7 @@ class ReviewContent(VersionInput):
 def execute(conn, function, action, data, request):
     # Function names are constants supplied by route code, never user input.
     payload = data.model_dump(mode="json")
-    for field in ("category_id", "effective_at", "section_order", "change_note", "attachment_sections"):
+    for field in ("category_id", "effective_at", "section_order", "change_note", "attachment_sections", "equipment_id", "tag_ids"):
         if field not in data.model_fields_set:
             payload.pop(field, None)
     try:

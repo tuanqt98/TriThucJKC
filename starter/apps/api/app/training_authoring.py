@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, Request
-from pydantic import Field
+from pydantic import Field, AwareDatetime
 from app.db import DB
 from app.workspace_schemas import CourseWorkspace, VersionResult, TrainingProgress
 from app.permissions import current_user, fail
@@ -22,6 +22,8 @@ class CourseVersionInput(StrictInput):
 
 
 class LessonInput(StrictInput):
+    id: Optional[UUID] = None
+    duration_minutes: int = Field(default=0, ge=0, le=1440)
     title: str = Field(min_length=1, max_length=200)
     body: dict
 
@@ -44,6 +46,7 @@ class CourseSave(CourseVersionInput):
 
 
 class CourseAssign(CourseVersionInput):
+    starts_at: Optional[AwareDatetime] = None
     user_id: Optional[UUID] = None
     department_id: Optional[UUID] = None
     due_at: Optional[datetime] = None

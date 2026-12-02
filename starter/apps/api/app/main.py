@@ -19,6 +19,8 @@ from app.document_versions import router as document_versions_router
 from app.draft_files import router as draft_files_router
 from app.incident_guides import router as incident_guides_router
 from app.reports import router as reports_router
+from app.library import router as library_router
+from app.training_media import router as training_media_router
 from app.config import settings
 from app.db import DB
 from app.schemas import ErrorResponse, Health
@@ -39,7 +41,11 @@ def create_app():
     async def boundary(request: Request, call_next):
         request.state.request_id = str(uuid.uuid4())
         length = request.headers.get("content-length", "0")
-        if not length.isdigit() or int(length) > settings().max_upload_bytes + 65536:
+        training_upload = (
+            request.method == "POST" and request.url.path.startswith("/api/v1/training/lessons/") and request.url.path.endswith("/assets")
+        )
+        limit = 50 * 1024 * 1024 if training_upload else settings().max_upload_bytes
+        if not length.isdigit() or int(length) > limit + 65536:
             response = JSONResponse(
                 status_code=413,
                 content={
@@ -95,7 +101,7 @@ def create_app():
     @app.get("/api/v1/health/ready", response_model=Health, tags=["System"])
     def ready(conn=DB):
         row = conn.execute("SELECT version_num FROM alembic_version").fetchone()
-        if not row or row["version_num"] != "013":
+        if not row or row["version_num"] != "015":
             raise HTTPException(503, {"code": "NOT_READY", "message": "Database chưa được migration."})
         if settings().require_runtime_role:
             role = conn.execute(
@@ -128,6 +134,8 @@ def create_app():
     app.include_router(draft_files_router)
     app.include_router(incident_guides_router)
     app.include_router(reports_router)
+    app.include_router(library_router)
+    app.include_router(training_media_router)
     # Explicit cookie security in generated contract (dependencies perform actual checks).
     original = app.openapi
 

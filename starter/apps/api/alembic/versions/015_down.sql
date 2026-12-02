@@ -1,0 +1,13 @@
+DROP POLICY progress_insert ON lesson_progress;
+DROP POLICY lesson_read ON lessons;
+CREATE POLICY lesson_read ON lessons FOR SELECT USING(jkc_assigned(course_version_id));
+DROP POLICY question_read ON quiz_questions;
+CREATE POLICY question_read ON quiz_questions FOR SELECT USING(jkc_assigned(course_version_id));
+CREATE POLICY progress_insert ON lesson_progress FOR INSERT WITH CHECK(EXISTS(SELECT 1 FROM course_assignments a JOIN lessons l ON l.course_version_id=a.course_version_id WHERE a.id=assignment_id AND a.user_id=jkc_user() AND l.id=lesson_id));
+DROP POLICY attempt_insert ON quiz_attempts;
+CREATE POLICY attempt_insert ON quiz_attempts FOR INSERT WITH CHECK(submitted_at IS NULL AND score IS NULL AND passed IS NULL AND EXISTS(SELECT 1 FROM course_assignments a WHERE a.id=assignment_id AND a.user_id=jkc_user()));
+DROP TABLE training_assets,training_certificates;
+DROP FUNCTION IF EXISTS jkc_course_metrics(uuid);
+DROP FUNCTION IF EXISTS jkc_training_asset_read(uuid),jkc_training_asset_write(text,jsonb,text),jkc_issue_certificate(uuid,text),jkc_certificate_fixed(),jkc_certificate_read(uuid,uuid);
+ALTER TABLE lessons DROP COLUMN duration_minutes;
+ALTER TABLE course_assignments DROP COLUMN starts_at;

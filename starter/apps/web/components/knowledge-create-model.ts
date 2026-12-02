@@ -50,6 +50,8 @@ export const LIMITS = {
 };
 
 export type FormValues = {
+  equipmentId?: string;
+  tagIds?: string[];
   title: string;
   processId: string;
   sections: Record<number, string>;
@@ -131,7 +133,13 @@ export function validate(v: FormValues, mode: "save" | "submit"): Errors {
 }
 
 export const snapshot = (v: FormValues) =>
-  JSON.stringify([v.title.trim(), v.processId, composeBody(v)]);
+  JSON.stringify([
+    v.title.trim(),
+    v.processId,
+    composeBody(v),
+    v.equipmentId || "",
+    [...(v.tagIds || [])].sort(),
+  ]);
 
 const ACCEPT = /\.(png|jpe?g|pdf)$/i;
 const MIMES = new Set(["image/png", "image/jpeg", "application/pdf"]);

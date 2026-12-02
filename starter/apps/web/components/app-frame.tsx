@@ -38,6 +38,7 @@ const links = [
   ["/incidents/manage", "Hồ sơ / tái diễn", "incident"],
   ["/learning/manage", "Quản lý đào tạo", "learning"],
   ["/admin/users", "Quản trị nhân sự", "team"],
+  ["/admin/taxonomy", "Thẻ & thiết bị", "incident"],
   ["/reports", "Báo cáo quản lý", "approval"],
 ];
 export function AppFrame({
@@ -69,7 +70,7 @@ export function AppFrame({
   const nav = user
     ? links.filter(
         ([href]) =>
-          (href !== "/admin/users" ||
+          (!href.startsWith("/admin/") ||
             user.roles.some((r) => r.code === "TECH_ADMIN")) &&
           (href !== "/approvals" || head) &&
           (href !== "/reports" ||

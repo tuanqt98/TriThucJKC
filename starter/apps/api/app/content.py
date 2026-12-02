@@ -26,10 +26,13 @@ SELECT = """SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner
     v.id AS version_id,v.version_number,v.body,v.status,v.created_at,v.approved_at,v.effective_at,
     coalesce(v.category_id,c.category_id) AS category_id,cat.name AS category_name,v.section_order,v.change_note,
     c.current_published_version_id=v.id AS is_current,
+    v.equipment_id,eq.name AS equipment_name,
+    coalesce((SELECT jsonb_agg(jsonb_build_object('id',t.id,'label',t.label) ORDER BY t.label) FROM version_tags vt JOIN tags t ON t.id=vt.tag_id WHERE vt.version_id=v.id),'[]') AS tags,
     u.full_name AS author_name,ua.full_name AS approver_name,pp.id AS process_id,pp.name AS process_name
     FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id
     LEFT JOIN departments d ON d.id=c.owner_department_id
     LEFT JOIN categories cat ON cat.id=coalesce(v.category_id,c.category_id)
+    LEFT JOIN equipment eq ON eq.id=v.equipment_id
     LEFT JOIN users u ON u.id=c.creator_id
     LEFT JOIN users ua ON ua.id=v.approved_by
     LEFT JOIN LATERAL (SELECT p.id,p.name FROM production_processes p WHERE p.id=coalesce(v.process_id,
@@ -56,7 +59,7 @@ def like_pattern(term):
 def match(count):
     return (
         " AND ".join(
-            f"({fold('coalesce(v.title,c.title)')} LIKE {fold(f'%(t{i})s::text')} OR {fold(BODY_TEXT)} LIKE {fold(f'%(t{i})s::text')})"
+            f"v.id IN (SELECT sv.id FROM content_versions sv WHERE sv.status='APPROVED' AND sv.search_text LIKE jkc_search_fold(%(t{i})s::text) UNION SELECT lv.id FROM content_versions lv JOIN contents lc ON lc.current_published_version_id=lv.id WHERE lv.title IS NULL AND jkc_search_fold(lc.title) LIKE jkc_search_fold(%(t{i})s::text) UNION SELECT current_published_version_id FROM contents WHERE jkc_search_fold(code) LIKE jkc_search_fold(%(t{i})s::text))"
             for i in range(count)
         )
         or "true"
@@ -163,9 +166,10 @@ def incident(id: uuid.UUID, user=Depends(current_user), conn=DB):
 @router.get("/my/learning", response_model=list[LearningView], tags=["Learning"])
 def learning(user=Depends(current_user), conn=DB):
     return conn.execute(
-        """SELECT a.id,c.title,v.version_number,a.due_at,a.completed_at,jkc_training_status(a.id) AS status,
+        """SELECT a.id,c.title,v.version_number,a.due_at,a.starts_at,a.completed_at,jkc_training_status(a.id) AS status,
+        (jkc_course_metrics(v.id)->>'duration_minutes')::integer AS duration_minutes,
         (SELECT count(*) FROM lesson_progress p WHERE p.assignment_id=a.id) AS completed_lessons,
-        (SELECT count(*) FROM lessons l WHERE l.course_version_id=v.id) AS total_lessons
+        (jkc_course_metrics(v.id)->>'total_lessons')::integer AS total_lessons
         FROM course_assignments a JOIN course_versions v ON v.id=a.course_version_id
         JOIN courses c ON c.id=v.course_id WHERE a.user_id=%s AND v.status='APPROVED' ORDER BY a.due_at NULLS LAST,a.id""",
         (user["id"],),

@@ -3,14 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, ApiError, type ContentPage, type User } from "./api";
+import { api, ApiError, type User } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
 import type { DocumentCategory } from "./document-editor";
 import {
   documentRows,
-  filterDocuments,
-  loadDocumentSnapshot,
   emptyFilters,
   readingLabels,
   type DocumentRecord,
@@ -19,6 +17,7 @@ import {
   type Filters,
 } from "./documents-model";
 import styles from "./documents-library.module.css";
+import { SearchClassFilters, taskFor, type LibraryPage } from "./taxonomy";
 
 function date(value: string) {
   return new Date(value).toLocaleDateString("vi-VN", {
@@ -47,6 +46,7 @@ export function DocumentsLibrary() {
     [draft, setDraft] = useState(""),
     [page, setPage] = useState(1),
     [moreFilters, setMoreFilters] = useState(false);
+  const [server, setServer] = useState<LibraryPage | null>(null);
   const [categories, setCategories] = useState<DocumentCategory[]>([]);
   const userId = user?.id;
   useEffect(() => {
@@ -78,30 +78,27 @@ export function DocumentsLibrary() {
           router.replace("/account");
           return;
         }
-        const [docs, tasks] = await Promise.allSettled([
-          loadDocumentSnapshot((p) =>
-            api<ContentPage>(`/documents?page=${p}&pageSize=100`),
-          ),
-          api<ReadingTask[]>("/my/reading"),
-        ]);
+        const query = new URLSearchParams({
+          kind: "DOCUMENT",
+          page: String(page),
+          pageSize: "5",
+          q: filters.query,
+          department: filters.department,
+          reading: filters.reading,
+          required: filters.required,
+          publication: filters.publication,
+        });
+        if (filters.category) query.set("categoryId", filters.category);
+        if (filters.version) query.set("version", filters.version);
+        if (filters.equipment) query.set("equipmentId", filters.equipment);
+        if (filters.tag) query.set("tagId", filters.tag);
+        const data = await api<LibraryPage>(`/library?${query}`);
         if (!active) return;
-        if (docs.status === "rejected") throw docs.reason;
-        if (
-          tasks.status === "rejected" &&
-          tasks.reason instanceof ApiError &&
-          tasks.reason.status === 401
-        ) {
-          router.replace("/login");
-          return;
-        }
-        setDocuments(docs.value);
-        if (tasks.status === "fulfilled") setReading(tasks.value);
-        else {
-          setFilters((f) => ({ ...f, reading: "", required: "" }));
-          setReadingError(
-            "Không tải được trạng thái xác nhận đọc. Danh sách tài liệu vẫn có thể tra cứu.",
-          );
-        }
+        setServer(data);
+        setDocuments(data.items as DocumentRecord[]);
+        setReading(
+          data.items.map(taskFor).filter((t): t is ReadingTask => !!t),
+        );
         setClock(Date.now());
       } catch (e) {
         if (!active) return;
@@ -117,36 +114,25 @@ export function DocumentsLibrary() {
     return () => {
       active = false;
     };
-  }, [router, revision]);
-  const rows = documentRows(documents, reading, clock),
-    filtered = filterDocuments(rows, filters);
-  const pageSize = 5,
-    pages = Math.max(1, Math.ceil(filtered.length / pageSize)),
-    shown = filtered.slice((page - 1) * pageSize, page * pageSize);
-  const departments = [
-    ...new Map(
-      documents.map((d) => [
-        d.owner_department_id || "unknown",
-        d.department_name || "Chưa có thông tin",
-      ]),
-    ).entries(),
-  ].sort((a, b) => a[1].localeCompare(b[1], "vi"));
-  const versions = [...new Set(documents.map((d) => d.version_number))].sort(
-    (a, b) => b - a,
+  }, [router, revision, filters, page]);
+  const rows = documentRows(documents, reading, clock);
+  const currentPage = server?.page || page;
+  const pages = server?.pages || 1,
+    shown = rows;
+  const departments = (server?.facets.departments || []).map(
+    (d) =>
+      [d.id || "unknown", d.name || "Chưa có thông tin"] as [string, string],
   );
-  const assigned = rows.filter((r) => r.task),
-    acknowledged = assigned.filter(
-      (r) => r.readingState === "ACKNOWLEDGED",
-    ).length;
-  const pending = rows.filter((r) => r.readingState === "PENDING").length,
-    overdue = rows.filter((r) => r.readingState === "OVERDUE").length;
-  const required = [...assigned].sort(
-    (a, b) =>
-      (a.readingState === "ACKNOWLEDGED" ? 1 : 0) -
-        (b.readingState === "ACKNOWLEDGED" ? 1 : 0) ||
-      (a.task!.due_at ? Date.parse(a.task!.due_at) : Infinity) -
-        (b.task!.due_at ? Date.parse(b.task!.due_at) : Infinity),
-  );
+  const versions = server?.facets.versions || [];
+  const acknowledged = server?.summary.acknowledged || 0,
+    pending = server?.summary.pending || 0,
+    overdue = server?.summary.overdue || 0;
+  const assigned = { length: server?.summary.assigned || 0 };
+  const required = (server?.required || []).map((d) => ({
+    document: d as DocumentRecord,
+    task: taskFor(d),
+    readingState: d.reading_state || "NOT_ASSIGNED",
+  })) as DocumentRow[];
   function change<K extends keyof Filters>(key: K, value: Filters[K]) {
     setFilters((f) => ({ ...f, [key]: value }));
     setPage(1);
@@ -212,6 +198,11 @@ export function DocumentsLibrary() {
             />
           </div>
         </section>
+        <SearchClassFilters
+          equipment={filters.equipment || ""}
+          tag={filters.tag || ""}
+          onChange={(key, value) => change(key, value)}
+        />
         {loading ? (
           <div
             className={styles.loading}
@@ -245,7 +236,12 @@ export function DocumentsLibrary() {
               >
                 <h2>Tổng quan tài liệu</h2>
                 {[
-                  ["Tổng số tài liệu", documents.length, "", "document"],
+                  [
+                    "Tổng số tài liệu",
+                    server?.summary.total || 0,
+                    "",
+                    "document",
+                  ],
                   [
                     "Chờ xác nhận",
                     reading === null ? "—" : pending,
@@ -292,7 +288,7 @@ export function DocumentsLibrary() {
                     aria-current={!filters.category ? "page" : undefined}
                     onClick={reset}
                   >
-                    Tất cả <span>({documents.length})</span>
+                    Tất cả <span>({server?.summary.total || 0})</span>
                   </button>
                   {categories.map((category) => (
                     <button
@@ -304,12 +300,7 @@ export function DocumentsLibrary() {
                     >
                       {category.name}{" "}
                       <span>
-                        (
-                        {
-                          documents.filter((d) => d.category_id === category.id)
-                            .length
-                        }
-                        )
+                        ({server?.facets.categories[category.id] || 0})
                       </span>
                     </button>
                   ))}
@@ -443,7 +434,7 @@ export function DocumentsLibrary() {
                   </div>
                 )}
                 <div className={styles.results} role="status">
-                  {filtered.length} tài liệu phù hợp · Phiên bản đã ban hành
+                  {server?.total || 0} tài liệu phù hợp · Phiên bản đã ban hành
                   hiện hành
                 </div>
                 {shown.length ? (
@@ -594,7 +585,7 @@ export function DocumentsLibrary() {
                   <div className={styles.empty}>
                     <Icon name="search" />
                     <h2>
-                      {documents.length
+                      {server?.summary.total || 0
                         ? "Không tìm thấy kết quả phù hợp."
                         : "Chưa có tài liệu được quyền xem."}
                     </h2>
@@ -607,17 +598,17 @@ export function DocumentsLibrary() {
                   aria-label="Phân trang tài liệu"
                 >
                   <button
-                    disabled={page <= 1}
-                    onClick={() => setPage((p) => p - 1)}
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage(currentPage - 1)}
                   >
                     Trang trước
                   </button>
                   <span>
-                    Trang {page}/{pages}
+                    Trang {currentPage}/{pages}
                   </span>
                   <button
-                    disabled={page >= pages}
-                    onClick={() => setPage((p) => p + 1)}
+                    disabled={currentPage >= pages}
+                    onClick={() => setPage(currentPage + 1)}
                   >
                     Trang sau
                   </button>

@@ -3,11 +3,18 @@
 // (lessons, questions WITHOUT answer keys, attempts). Grading and completion are server-side only.
 
 export type LearningStatus =
-  "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "OVERDUE";
+  | "SCHEDULED"
+  | "NOT_STARTED"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "FAILED"
+  | "OVERDUE";
 export type LearningItem = {
   id: string;
   title: string;
   version_number: number;
+  starts_at?: string | null;
+  duration_minutes?: number;
   due_at: string | null;
   completed_at: string | null;
   status: LearningStatus | string;
@@ -25,6 +32,9 @@ export type Attempt = {
   pass_score_snapshot: string | number | null;
 };
 export type CourseDetail = {
+  total_lessons?: number;
+  starts_at?: string | null;
+  duration_minutes?: number;
   id: string;
   title: string;
   course_version_id: string;
@@ -36,6 +46,7 @@ export type CourseDetail = {
     id: string;
     title: string;
     body: Record<string, unknown>;
+    duration_minutes?: number;
     completed: boolean;
   }[];
   questions: {
@@ -47,6 +58,7 @@ export type CourseDetail = {
 };
 
 export const STATUS_ORDER: LearningStatus[] = [
+  "SCHEDULED",
   "NOT_STARTED",
   "IN_PROGRESS",
   "COMPLETED",
@@ -54,6 +66,7 @@ export const STATUS_ORDER: LearningStatus[] = [
   "FAILED",
 ];
 export const statusLabel: Record<LearningStatus, string> = {
+  SCHEDULED: "Chưa đến lịch",
   NOT_STARTED: "Chưa bắt đầu",
   IN_PROGRESS: "Đang học",
   COMPLETED: "Hoàn thành",
@@ -87,6 +100,7 @@ export function progress(
 }
 
 export function ctaLabel(i: LearningItem) {
+  if (i.status === "SCHEDULED") return "Xem lịch học";
   if (i.status === "COMPLETED") return "Xem lại khóa học";
   if (i.status === "FAILED") return "Xem kết quả";
   return i.completed_lessons > 0 ? "Tiếp tục học" : "Bắt đầu học";

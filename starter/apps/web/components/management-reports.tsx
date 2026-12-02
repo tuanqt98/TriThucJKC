@@ -35,7 +35,14 @@ const labels: Record<Kind, string> = {
 };
 const states: Record<Kind, string[]> = {
   reading: ["READ", "UNREAD", "OVERDUE", "SCHEDULED"],
-  training: ["COMPLETED", "OVERDUE", "FAILED", "IN_PROGRESS", "NOT_STARTED"],
+  training: [
+    "COMPLETED",
+    "OVERDUE",
+    "FAILED",
+    "IN_PROGRESS",
+    "NOT_STARTED",
+    "SCHEDULED",
+  ],
   approvals: ["PENDING", "APPROVED", "CHANGES_REQUESTED", "REJECTED"],
   incidents: ["VERIFIED", "UNVERIFIED"],
 };
@@ -140,6 +147,8 @@ export function ManagementReports() {
   function value(row: Row, col: Column) {
     const raw = row[col.key];
     if (raw === null || raw === undefined) return "—";
+    if (col.type === "status" && kind === "training" && raw === "SCHEDULED")
+      return "Chưa đến lịch";
     if (col.type === "status")
       return catalog?.statuses[String(raw)] || String(raw);
     if (col.type === "datetime")
@@ -279,7 +288,9 @@ export function ManagementReports() {
                   <option value="">Tất cả trạng thái</option>
                   {states[kind].map((s) => (
                     <option key={s} value={s}>
-                      {catalog?.statuses[s] || s}
+                      {kind === "training" && s === "SCHEDULED"
+                        ? "Chưa đến lịch"
+                        : catalog?.statuses[s] || s}
                     </option>
                   ))}
                 </select>
@@ -327,7 +338,11 @@ export function ManagementReports() {
                     </article>
                     {Object.entries(data.summary).map(([status, count]) => (
                       <article key={status}>
-                        <small>{catalog?.statuses[status] || status}</small>
+                        <small>
+                          {kind === "training" && status === "SCHEDULED"
+                            ? "Chưa đến lịch"
+                            : catalog?.statuses[status] || status}
+                        </small>
                         <strong>{count}</strong>
                       </article>
                     ))}

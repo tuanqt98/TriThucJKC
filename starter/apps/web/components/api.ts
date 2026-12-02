@@ -9,6 +9,9 @@ export type User = {
   csrf_token: string;
 };
 export type Content = {
+  equipment_id?: string | null;
+  equipment_name?: string | null;
+  tags?: { id: string; label: string }[];
   id: string;
   code: string;
   kind: string;

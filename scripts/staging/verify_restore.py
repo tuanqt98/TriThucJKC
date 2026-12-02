@@ -39,6 +39,9 @@ TABLES = [
     "content_acl",
     "content_processes",
     "content_tags",
+    "version_tags",
+    "training_assets",
+    "training_certificates",
     "incidents",
     "incident_solutions",
     "incident_guide_links",
@@ -161,7 +164,7 @@ else:
         "result": "PASS",
         "project": args.project,
         "database": f"{len(TABLES)} tables: exact row counts and SHA-256 canonical row fingerprints match before post-restore login",
-        "files": "archive checksum and every database attachment SHA-256 validated during restore; protected download works",
+        "files": "archive checksum and every content/training asset SHA-256 validated during restore; protected download works",
         "application": "CA-verified HTTPS login; reading acknowledgement and quiz history retained",
         "tables": rows,
     }

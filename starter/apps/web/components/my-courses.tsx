@@ -301,6 +301,11 @@ export function MyCourses() {
                       <div className={styles.cardBody}>
                         <div className={styles.cardHead}>
                           <h2>{i.title}</h2>
+                          <p>
+                            {i.duration_minutes || 0} phút dự kiến
+                            {i.starts_at &&
+                              ` · Mở học: ${new Date(i.starts_at).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}`}
+                          </p>
                           <span
                             className={`${styles.badge} ${styles[i.status] || ""}`}
                           >

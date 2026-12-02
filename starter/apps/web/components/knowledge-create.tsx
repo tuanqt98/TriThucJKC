@@ -33,6 +33,7 @@ import {
   type FormValues,
 } from "./knowledge-create-model";
 import styles from "./knowledge-create.module.css";
+import { ClassificationFields } from "./taxonomy";
 
 type Process = { id: string; code: string; name: string };
 type Draft = {
@@ -44,6 +45,8 @@ type Draft = {
   remark?: string | null;
 };
 type Workspace = Draft & {
+  equipment_id?: string | null;
+  tag_ids?: string[];
   title: string;
   kind: string;
   body: Record<string, unknown>;
@@ -155,6 +158,8 @@ export function KnowledgeCreate() {
             return;
           }
           const next: FormValues = {
+            equipmentId: own.equipment_id || "",
+            tagIds: own.tag_ids || [],
             title: own.title,
             processId: own.process_id || "",
             ...readBody(own.body),
@@ -239,6 +244,8 @@ export function KnowledgeCreate() {
                 title: values.title.trim(),
                 body,
                 process_id: values.processId || null,
+                equipment_id: values.equipmentId || null,
+                tag_ids: values.tagIds || [],
               }),
             },
             csrf,
@@ -253,6 +260,8 @@ export function KnowledgeCreate() {
                 body,
                 visibility: "DEPARTMENT",
                 process_id: values.processId || null,
+                equipment_id: values.equipmentId || null,
+                tag_ids: values.tagIds || [],
               }),
             },
             csrf,
@@ -614,7 +623,9 @@ export function KnowledgeCreate() {
                       </span>
                       <select
                         value={values.processId}
-                        onChange={(e) => update({ processId: e.target.value })}
+                        onChange={(e) =>
+                          update({ processId: e.target.value, equipmentId: "" })
+                        }
                         aria-invalid={!!errors.processId}
                         aria-describedby={
                           errors.processId ? "err-process" : undefined
@@ -648,6 +659,17 @@ export function KnowledgeCreate() {
                   </div>
                 </section>
 
+                <section className={styles.card}>
+                  <h2>Thẻ và thiết bị áp dụng</h2>
+                  <ClassificationFields
+                    equipment={values.equipmentId || ""}
+                    tags={values.tagIds || []}
+                    processId={values.processId}
+                    onChange={(equipmentId, tagIds) =>
+                      update({ equipmentId, tagIds })
+                    }
+                  />
+                </section>
                 <div className={styles.sections}>
                   {SECTIONS.map((s) => (
                     <section key={s.n} className={styles.card}>

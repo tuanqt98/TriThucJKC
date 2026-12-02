@@ -89,6 +89,11 @@ class ContentView(BaseModel):
     section_order: list[str] = []
     change_note: str = ""
     is_current: bool = True
+    equipment_id: Optional[UUID] = None
+    equipment_name: Optional[str] = None
+    tags: list[dict] = []
+    reading_state: Optional[str] = None
+    reading_task: Optional[dict] = None
 
 
 class ContentPage(BaseModel):
@@ -109,6 +114,8 @@ class DashboardView(BaseModel):
 
 
 class LearningView(BaseModel):
+    starts_at: Optional[datetime] = None
+    duration_minutes: int = 0
     status: str
     id: UUID
     title: str

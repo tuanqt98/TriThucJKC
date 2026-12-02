@@ -19,6 +19,8 @@ export type DocumentRow = {
   readingState: ReadingState;
 };
 export type Filters = {
+  equipment?: string;
+  tag?: string;
   query: string;
   department: string;
   version: string;

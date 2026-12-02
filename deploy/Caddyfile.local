@@ -3,7 +3,7 @@
 }
 :80 {
     request_body {
-        max_size 11MB
+        max_size 53MB
     }
     respond /healthz "ok" 200
     handle /api/* {

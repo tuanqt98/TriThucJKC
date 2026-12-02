@@ -221,7 +221,7 @@ def export(
         for column in data["columns"]:
             value = row.get(column["key"])
             if column["type"] == "status":
-                value = STATUS.get(value, value)
+                value = "Chưa đến lịch" if kind == "training" and value == "SCHEDULED" else STATUS.get(value, value)
             elif column["type"] == "datetime" and value:
                 value = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(TZ).strftime("%d/%m/%Y %H:%M:%S")
             elif column["key"] in TEXT_LABELS:

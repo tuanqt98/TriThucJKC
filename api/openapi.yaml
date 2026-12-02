@@ -6113,6 +6113,920 @@ paths:
           description: Service Unavailable
       security:
       - sessionCookie: []
+  /api/v1/taxonomy:
+    get:
+      tags:
+      - Library search
+      summary: Taxonomy
+      operationId: taxonomy_api_v1_taxonomy_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Taxonomy Api V1 Taxonomy Get
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+  /api/v1/taxonomy/{kind}:
+    post:
+      tags:
+      - Library search
+      summary: Create Taxonomy
+      operationId: create_taxonomy_api_v1_taxonomy__kind__post
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          enum:
+          - tag
+          - equipment
+          type: string
+          title: Kind
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaxonomyInput'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Create Taxonomy Api V1 Taxonomy  Kind  Post
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/library:
+    get:
+      tags:
+      - Library search
+      summary: Library
+      operationId: library_api_v1_library_get
+      parameters:
+      - name: kind
+        in: query
+        required: false
+        schema:
+          enum:
+          - KNOWLEDGE
+          - DOCUMENT
+          - ARTICLE
+          - INCIDENT_GUIDE
+          - ALL
+          type: string
+          default: KNOWLEDGE
+          title: Kind
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+          default: ''
+          title: Q
+      - name: processId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Processid
+      - name: equipmentId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Equipmentid
+      - name: tagId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Tagid
+      - name: department
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 36
+          default: ''
+          title: Department
+      - name: categoryId
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Categoryid
+      - name: version
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+          title: Version
+      - name: reading
+        in: query
+        required: false
+        schema:
+          enum:
+          - ''
+          - PENDING
+          - ACKNOWLEDGED
+          - OVERDUE
+          - NOT_ASSIGNED
+          type: string
+          default: ''
+          title: Reading
+      - name: required
+        in: query
+        required: false
+        schema:
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          type: string
+          default: ''
+          title: Required
+      - name: publication
+        in: query
+        required: false
+        schema:
+          enum:
+          - ''
+          - APPROVED
+          - EFFECTIVE
+          - SCHEDULED
+          type: string
+          default: ''
+          title: Publication
+      - name: sort
+        in: query
+        required: false
+        schema:
+          enum:
+          - newest
+          - oldest
+          - title
+          type: string
+          default: newest
+          title: Sort
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000000
+          minimum: 1
+          default: 1
+          title: Page
+      - name: pageSize
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 12
+          title: Pagesize
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryPage'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/training/versions/{id}/assets:
+    get:
+      tags:
+      - Training media and certificates
+      summary: Assets
+      operationId: assets_api_v1_training_versions__id__assets_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TrainingAsset'
+                title: Response Assets Api V1 Training Versions  Id  Assets Get
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/training/lessons/{lesson_id}/assets:
+    post:
+      tags:
+      - Training media and certificates
+      summary: Upload
+      operationId: upload_api_v1_training_lessons__lesson_id__assets_post
+      parameters:
+      - name: lesson_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Lesson Id
+      - name: course_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Course Id
+      - name: version_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Version Id
+      - name: revision
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          title: Revision
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_upload_api_v1_training_lessons__lesson_id__assets_post'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Upload Api V1 Training Lessons  Lesson Id  Assets
+                  Post
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/training/assets/{id}:
+    delete:
+      tags:
+      - Training media and certificates
+      summary: Remove
+      operationId: remove_api_v1_training_assets__id__delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseVersionInput'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Remove Api V1 Training Assets  Id  Delete
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/training/assets/{id}/download:
+    get:
+      tags:
+      - Training media and certificates
+      summary: Download
+      operationId: download_api_v1_training_assets__id__download_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/my/learning/{id}/certificate:
+    post:
+      tags:
+      - Training media and certificates
+      summary: Issue
+      operationId: issue_api_v1_my_learning__id__certificate_post
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Certificate'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
+  /api/v1/training/certificates/{id}:
+    get:
+      tags:
+      - Training media and certificates
+      summary: Certificate
+      operationId: certificate_api_v1_training_certificates__id__get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Certificate'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Request Entity Too Large
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Entity
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+      security:
+      - sessionCookie: []
 components:
   schemas:
     AcknowledgeInput:
@@ -6539,6 +7453,67 @@ components:
       required:
       - file
       title: Body_upload_api_v1_content_versions__id__attachments_post
+    Body_upload_api_v1_training_lessons__lesson_id__assets_post:
+      properties:
+        file:
+          type: string
+          format: binary
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_upload_api_v1_training_lessons__lesson_id__assets_post
+    Certificate:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        assignment_id:
+          type: string
+          format: uuid
+          title: Assignment Id
+        user_id:
+          type: string
+          format: uuid
+          title: User Id
+        course_version_id:
+          type: string
+          format: uuid
+          title: Course Version Id
+        learner_name:
+          type: string
+          title: Learner Name
+        course_title:
+          type: string
+          title: Course Title
+        version_number:
+          type: integer
+          title: Version Number
+        score:
+          type: number
+          title: Score
+        completed_at:
+          type: string
+          format: date-time
+          title: Completed At
+        issued_at:
+          type: string
+          format: date-time
+          title: Issued At
+      type: object
+      required:
+      - id
+      - assignment_id
+      - user_id
+      - course_version_id
+      - learner_name
+      - course_title
+      - version_number
+      - score
+      - completed_at
+      - issued_at
+      title: Certificate
     Column:
       properties:
         key:
@@ -6681,6 +7656,35 @@ components:
           type: boolean
           title: Is Current
           default: true
+        equipment_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Equipment Id
+        equipment_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Equipment Name
+        tags:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Tags
+          default: []
+        reading_state:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reading State
+        reading_task:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Reading Task
       type: object
       required:
       - id
@@ -6714,6 +7718,19 @@ components:
         status:
           type: string
           title: Status
+        equipment_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Equipment Id
+        tag_ids:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Tag Ids
+          default: []
         title:
           type: string
           title: Title
@@ -6811,6 +7828,12 @@ components:
           type: integer
           minimum: 1.0
           title: Revision
+        starts_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Starts At
         user_id:
           anyOf:
           - type: string
@@ -6850,6 +7873,20 @@ components:
       title: CourseCreate
     CourseDetail:
       properties:
+        total_lessons:
+          type: integer
+          title: Total Lessons
+          default: 0
+        starts_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Starts At
+        duration_minutes:
+          type: integer
+          title: Duration Minutes
+          default: 0
         id:
           type: string
           format: uuid
@@ -7052,6 +8089,21 @@ components:
       title: CourseWorkspace
     CreateContent:
       properties:
+        equipment_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Equipment Id
+        tag_ids:
+          anyOf:
+          - items:
+              type: string
+              format: uuid
+            type: array
+            maxItems: 20
+          - type: 'null'
+          title: Tag Ids
         kind:
           type: string
           enum:
@@ -7607,6 +8659,16 @@ components:
       title: IncidentWorkspace
     LearningView:
       properties:
+        starts_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Starts At
+        duration_minutes:
+          type: integer
+          title: Duration Minutes
+          default: 0
         status:
           type: string
           title: Status
@@ -7651,6 +8713,10 @@ components:
       title: LearningView
     Lesson:
       properties:
+        duration_minutes:
+          type: integer
+          title: Duration Minutes
+          default: 0
         id:
           type: string
           format: uuid
@@ -7674,6 +8740,10 @@ components:
       title: Lesson
     LessonAuthoring:
       properties:
+        duration_minutes:
+          type: integer
+          title: Duration Minutes
+          default: 0
         id:
           type: string
           format: uuid
@@ -7697,6 +8767,18 @@ components:
       title: LessonAuthoring
     LessonInput:
       properties:
+        id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Id
+        duration_minutes:
+          type: integer
+          maximum: 1440.0
+          minimum: 0.0
+          title: Duration Minutes
+          default: 0
         title:
           type: string
           maxLength: 200
@@ -7712,6 +8794,54 @@ components:
       - title
       - body
       title: LessonInput
+    LibraryPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ContentView'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        pageSize:
+          type: integer
+          title: Pagesize
+        pages:
+          type: integer
+          title: Pages
+        facets:
+          additionalProperties: true
+          type: object
+          title: Facets
+        summary:
+          additionalProperties: true
+          type: object
+          title: Summary
+        required:
+          items:
+            $ref: '#/components/schemas/ContentView'
+          type: array
+          title: Required
+        generated_at:
+          type: string
+          format: date-time
+          title: Generated At
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - pageSize
+      - pages
+      - facets
+      - summary
+      - required
+      - generated_at
+      title: LibraryPage
     LoginInput:
       properties:
         username:
@@ -8268,6 +9398,21 @@ components:
           type: integer
           minimum: 1.0
           title: Revision
+        equipment_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Equipment Id
+        tag_ids:
+          anyOf:
+          - items:
+              type: string
+              format: uuid
+            type: array
+            maxItems: 20
+          - type: 'null'
+          title: Tag Ids
         title:
           anyOf:
           - type: string
@@ -8414,6 +9559,71 @@ components:
       required:
       - answers
       title: Submission
+    TaxonomyInput:
+      properties:
+        label:
+          type: string
+          maxLength: 60
+          title: Label
+          default: ''
+        name:
+          type: string
+          maxLength: 150
+          title: Name
+          default: ''
+        code:
+          type: string
+          maxLength: 50
+          title: Code
+          default: ''
+        process_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Process Id
+      additionalProperties: false
+      type: object
+      title: TaxonomyInput
+    TrainingAsset:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        lesson_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Lesson Id
+        course_version_id:
+          type: string
+          format: uuid
+          title: Course Version Id
+        filename:
+          type: string
+          title: Filename
+        mime_type:
+          type: string
+          title: Mime Type
+        byte_size:
+          type: integer
+          title: Byte Size
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - lesson_id
+      - course_version_id
+      - filename
+      - mime_type
+      - byte_size
+      - created_at
+      title: TrainingAsset
     TrainingProgress:
       properties:
         id:

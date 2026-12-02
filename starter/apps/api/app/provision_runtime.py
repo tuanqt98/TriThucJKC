@@ -6,7 +6,7 @@ import psycopg
 from psycopg import sql
 from app.config import settings
 
-READ = """alembic_version departments users roles permissions production_processes categories tags
+READ = """alembic_version departments users roles permissions production_processes categories tags equipment version_tags training_assets training_certificates
 contents content_versions content_acl content_processes content_tags approvals approval_events
 attachments reading_assignments reading_acks courses course_versions lessons quiz_questions
 course_assignments lesson_progress quiz_attempts quiz_responses user_roles sessions login_limits password_resets""".split()
@@ -79,6 +79,12 @@ def provision(conn, username, password):
         "jkc_incident_guides(uuid)",
         "jkc_incident_guide_source(uuid)",
         "jkc_report_departments()",
+        "jkc_taxonomy_create(text,jsonb,text)",
+        "jkc_training_asset_read(uuid)",
+        "jkc_training_asset_write(text,jsonb,text)",
+        "jkc_issue_certificate(uuid,text)",
+        "jkc_certificate_read(uuid,uuid)",
+        "jkc_course_metrics(uuid)",
         "jkc_report_rows(text,uuid,timestamptz,timestamptz,timestamptz)",
     ]:
         conn.execute(sql.SQL("REVOKE ALL ON FUNCTION {} FROM PUBLIC").format(sql.SQL(signature)))

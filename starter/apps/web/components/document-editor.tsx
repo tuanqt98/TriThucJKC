@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, type User } from "./api";
 import { Icon } from "./icon";
 import type { AttachmentFile } from "./document-detail-model";
+import { ClassificationFields } from "./taxonomy";
 import styles from "./document-editor.module.css";
 
 export type DocumentDraft = {
@@ -15,6 +16,8 @@ export type DocumentDraft = {
   can_edit: boolean;
   kind?: string;
   process_id?: string | null;
+  equipment_id?: string | null;
+  tag_ids?: string[];
   category_id?: string | null;
   effective_at?: string | null;
   section_order?: string[];
@@ -69,6 +72,8 @@ export function DocumentEditor({
   onSubmit: () => void;
   onBusy: (value: boolean) => void;
 }) {
+  const [equipment, setEquipment] = useState(doc.equipment_id || "");
+  const [tags, setTags] = useState<string[]>(doc.tag_ids || []);
   const [sections, setSections] = useState(() => initialSections(doc));
   const [title, setTitle] = useState(doc.title),
     [category, setCategory] = useState(doc.category_id || "");
@@ -177,6 +182,8 @@ export function DocumentEditor({
             process_id: doc.process_id || null,
             body,
             category_id: category || null,
+            equipment_id: equipment || null,
+            tag_ids: tags,
             effective_at: effective ? `${effective}T00:00:00+07:00` : null,
             section_order: names,
             change_note: note,
@@ -261,6 +268,16 @@ export function DocumentEditor({
             }}
           />
         </label>
+        <ClassificationFields
+          equipment={equipment}
+          tags={tags}
+          processId={doc.process_id}
+          onChange={(e, t) => {
+            setEquipment(e);
+            setTags(t);
+            setDirty(true);
+          }}
+        />
         <div className={styles.sectionHeading}>
           <h3>Các mục nội dung</h3>
           <span>{sections.length} / 50 mục</span>

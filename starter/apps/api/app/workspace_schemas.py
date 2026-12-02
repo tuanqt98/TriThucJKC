@@ -13,6 +13,8 @@ class VersionResult(BaseModel):
 
 
 class ContentWorkspace(VersionResult):
+    equipment_id: Optional[UUID] = None
+    tag_ids: list[UUID] = []
     title: str
     kind: str
     visibility: str
@@ -54,6 +56,7 @@ class ReadingProgress(BaseModel):
 
 
 class LessonAuthoring(BaseModel):
+    duration_minutes: int = 0
     id: UUID
     title: str
     body: dict

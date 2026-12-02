@@ -16,12 +16,11 @@ import { LIBRARY_FROM_KEY, LIBRARY_QUERY_KEY } from "./knowledge-detail-model";
 import { Icon } from "./icon";
 import {
   activeFilterCount,
-  applyFilters,
   defaultState,
+  PAGE_SIZE,
   detailHref,
   excerpt,
   kindLabels,
-  loadAll,
   readState,
   sortLabels,
   thumbnail,
@@ -31,6 +30,7 @@ import {
   type Sort,
 } from "./knowledge-model";
 import styles from "./knowledge-library.module.css";
+import { SearchClassFilters, type LibraryPage } from "./taxonomy";
 
 type Process = Dashboard["processes"][number];
 type Failure = { kind: "forbidden" | "error"; message: string };
@@ -82,7 +82,7 @@ export function KnowledgeLibrary() {
   const [draft, setDraft] = useState(state.q);
   const [user, setUser] = useState<User | null>(null),
     [processes, setProcesses] = useState<Process[]>([]),
-    [items, setItems] = useState<Content[] | null>(null),
+    [server, setServer] = useState<LibraryPage | null>(null),
     [recent, setRecent] = useState<Content[] | null>(null),
     [failure, setFailure] = useState<Failure | null>(null),
     [loading, setLoading] = useState(true),
@@ -130,32 +130,37 @@ export function KnowledgeLibrary() {
     return () => clearTimeout(t);
   }, [draft, state.q]);
 
-  // Server-side filters (q, process) -> fetch full snapshot of articles + incident guides.
+  // Fetch the requested page and scoped counts together from the server.
   useEffect(() => {
     const id = ++request.current;
     const controller = new AbortController();
     Promise.resolve().then(async () => {
       setLoading(true);
       setFailure(null);
-      const query = (endpoint: string) => (page: number) =>
-        api<ContentPage>(
-          `${endpoint}?q=${encodeURIComponent(state.q)}&page=${page}&pageSize=100${state.process ? `&processId=${encodeURIComponent(state.process)}` : ""}`,
-          { signal: controller.signal },
-        );
       try {
-        const [articles, incidents] = await Promise.all([
-          loadAll(query("/articles")),
-          loadAll(query("/incidents")),
-        ]);
-        if (id !== request.current) return; // newer search already started
-        setItems([...articles, ...incidents]);
+        const query = new URLSearchParams({
+          kind: state.type || "KNOWLEDGE",
+          q: state.q,
+          page: String(state.page),
+          pageSize: String(PAGE_SIZE),
+          sort: state.sort,
+          department: state.department,
+        });
+        if (state.process) query.set("processId", state.process);
+        if (state.equipment) query.set("equipmentId", state.equipment);
+        if (state.tag) query.set("tagId", state.tag);
+        const result = await api<LibraryPage>(`/library?${query}`, {
+          signal: controller.signal,
+        });
+        if (id !== request.current) return;
+        setServer(result);
       } catch (e) {
         if (id !== request.current || controller.signal.aborted) return;
         if (e instanceof ApiError && e.status === 401) {
           router.replace("/login");
           return;
         }
-        setItems(null);
+        setServer(null);
         setFailure(
           e instanceof ApiError && e.status === 403
             ? { kind: "forbidden", message: e.message }
@@ -172,7 +177,18 @@ export function KnowledgeLibrary() {
       }
     });
     return () => controller.abort();
-  }, [state.q, state.process, revision, router]);
+  }, [
+    state.q,
+    state.process,
+    state.type,
+    state.department,
+    state.sort,
+    state.page,
+    state.equipment,
+    state.tag,
+    revision,
+    router,
+  ]);
 
   // Keep URL in sync (shareable links, Back from an article restores the list).
   useEffect(() => {
@@ -195,21 +211,10 @@ export function KnowledgeLibrary() {
     return () => window.removeEventListener("keydown", onKey);
   }, [sheet]);
 
-  const result = useMemo(
-    () => (items ? applyFilters(items, state) : null),
-    [items, state],
-  );
-  const departments = useMemo(
-    () =>
-      [
-        ...new Map(
-          (items || []).map((i) => [
-            i.owner_department_id || "unknown",
-            i.department_name || "Chưa có thông tin",
-          ]),
-        ).entries(),
-      ].sort((a, b) => a[1].localeCompare(b[1], "vi")),
-    [items],
+  const result = server;
+  const departments = (server?.facets.departments || []).map(
+    (d) =>
+      [d.id || "unknown", d.name || "Chưa có thông tin"] as [string, string],
   );
   const processCode = useMemo(
     () => new Map(processes.map((p) => [p.id, p.code])),
@@ -316,6 +321,13 @@ export function KnowledgeLibrary() {
 
         <div className={styles.layout}>
           <section className={styles.library} aria-label="Kết quả tri thức">
+            <SearchClassFilters
+              equipment={state.equipment || ""}
+              tag={state.tag || ""}
+              onChange={(key, value) =>
+                setState((s) => ({ ...s, [key]: value, page: 1 }))
+              }
+            />
             <form
               role="search"
               className={styles.search}
@@ -559,6 +571,16 @@ export function KnowledgeLibrary() {
                             </span>
                           )}
                           <span className={styles.tags}>
+                            {item.equipment_name && (
+                              <span className={styles.tagProcess}>
+                                {item.equipment_name}
+                              </span>
+                            )}
+                            {item.tags?.map((t) => (
+                              <span className={styles.tagKind} key={t.id}>
+                                {t.label}
+                              </span>
+                            ))}
                             <span className={styles.tagKind}>
                               {kindLabels[item.kind as KnowledgeKind] ||
                                 item.kind}

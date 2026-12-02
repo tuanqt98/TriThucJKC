@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
 import { ReadingManager } from "./reading-manager";
+import { ClassificationFields } from "./taxonomy";
 import { DocumentEditor } from "./document-editor";
 import { IncidentGuideSource } from "./incident-guide-links";
 
@@ -22,6 +23,8 @@ type Version = {
   can_edit: boolean;
   can_review: boolean;
   remark: string | null;
+  equipment_id?: string | null;
+  tag_ids?: string[];
   category_id?: string | null;
   effective_at?: string | null;
   section_order?: string[];
@@ -51,6 +54,8 @@ export function Authoring() {
   const [loading, setLoading] = useState(true);
   const [text, setText] = useState("");
   const [title, setTitle] = useState("");
+  const [equipment, setEquipment] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
   const [process, setProcess] = useState("");
   const [remark, setRemark] = useState("");
   const load = useCallback(async () => {
@@ -61,6 +66,18 @@ export function Authoring() {
     ]);
     setUser(me);
     setRows(items);
+    const chosen = target ? items.find((v) => v.id === target) : null;
+    if (chosen) {
+      setTitle(chosen.title);
+      setText(
+        typeof chosen.body.text === "string"
+          ? chosen.body.text
+          : JSON.stringify(chosen.body, null, 2),
+      );
+      setProcess(chosen.process_id || "");
+      setEquipment(chosen.equipment_id || "");
+      setTags(chosen.tag_ids || []);
+    }
     if (target)
       setSelected((current) =>
         current?.id === target
@@ -80,6 +97,8 @@ export function Authoring() {
   }, [load, router]);
   function choose(v: Version) {
     setSelected(v);
+    setEquipment(v.equipment_id || "");
+    setTags(v.tag_ids || []);
     setTitle(v.title);
     setText(
       typeof v.body.text === "string"
@@ -115,6 +134,8 @@ export function Authoring() {
                   title,
                   body: { ...selected.body, text },
                   process_id: process || null,
+                  equipment_id: equipment || null,
+                  tag_ids: tags,
                 }
               : { ...payload, remark },
           ),
@@ -321,7 +342,10 @@ export function Authoring() {
                     disabled={
                       !selected.can_edit || selected.status !== "DRAFT" || busy
                     }
-                    onChange={(e) => setProcess(e.target.value)}
+                    onChange={(e) => {
+                      setProcess(e.target.value);
+                      setEquipment("");
+                    }}
                   >
                     <option value="">Chọn công đoạn</option>
                     {processes.map((p) => (
@@ -331,6 +355,22 @@ export function Authoring() {
                     ))}
                   </select>
                 </label>
+                <fieldset
+                  disabled={
+                    busy || !selected.can_edit || selected.status !== "DRAFT"
+                  }
+                  style={{ border: 0, padding: 0 }}
+                >
+                  <ClassificationFields
+                    equipment={equipment}
+                    tags={tags}
+                    processId={process}
+                    onChange={(e, t) => {
+                      setEquipment(e);
+                      setTags(t);
+                    }}
+                  />
+                </fieldset>
                 <AttachmentsPanel
                   versionId={selected.version_id}
                   user={user}

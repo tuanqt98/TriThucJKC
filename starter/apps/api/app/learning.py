@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Optional
 from uuid import UUID
@@ -25,6 +25,7 @@ class Question(BaseModel):
 
 
 class Lesson(BaseModel):
+    duration_minutes: int = 0
     id: UUID
     title: str
     body: dict
@@ -43,6 +44,9 @@ class Attempt(BaseModel):
 
 
 class CourseDetail(BaseModel):
+    total_lessons: int = 0
+    starts_at: Optional[datetime] = None
+    duration_minutes: int = 0
     id: UUID
     title: str
     course_version_id: UUID
@@ -70,13 +74,15 @@ def assignment(conn, user, id, lock=False):
     if lock and not conn.execute("SELECT jkc_lock_assignment(%s) AS allowed", (id,)).fetchone()["allowed"]:
         fail(404, "RESOURCE_NOT_FOUND", "Không tìm thấy khóa học được giao cho bạn.")
     row = conn.execute(
-        """SELECT a.*,c.title,v.version_number,v.pass_score,v.max_attempts,v.status
+        """SELECT a.*,c.title,v.version_number,v.pass_score,v.max_attempts,v.status,jkc_course_metrics(v.id) AS metrics
         FROM course_assignments a JOIN course_versions v ON v.id=a.course_version_id JOIN courses c ON c.id=v.course_id
         WHERE a.id=%s AND a.user_id=%s AND v.status='APPROVED' """,
         (id, user["id"]),
     ).fetchone()
     if not row:
         fail(404, "RESOURCE_NOT_FOUND", "Không tìm thấy khóa học được giao cho bạn.")
+    if lock and row["starts_at"] and row["starts_at"] > datetime.now(timezone.utc):
+        fail(409, "COURSE_NOT_STARTED", "Chưa đến lịch mở học của khóa này.")
     return row
 
 
@@ -84,7 +90,7 @@ def assignment(conn, user, id, lock=False):
 def course(id: UUID, user=Depends(current_user), conn=DB):
     row = assignment(conn, user, id)
     lessons = conn.execute(
-        """SELECT l.id,l.title,l.body,EXISTS(SELECT 1 FROM lesson_progress p WHERE p.assignment_id=%s AND p.lesson_id=l.id) AS completed
+        """SELECT l.id,l.title,l.body,l.duration_minutes,EXISTS(SELECT 1 FROM lesson_progress p WHERE p.assignment_id=%s AND p.lesson_id=l.id) AS completed
         FROM lessons l WHERE l.course_version_id=%s ORDER BY l.order_no,l.id""",
         (id, row["course_version_id"]),
     ).fetchall()
@@ -97,7 +103,18 @@ def course(id: UUID, user=Depends(current_user), conn=DB):
         "SELECT id,attempt_no,score,passed,correct_count,question_count,submitted_at,pass_score_snapshot FROM quiz_attempts WHERE assignment_id=%s ORDER BY attempt_no",
         (id,),
     ).fetchall()
-    return {**row, "lessons": lessons, "questions": questions, "attempts": attempts}
+    scheduled = row["starts_at"] and row["starts_at"] > datetime.now(timezone.utc)
+    if scheduled:
+        lessons = [{**lesson, "body": {}} for lesson in lessons]
+        questions = []
+    return {
+        **row,
+        "duration_minutes": row["metrics"]["duration_minutes"],
+        "total_lessons": row["metrics"]["total_lessons"],
+        "lessons": lessons,
+        "questions": questions,
+        "attempts": attempts,
+    }
 
 
 @router.post("/my/learning/{id}/lessons/{lesson_id}/complete", response_model=Message)
