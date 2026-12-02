@@ -137,6 +137,9 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   // Reading manager refreshes independently after a page reload.
   await page.reload();
   await page
+    .getByRole("tab", { name: "Giao đọc nội quy", exact: true })
+    .click();
+  await page
     .getByLabel("Nội quy đã ban hành")
     .selectOption({ label: `${document} · v1` });
   await page.getByLabel("Nhân viên hoặc bộ phận").selectOption(learner.user_id);

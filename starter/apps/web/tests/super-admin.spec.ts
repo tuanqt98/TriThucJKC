@@ -68,7 +68,7 @@ test("Quản trị tối cao thấy toàn bộ module và bản nháp khác bộ
     },
     { times: 1 },
   );
-  await page.goto(`/workspace?id=${draft.id}`);
+  await page.goto(`/workspace?id=${draft.id}&view=reading`);
   const reading = page.getByRole("region", {
     name: "Giao và theo dõi đọc nội quy",
     exact: true,
@@ -98,6 +98,7 @@ test("Quản trị tối cao thấy toàn bộ module và bản nháp khác bộ
   await expect(
     reading.getByRole("button", { name: "Giao đọc bắt buộc", exact: true }),
   ).toBeEnabled();
+  await page.getByRole("tab", { name: /Biên soạn & phiên bản/ }).click();
   await expect(
     page.getByLabel("Tiêu đề tài liệu", { exact: true }),
   ).toHaveValue(title);
