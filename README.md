@@ -1,5 +1,7 @@
 # TriThucJKC — Tri Thức JKC
 
+Bản ứng viên nghiệm thu: **v0.5.0-rc.1**, schema **016**. Xem [phạm vi chốt và bằng chứng](docs/releases/v0.5.0-rc.1.md), [biên bản nghiệm thu Bộ phận Sản xuất](docs/UAT_PRODUCTION_RC1.md). Nghiệm thu thực địa và cho phép production còn chờ xác nhận.
+
 Cổng tri thức nội bộ JKC, đang phát triển Sprint 1 với dữ liệu DEMO. Ba module Nội quy, Sự cố/Tri thức và Đào tạo có ưu tiên ngang nhau. **Chưa nghiệm thu để dùng nhân viên thật hoặc production.** [Sprint 1 / bằng chứng / Go-No-Go](docs/reports/SPRINT1_IMPLEMENTATION.md), [Sprint 0.1](docs/reports/sprint01/REPORT.md), [UAT thực địa](docs/UAT_SPRINT1_FIELD.md).
 
 Đã có auth/session/CSRF/RBAC, layout desktop/mobile, Dashboard và thư viện theo ACL; lưu nháp/gửi/duyệt ARTICLE; PostgreSQL migration + runtime role/RLS; file private được ClamAV quét; xác nhận đọc theo phiên bản; bài học, quiz chấm server và lịch sử. Odoo chỉ là no-op adapter, chưa giả định version/gói quyền.

@@ -50,7 +50,54 @@ test("Quản trị tối cao thấy toàn bộ module và bản nháp khác bộ
       page.getByRole("heading", { name: heading, exact: true }),
     ).toBeVisible();
   }
+  let releasePeople!: () => void;
+  const peopleGate = new Promise<void>((resolve) => {
+    releasePeople = resolve;
+  });
+  await page.route(
+    "**/api/v1/workspace/people",
+    async (route) => {
+      await peopleGate;
+      await route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: { code: "NOT_READY", message: "DEMO thử phục hồi giao đọc" },
+        }),
+      });
+    },
+    { times: 1 },
+  );
   await page.goto(`/workspace?id=${draft.id}`);
+  const reading = page.getByRole("region", {
+    name: "Giao và theo dõi đọc nội quy",
+    exact: true,
+  });
+  try {
+    await expect(reading.getByRole("status")).toHaveText("Đang tải giao đọc…");
+    await expect(
+      reading.getByText(
+        "Chưa có phạm vi giao đọc được cấp cho tài khoản này.",
+        { exact: true },
+      ),
+    ).toHaveCount(0);
+  } finally {
+    releasePeople();
+  }
+  await expect(reading.getByRole("alert")).toContainText(
+    "DEMO thử phục hồi giao đọc",
+  );
+  await expect(
+    reading.getByText("Chưa có phạm vi giao đọc được cấp cho tài khoản này.", {
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await reading
+    .getByRole("button", { name: "Thử tải lại giao đọc", exact: true })
+    .click();
+  await expect(
+    reading.getByRole("button", { name: "Giao đọc bắt buộc", exact: true }),
+  ).toBeEnabled();
   await expect(
     page.getByLabel("Tiêu đề tài liệu", { exact: true }),
   ).toHaveValue(title);

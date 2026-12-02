@@ -24,6 +24,7 @@ jobs:
       DEMO_PASSWORD: test-only-password-123
       UI_DEMO_PASSWORD: test-only-password-123
       APP_ORIGIN: http://localhost:3100
+      UI_EVIDENCE_DIR: ${{ github.workspace }}/artifacts/foundation/ui
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,7 @@ jobs:
           cache: npm
           cache-dependency-path: starter/apps/web/package-lock.json
       - run: |
+          mkdir -p artifacts/foundation
           python -m venv .venv
           .venv/bin/pip install -r starter/apps/api/requirements-dev.lock.txt
           .venv/bin/python -m unittest discover -s scripts/tests
@@ -46,7 +48,7 @@ jobs:
           APP_ORIGIN: http://localhost:3000
         run: |
           ../../../.venv/bin/alembic upgrade head
-          ../../../.venv/bin/pytest -q
+          ../../../.venv/bin/pytest -q --junitxml=../../../artifacts/foundation/backend-junit.xml
       - name: Database drill with client tools matching the PostgreSQL 16 service
         run: |
           # ubuntu-latest may ship pg_dump 17+, which writes "SET transaction_timeout" that PostgreSQL 16
@@ -56,12 +58,13 @@ jobs:
             printf '#!/bin/sh\nexec docker run --rm --network host -v /tmp:/tmp postgres:16 %s "$@"\n' "$tool" > "$bin/$tool"
             chmod +x "$bin/$tool"
           done
-          PATH="$bin:$PATH" TMPDIR=/tmp .venv/bin/python scripts/database_drill.py
+          PATH="$bin:$PATH" TMPDIR=/tmp .venv/bin/python scripts/database_drill.py --output artifacts/foundation/database-drill.json
       - working-directory: starter/apps/web
         run: |
           npm ci
           npm run lint
           npm run typecheck
+          node --test ../../../scripts/tests/*.test.mjs
           npm run build
           npx playwright install --with-deps chromium
       - run: |
@@ -81,11 +84,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sprint0-evidence
+          name: foundation-evidence
           path: |
             starter/apps/web/playwright-report
-            docs/reports/*.png
-            docs/reports/database-drill.json
+            artifacts/foundation
       - run: DB_PASSWORD=config-test-only DB_RUNTIME_PASSWORD=runtime-config-test-only docker compose -f deploy/compose.yml -f deploy/compose.local.yml config --quiet
       - name: G-2 compose seed inherits APP_ENV (never forced to development)
         run: |
@@ -116,7 +118,12 @@ jobs:
       - working-directory: starter/apps/api
         run: |
           alembic upgrade head
-          pytest -q
+          pytest -q --junitxml=../../../artifacts/postgres17/backend-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postgres17-evidence
+          path: artifacts/postgres17
 
   staging-acceptance:
     runs-on: ubuntu-latest
@@ -153,24 +160,25 @@ jobs:
           docker cp jkc-s01-ci-proxy-1:/data/caddy/pki/authorities/local/root.crt .local/ci-ca.crt
       - name: Real antivirus and browser acceptance
         run: |
-          .venv/bin/python scripts/staging/uat.py --project jkc-s01-ci --env-file .local/ci-staging.env --ca .local/ci-ca.crt --evidence-dir docs/reports/sprint1
-          .venv/bin/python scripts/staging/collect_evidence.py --project jkc-s01-ci --env-file .local/ci-staging.env --evidence-dir docs/reports/sprint1
+          .venv/bin/python scripts/staging/uat.py --project jkc-s01-ci --env-file .local/ci-staging.env --ca .local/ci-ca.crt --evidence-dir artifacts/acceptance
+          .venv/bin/python scripts/staging/collect_evidence.py --project jkc-s01-ci --env-file .local/ci-staging.env --evidence-dir artifacts/acceptance
       - name: Isolated DB and attachment restore
         run: |
-          .venv/bin/python scripts/staging/verify_restore.py capture --project jkc-s01-ci --env-file .local/ci-staging.env --evidence-dir docs/reports/sprint1
-          .venv/bin/python scripts/staging/snapshot.py backup --project jkc-s01-ci --env-file .local/ci-staging.env --set ci-drill --evidence-dir docs/reports/sprint1
-          .venv/bin/python scripts/staging/snapshot.py restore --project jkc-s01-ci-restore --env-file .local/ci-restore.env --set ci-drill --evidence-dir docs/reports/sprint1
+          .venv/bin/python scripts/staging/verify_restore.py capture --project jkc-s01-ci --env-file .local/ci-staging.env --evidence-dir artifacts/acceptance
+          .venv/bin/python scripts/staging/snapshot.py backup --project jkc-s01-ci --env-file .local/ci-staging.env --set ci-drill --evidence-dir artifacts/acceptance
+          .venv/bin/python scripts/staging/snapshot.py restore --project jkc-s01-ci-restore --env-file .local/ci-restore.env --set ci-drill --evidence-dir artifacts/acceptance
           docker cp jkc-s01-ci-restore-proxy-1:/data/caddy/pki/authorities/local/root.crt .local/ci-restore-ca.crt
-          .venv/bin/python scripts/staging/verify_restore.py verify --project jkc-s01-ci-restore --env-file .local/ci-restore.env --ca .local/ci-restore-ca.crt --evidence-dir docs/reports/sprint1
+          .venv/bin/python scripts/staging/verify_restore.py verify --project jkc-s01-ci-restore --env-file .local/ci-restore.env --ca .local/ci-restore-ca.crt --evidence-dir artifacts/acceptance
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sprint1-staging-evidence
+          name: release-acceptance-evidence
           retention-days: 7
           path: |
-            docs/reports/sprint1/*.json
-            docs/reports/sprint1/**/*.png
-            docs/reports/sprint1/**/*.xlsx
+            artifacts/acceptance/*.json
+            artifacts/acceptance/**/*.png
+            artifacts/acceptance/**/*.xlsx
+            artifacts/acceptance/**/*.pdf
             starter/apps/web/playwright-report
       - name: Remove only ephemeral CI stacks
         if: always()

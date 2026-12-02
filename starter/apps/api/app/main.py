@@ -29,7 +29,7 @@ from app.schemas import ErrorResponse, Health
 def create_app():
     app = FastAPI(
         title="Tri Thức JKC API",
-        version="0.4.0",
+        version="0.5.0-rc.1",
         description="Sprint 1: authoring/version/review, hồ sơ sự cố và đào tạo. Nội dung seed là DEMO; chưa nghiệm thu production.",
         openapi_url="/api/v1/openapi.json",
         docs_url="/api/v1/docs",

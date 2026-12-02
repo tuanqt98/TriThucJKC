@@ -1,5 +1,7 @@
 # UAT thực địa — Sprint 0.1 gate và Sprint 1
 
+Đợt kế tiếp dùng **v0.5.0-rc.1**, schema **016**, bắt đầu tại **Bộ phận Sản xuất** theo lựa chọn chủ hệ thống. Dùng [biên bản UAT Sản xuất RC1](UAT_PRODUCTION_RC1.md) để ghi người thực hiện/thiết bị/bằng chứng và kết luận; các chữ ký dưới đây vẫn đang chờ thực hiện. SUPER_ADMIN là quyền tối cao được cấp riêng; ca giới hạn TECH_ADMIN phải dùng tài khoản chỉ có TECH_ADMIN.
+
 Trạng thái: **PENDING**, không dùng tài liệu này làm bằng chứng đã nghiệm thu. Chỉ dữ liệu DEMO/tài khoản tổng hợp. HR là bên ban hành nội quy theo xác nhận người dùng; danh sách tài khoản/phạm vi thực tế cần IT ghi nhận trước khi cấp.
 
 ## Thông tin mỗi lần chạy
