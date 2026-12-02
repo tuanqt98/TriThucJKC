@@ -606,6 +606,7 @@ export function TrainingManager() {
   const [progressQuery, setProgressQuery] = useState("");
   const [progressPage, setProgressPage] = useState(1);
   useEffect(() => {
+    if (m.loading || !m.user) return;
     const abort = new AbortController();
     Promise.resolve()
       .then(() => {
@@ -634,7 +635,7 @@ export function TrainingManager() {
         if (!abort.signal.aborted) setAuxLoading(false);
       });
     return () => abort.abort();
-  }, [m.rows, refresh]);
+  }, [m.rows, m.loading, m.user, refresh]);
   const v = m.rows.find((c) => c.version_id === selected);
   const courses = m.rows.filter(
     (c) =>
