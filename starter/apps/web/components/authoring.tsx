@@ -456,7 +456,7 @@ export function Authoring() {
                         document
                           .getElementById("workspace-editor")
                           ?.scrollIntoView({
-                            behavior: "smooth",
+                            behavior: "auto",
                             block: "start",
                           });
                     }}
@@ -651,6 +651,7 @@ export function Authoring() {
                         </span>
                         <input
                           name="title"
+                          aria-label="Tiêu đề"
                           required
                           maxLength={200}
                           placeholder="Ví dụ: Quy trình kiểm tra chất lượng đầu ca"
@@ -663,6 +664,7 @@ export function Authoring() {
                         </span>
                         <textarea
                           name="text"
+                          aria-label="Nội dung"
                           required
                           rows={6}
                           placeholder="Viết nội dung hoặc phác thảo những ý chính của bạn…"
