@@ -239,6 +239,9 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
     .getByRole("button", { name: "Tải lại tiến độ và người học", exact: true })
     .click();
   await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await expect(
+    page.getByRole("tab", { name: /Tiến độ đào tạo/ }),
+  ).not.toContainText("—");
   await page.getByLabel("Lọc trạng thái khóa quản lý").selectOption("APPROVED");
   await expect(
     page.getByText("Không tìm thấy khóa học", { exact: true }),
