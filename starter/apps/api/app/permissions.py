@@ -27,20 +27,28 @@ def current_user(request: Request, conn=DB):
     row["roles"] = conn.execute(
         "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s", (row["id"],)
     ).fetchall()
+    if is_super_admin(row):
+        row["approval_departments"] = [d["id"] for d in conn.execute("SELECT id FROM departments").fetchall()]
     return row
 
 
+def is_super_admin(user):
+    return any(r["code"] == "SUPER_ADMIN" and r["scope_department_id"] is None for r in user["roles"])
+
+
 def require_role(user, code):
-    if not any(r["code"] == code for r in user["roles"]):
+    if not is_super_admin(user) and not any(r["code"] == code for r in user["roles"]):
         fail(403, "FORBIDDEN", "Bạn không có quyền thực hiện thao tác này.")
 
 
 def approval_scopes(user):
+    if is_super_admin(user):
+        return user.get("approval_departments", [])
     return [r["scope_department_id"] for r in user["roles"] if r["code"] == "DEPARTMENT_HEAD" and r["scope_department_id"]]
 
 
-# Every content/search/count/detail query uses this predicate. Technical admins have no bypass.
-READ_ACL = """(c.visibility='COMPANY'
+# Only the explicitly provisioned SUPER_ADMIN role bypasses content ACL.
+READ_ACL = """(jkc_super_admin() OR c.visibility='COMPANY'
  OR (c.visibility='DEPARTMENT' AND c.owner_department_id=%(department)s)
  OR (c.visibility='CROSS_DEPARTMENT' AND EXISTS (SELECT 1 FROM content_acl acl WHERE acl.content_id=c.id AND acl.department_id=%(department)s))
  OR (c.visibility='RESTRICTED' AND c.creator_id=%(user)s))"""

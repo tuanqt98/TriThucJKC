@@ -582,25 +582,27 @@ export function Approvals() {
                       role="group"
                       aria-label="Lọc loại nội dung"
                     >
-                      {(["", "ARTICLE", "DOCUMENT"] as ("" | Kind)[]).map(
-                        (k) => (
-                          <button
-                            key={k || "all"}
-                            type="button"
-                            aria-pressed={kind === k}
-                            onClick={() => {
-                              setKind(k);
-                              setPage(1);
-                            }}
-                          >
-                            {k ? kindLabel[k] : "Tất cả"} (
-                            {k
-                              ? all.filter((i) => i.kind === k).length
-                              : all.length}
-                            )
-                          </button>
-                        ),
-                      )}
+                      {(
+                        ["", "ARTICLE", "DOCUMENT", "INCIDENT_GUIDE"] as (
+                          "" | Kind
+                        )[]
+                      ).map((k) => (
+                        <button
+                          key={k || "all"}
+                          type="button"
+                          aria-pressed={kind === k}
+                          onClick={() => {
+                            setKind(k);
+                            setPage(1);
+                          }}
+                        >
+                          {k ? kindLabel[k] : "Tất cả"} (
+                          {k
+                            ? all.filter((i) => i.kind === k).length
+                            : all.length}
+                          )
+                        </button>
+                      ))}
                     </div>
                     <label className={styles.select}>
                       <span className={styles.srOnly}>Lọc bộ phận</span>

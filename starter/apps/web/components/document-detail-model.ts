@@ -14,6 +14,7 @@ export type AttachmentFile = {
   sha256: string;
   malware_scan_status: string;
   created_at?: string;
+  section_key?: string | null;
 };
 export type ReadingStatus =
   "ACKNOWLEDGED" | "PENDING" | "OVERDUE" | "NOT_ASSIGNED" | "UNKNOWN";
@@ -41,7 +42,10 @@ const ORDER = /^\s*(\d{1,3})\s*[.)\-:]\s*/;
  * PostgreSQL jsonb does not keep key order, so headings written as "1. Mục đích"
  * are sorted by that number (and the prefix is hidden). Others keep API order after them.
  */
-export function parseSections(body: unknown): Section[] {
+export function parseSections(
+  body: unknown,
+  order: readonly string[] = [],
+): Section[] {
   if (!body || typeof body !== "object" || Array.isArray(body)) return [];
   const sections: Section[] = [];
   const entries = Object.entries(body as Record<string, unknown>)
@@ -50,12 +54,17 @@ export function parseSections(body: unknown): Section[] {
       return {
         key: m ? key.slice(m[0].length) : key,
         raw,
-        rank: m ? Number(m[1]) : Number.MAX_SAFE_INTEGER,
+        sourceKey: key,
+        rank: order.includes(key)
+          ? order.indexOf(key)
+          : m
+            ? Number(m[1]) + order.length
+            : Number.MAX_SAFE_INTEGER,
         i,
       };
     })
     .sort((a, b) => a.rank - b.rank || a.i - b.i);
-  for (const { key, raw } of entries) {
+  for (const { key, raw, sourceKey } of entries) {
     if (raw === null || raw === undefined) continue;
     const text =
       typeof raw === "string"
@@ -71,7 +80,8 @@ export function parseSections(body: unknown): Section[] {
       if (BULLET.test(value)) bullets.push(value.replace(BULLET, "").trim());
       else paragraphs.push(value);
     }
-    if (!paragraphs.length && !bullets.length) continue;
+    if (!paragraphs.length && !bullets.length && !order.includes(sourceKey))
+      continue;
     sections.push({ title: sectionTitle(key), paragraphs, bullets });
   }
   return sections;

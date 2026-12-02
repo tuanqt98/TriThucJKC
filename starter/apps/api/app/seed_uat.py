@@ -9,6 +9,7 @@ from app.db import connection
 from app.demo_guard import require_demo_database
 from app.security import hasher
 from app.seed import uid
+from app.grant_super_admin import grant
 
 
 def seed_uat(include_sprint1=False):
@@ -40,6 +41,15 @@ def seed_uat(include_sprint1=False):
             )
             conn.execute("INSERT INTO user_roles(user_id,role_id) SELECT %s,id FROM roles WHERE code='HR'", (hr_id,))
             result["hr"] = {"username": hr_name, "user_id": str(hr_id)}
+            # Separate synthetic super administrator; never elevate an existing account in UAT.
+            super_id = uuid4()
+            super_name = "uat_super_" + secrets.token_hex(4)
+            conn.execute(
+                "INSERT INTO users(id,employee_code,username,full_name,department_id,password_hash,must_change_password) VALUES(%s,%s,%s,%s,%s,%s,false)",
+                (super_id, super_name, super_name, "DEMO · Super admin UAT", uid("TECHNICAL"), hasher.hash(settings().demo_password)),
+            )
+            grant(conn, super_name, "DEMO isolated UAT super administrator fixture")
+            result["super"] = {"username": super_name, "user_id": str(super_id)}
         conn.execute("INSERT INTO audit_logs(action,entity_type) VALUES ('SYNTHETIC_UAT_SEEDED','test_fixture')")
     return result
 

@@ -18,7 +18,11 @@ SELECT format('CREATE ROLE jkc_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB 
 SQL
 pg_restore --exit-on-error --no-owner --dbname="$PGDATABASE" "$root/database.dump"
 tar -C /uploads -xzf "$root/uploads.tar.gz"
-psql -At -F '|' -c 'SELECT storage_key,sha256 FROM attachments' | while IFS='|' read -r key hash; do
+file_query='SELECT storage_key,sha256 FROM attachments'
+if [ "$(psql -At -c "SELECT to_regclass('public.training_assets') IS NOT NULL")" = t ]; then
+ file_query="$file_query UNION SELECT storage_key,sha256 FROM training_assets"
+fi
+psql -At -F '|' -c "$file_query" | while IFS='|' read -r key hash; do
  case "$key$hash" in *[!a-f0-9]*|'') exit 2;; esac
  [ "${#key}" = 32 ] && [ "${#hash}" = 64 ] || exit 2
  printf '%s  %s\n' "$hash" "/uploads/$key" | sha256sum -c -

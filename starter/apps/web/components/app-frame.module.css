@@ -182,6 +182,14 @@
 }
 .bell {
   margin-left: auto;
+  position: relative;
+  color: #1765b4;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.bell[aria-expanded="true"] {
+  background: #e7f2ff;
+  border-color: #b9d9ff;
 }
 .user {
   display: flex;
@@ -383,6 +391,7 @@
   }
   .bottom a,
   .bottom button {
+    position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;

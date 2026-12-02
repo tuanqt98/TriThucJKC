@@ -21,7 +21,7 @@ Chỉ dùng dự án/volume và dữ liệu DEMO riêng. Không production. Các
 - **Không dùng credential owner** cho dịch vụ ứng dụng hay seed ở production. API chỉ dùng `jkc_runtime`; owner không superuser (G-5), chỉ dùng cho migration có kế hoạch. Guard **không** chặn được SQL trực tiếp bằng owner (G2-R2), nên rủi ro này kiểm soát bằng quyền truy cập và nhật ký của IT.
 - Kiểm tra định kỳ trên production: `SELECT count(*) FROM users WHERE employee_code LIKE 'DEMO-%' OR username LIKE 'uat\_%';` phải bằng 0.
 5. Copy riêng public root.crt từ proxy `/data/caddy/pki/authorities/local/root.crt` vào `.local/staging-ca.crt`; không copy root.key. Chạy healthcheck với JKC_CA_CERT. IT cài trust đúng thiết bị trước dùng thật.
-6. Chỉ proxy có published ports, API/DB/scanner ở backend internal network, Caddy admin off. API readiness kiểm head 003, role không owner/superuser/BYPASSRLS, storage ghi được và ClamAV signatures <=7 ngày. `live` không phụ thuộc DB; `ready` trả 503 khi DB/storage/scanner chưa sẵn sàng.
+6. Chỉ proxy có published ports, API/DB/scanner ở backend internal network, Caddy admin off. API readiness kiểm head 016, role không owner/superuser/BYPASSRLS, storage ghi được và ClamAV signatures <=7 ngày. `live` không phụ thuộc DB; `ready` trả 503 khi DB/storage/scanner chưa sẵn sàng. Service `notifications` chạy nhắc hạn mỗi 5 phút; xem [vận hành thông báo](NOTIFICATIONS.md).
 
 Migration tách biệt: owner chỉ có ở migrate/seed/ops; API nhận runtime URL riêng. Provisioning `python -m app.provision_runtime` phải chạy bằng owner connection và DB_RUNTIME_USER/DB_RUNTIME_PASSWORD. Không cấp runtime role cho con người; không reuse role đang sở hữu object hoặc có role membership. Không chạy API bằng owner để bỏ qua RLS.
 
@@ -39,14 +39,14 @@ Override này **chưa được nghiệm thu trên mạng JKC**. Kiểm log fresh
 
 ## Backup nhất quán DB + file
 
-Chỉ có API ghi DB/file trong phạm vi này. Script dừng proxy/API/web, đợi request đang xử lý, tạo pg_dump custom format + tar private uploads, SHA256SUMS và COMPLETE, rồi khởi động lại. Nếu thêm worker/queue sau này, phải đưa mọi writer vào maintenance window trước khi dùng lại quy trình.
+API và service `notifications` đều có thể ghi DB. Script dừng proxy/API/web/notifications, đợi request đang xử lý, tạo pg_dump custom format + tar private uploads, SHA256SUMS và COMPLETE, rồi khởi động lại. Mọi writer bổ sung sau này cũng phải tham gia maintenance window.
 
 ```sh
 .venv/bin/python scripts/staging/verify_restore.py capture --project jkc-staging --env-file deploy/.env
 .venv/bin/python scripts/staging/snapshot.py backup --project jkc-staging --env-file deploy/.env --set demo-drill-001
 ```
 
-`verify_restore capture` chỉ phục vụ acceptance với fixture tổng hợp đã tạo bởi UAT runner, cần `.local/uat01.json` và report staging-probe.json. Nó lưu fingerprint 22 bảng, cùng checkpoint fixture riêng tư. Không dùng probe fixture nhân viên thật. Backup đơn thuần không bắt buộc capture.
+`verify_restore capture` chỉ phục vụ acceptance với fixture tổng hợp đã tạo bởi UAT runner, cần `.local/uat01.json` và report staging-probe.json. Nó dừng scheduler và lưu fingerprint 41 bảng, cùng checkpoint fixture riêng tư; chạy backup ngay sau capture để snapshot.py khởi động lại scheduler. Nếu capture thất bại trước backup, kiểm tra nguyên nhân rồi khởi động lại service notifications khi kết thúc maintenance. Không dùng probe fixture nhân viên thật. Backup đơn thuần không bắt buộc capture.
 
 BACKUP_ROOT mặc định deploy/backups (Git ignore); có thể cấu hình đường dẫn tuyệt đối trên ổ lưu độc lập đã được IT cho phép. Không overwrite backup set, không nhận backup partial thiếu COMPLETE. File dump chứa hash mật khẩu/session và dữ liệu nội bộ: quyền hạn chế, mã hóa/retention theo IT, không upload artifact hay commit. Thư mục cùng host đã dùng cho drill **không được tính là backup độc lập**.
 
@@ -60,7 +60,7 @@ docker cp jkc-staging-restore-proxy-1:/data/caddy/pki/authorities/local/root.crt
 .venv/bin/python scripts/staging/verify_restore.py verify --project jkc-staging-restore --env-file .local/restore.env --ca .local/restore-ca.crt
 ```
 
-Script từ chối project đã có pg_data volume, database không rỗng hoặc uploads không rỗng. Kiểm SHA256SUMS, archive entries không traversal/symlink, từng attachment khớp checksum DB, tạo runtime login không đặc quyền, restore rồi migrate/provision lại trước API. So sánh toàn bộ fingerprint trước khi login làm phát sinh session/audit mới. Sau đó xác minh protected download, ACK và quiz history qua HTTPS. Muốn chạy lại drill phải dùng project mới và checkpoint đúng backup, không restore đè.
+Script từ chối project đã có pg_data volume, database không rỗng hoặc uploads không rỗng. Kiểm SHA256SUMS, archive entries không traversal/symlink, từng attachment khớp checksum DB, tạo runtime login không đặc quyền, restore rồi migrate/provision lại trước API. Scheduler chưa được khởi động ở bước restore để giữ nguyên fingerprint. `verify_restore verify` so sánh toàn bộ fingerprint trước khi login làm phát sinh session/audit mới, xác minh protected download, ACK và quiz history qua HTTPS rồi khởi động scheduler. Muốn chạy lại drill phải dùng project mới và checkpoint đúng backup, không restore đè.
 
 Caddy CA/private key không nằm trong dump/files backup. Clone dùng CA mới và đã xác minh riêng; IT cần quy trình custody/backup CA private key và secrets ngoài Git, không tự giả định mọi điện thoại đã tin CA mới sau disaster recovery.
 

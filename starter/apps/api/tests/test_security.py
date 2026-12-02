@@ -159,7 +159,8 @@ def test_reset_one_time_revoke(client, login):
 def test_no_files_are_public(client, login):
     assert client.get("/files/private.pdf").status_code == 404
     login("admin")
-    assert client.get(PREFIX + "/attachments/" + str(uid("restricted"))).status_code == 404
+    # This path now supports authenticated DELETE only; GET must still expose no file.
+    assert client.get(PREFIX + "/attachments/" + str(uid("restricted"))).status_code in (404, 405)
 
 
 def test_version_and_audit_database_guards():

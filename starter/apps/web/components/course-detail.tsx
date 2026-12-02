@@ -19,6 +19,7 @@ import {
   type CourseDetail as Course,
   type LearningItem,
 } from "./learning-model";
+import { LessonMedia, CourseCertificate } from "./training-media";
 import styles from "./course-detail.module.css";
 
 const expired = "/login?reason=session-expired";
@@ -48,6 +49,7 @@ const glyphs = {
 };
 
 export function CourseDetail() {
+  const [clock, setClock] = useState(0);
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null),
@@ -81,6 +83,7 @@ export function CourseDetail() {
         ]);
         if (!active) return;
         setCourse(detail);
+        setClock(Date.now());
         setItem(list.find((i) => i.id === id) || null);
       } catch (e) {
         if (!active) return;
@@ -276,6 +279,19 @@ export function CourseDetail() {
                     Đã hoàn thành khóa học này · {day(course.completed_at)}
                   </p>
                 )}
+                <p>
+                  Thời lượng dự kiến: {course.duration_minutes || 0} phút.{" "}
+                  {course.starts_at &&
+                    `Mở học từ ${new Date(course.starts_at).toLocaleString("vi-VN")}`}
+                </p>
+                {course.starts_at && Date.parse(course.starts_at) > clock && (
+                  <p role="status">
+                    Chưa đến lịch mở học. Nội dung và tiến độ sẽ mở theo lịch.
+                  </p>
+                )}
+                {course.completed_at && user && (
+                  <CourseCertificate assignmentId={id} user={user} />
+                )}
               </header>
 
               {(notice || problem) && (
@@ -298,7 +314,7 @@ export function CourseDetail() {
                 className={styles.lessons}
               >
                 <h2 id="lessons-title" className={styles.sectionTitle}>
-                  Bài học ({course.lessons.length})
+                  Bài học ({course.total_lessons ?? course.lessons.length})
                 </h2>
                 {course.lessons.map((lesson, i) => (
                   <article
@@ -313,6 +329,14 @@ export function CourseDetail() {
                       </span>
                       {lesson.title}
                     </h3>
+                    <p>{lesson.duration_minutes || 0} phút dự kiến</p>
+                    {(!course.starts_at ||
+                      Date.parse(course.starts_at) <= clock) && (
+                      <LessonMedia
+                        versionId={course.course_version_id}
+                        lessonId={lesson.id}
+                      />
+                    )}
                     {articleSections(lesson.body).map((s, j) => (
                       <div key={j} className={styles.lessonBody}>
                         {s.title !== "Nội dung" && <h4>{s.title}</h4>}
@@ -340,7 +364,12 @@ export function CourseDetail() {
                       className={
                         lesson.completed ? styles.doneButton : styles.secondary
                       }
-                      disabled={busy || lesson.completed}
+                      disabled={
+                        busy ||
+                        lesson.completed ||
+                        (!!course.starts_at &&
+                          Date.parse(course.starts_at) > clock)
+                      }
                       onClick={() =>
                         act(
                           `/my/learning/${id}/lessons/${lesson.id}/complete`,

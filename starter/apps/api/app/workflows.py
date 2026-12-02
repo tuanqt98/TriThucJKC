@@ -6,7 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Request
 from psycopg.errors import RaiseException, ForeignKeyViolation
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 from app.db import DB
 from app.workspace_schemas import ContentWorkspace, VersionResult, PersonView, ReadingProgress
 from app.permissions import current_user, fail
@@ -19,6 +19,8 @@ class StrictInput(BaseModel):
 
 
 class CreateContent(StrictInput):
+    equipment_id: Optional[UUID] = None
+    tag_ids: Optional[list[UUID]] = Field(default=None, max_length=20)
     kind: Literal["DOCUMENT", "ARTICLE"]
     title: str = Field(min_length=1, max_length=200)
     body: dict
@@ -33,9 +35,16 @@ class VersionInput(StrictInput):
 
 
 class SaveContent(VersionInput):
+    equipment_id: Optional[UUID] = None
+    tag_ids: Optional[list[UUID]] = Field(default=None, max_length=20)
     title: Optional[str] = Field(default=None, min_length=1, max_length=200)
     body: dict
     process_id: Optional[UUID] = None
+    category_id: Optional[UUID] = None
+    effective_at: Optional[AwareDatetime] = None
+    section_order: Optional[list[str]] = Field(default=None, max_length=50)
+    change_note: Optional[str] = Field(default=None, max_length=2000)
+    attachment_sections: Optional[dict[UUID, Optional[str]]] = None
 
 
 class ReviewContent(VersionInput):
@@ -44,10 +53,14 @@ class ReviewContent(VersionInput):
 
 def execute(conn, function, action, data, request):
     # Function names are constants supplied by route code, never user input.
+    payload = data.model_dump(mode="json")
+    for field in ("category_id", "effective_at", "section_order", "change_note", "attachment_sections", "equipment_id", "tag_ids"):
+        if field not in data.model_fields_set:
+            payload.pop(field, None)
     try:
-        return conn.execute(
-            f"SELECT {function}(%s,%s,%s) AS result", (action, Jsonb(data.model_dump(mode="json")), request.state.request_id)
-        ).fetchone()["result"]
+        return conn.execute(f"SELECT {function}(%s,%s,%s) AS result", (action, Jsonb(payload), request.state.request_id)).fetchone()[
+            "result"
+        ]
     except RaiseException as exc:
         code = exc.diag.message_primary
         conn.rollback()

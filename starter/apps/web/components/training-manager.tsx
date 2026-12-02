@@ -1,9 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api } from "./api";
+import { LessonMedia } from "./training-media";
+import { api, type User } from "./api";
 import { useManagement } from "./use-management";
-type Lesson = { title: string; body: Record<string, unknown> };
+type Lesson = {
+  id?: string;
+  duration_minutes?: number;
+  title: string;
+  body: Record<string, unknown>;
+};
 type Question = {
   question: string;
   options: { answer_text: string; is_correct: boolean }[];
@@ -37,6 +43,7 @@ type Progress = {
   due_at: string | null;
 };
 export const trainingLabels: Record<string, string> = {
+  SCHEDULED: "Chưa đến lịch",
   NOT_STARTED: "Chưa học",
   IN_PROGRESS: "Đang học",
   COMPLETED: "Hoàn thành",
@@ -58,26 +65,41 @@ type Mutate = (
 function CourseEditor({
   v,
   people,
-  busy,
+  busy: parentBusy,
   mutate,
   select,
+  user,
+  reload,
 }: {
+  user: User;
+  reload: () => Promise<void>;
   v: Course;
   people: Person[];
   busy: boolean;
   mutate: Mutate;
   select: (id: string) => void;
 }) {
-  const [lessons, setLessons] = useState<Lesson[]>(
+  const [mediaBusy, setMediaBusy] = useState(false);
+  const busy = parentBusy || mediaBusy;
+  const [dirty, setDirty] = useState(false);
+  const [lessons, setLessonState] = useState<Lesson[]>(
     v.lessons.length ? v.lessons : [{ title: "", body: { text: "" } }],
   );
-  const [questions, setQuestions] = useState<Question[]>(
+  const [questions, setQuestionState] = useState<Question[]>(
     v.questions.length ? v.questions : [blankQuestion()],
   );
   const identity = {
     course_id: v.id,
     version_id: v.version_id,
     revision: v.revision,
+  };
+  const setLessons = (next: React.SetStateAction<Lesson[]>) => {
+    setDirty(true);
+    setLessonState(next);
+  };
+  const setQuestions = (next: React.SetStateAction<Question[]>) => {
+    setDirty(true);
+    setQuestionState(next);
   };
   const editable = v.can_edit && v.status === "DRAFT";
   const departments = [
@@ -103,6 +125,7 @@ function CourseEditor({
         · Lần sửa {v.revision}
       </p>
       <form
+        onChange={() => setDirty(true)}
         onSubmit={async (e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
@@ -112,7 +135,12 @@ function CourseEditor({
               ...identity,
               pass_score: Number(f.get("pass_score")),
               max_attempts: Number(f.get("max_attempts")),
-              lessons: lessons.map((l) => ({ title: l.title, body: l.body })),
+              lessons: lessons.map((l) => ({
+                id: l.id,
+                title: l.title,
+                body: l.body,
+                duration_minutes: l.duration_minutes || 0,
+              })),
               questions,
             },
             "PUT",
@@ -171,6 +199,25 @@ function CourseEditor({
                       lessons.map((x, n) =>
                         n === k
                           ? { ...x, body: { ...x.body, text: e.target.value } }
+                          : x,
+                      ),
+                    )
+                  }
+                />
+              </label>
+              <label>
+                Thời lượng bài {k + 1} (phút)
+                <input
+                  aria-label={`Thời lượng bài ${k + 1}`}
+                  type="number"
+                  min={0}
+                  max={1440}
+                  value={l.duration_minutes || 0}
+                  onChange={(e) =>
+                    setLessons((rows) =>
+                      rows.map((x, n) =>
+                        n === k
+                          ? { ...x, duration_minutes: Number(e.target.value) }
                           : x,
                       ),
                     )
@@ -294,6 +341,34 @@ function CourseEditor({
           )}
         </fieldset>
       </form>
+      <section aria-label="Học liệu đã lưu">
+        <h3>Ảnh, PDF và video theo bài học</h3>
+        {dirty && (
+          <p>
+            Lưu khóa học để áp dụng nội dung trước khi tải hoặc xóa học liệu.
+          </p>
+        )}
+        {v.lessons.map(
+          (lesson, index) =>
+            lesson.id && (
+              <div key={lesson.id}>
+                <h4>
+                  {index + 1}. {lesson.title} · {lesson.duration_minutes || 0}{" "}
+                  phút
+                </h4>
+                <LessonMedia
+                  versionId={v.version_id}
+                  lessonId={lesson.id}
+                  identity={editable ? identity : undefined}
+                  user={user}
+                  disabled={busy || dirty}
+                  onUpdated={reload}
+                  onBusy={setMediaBusy}
+                />
+              </div>
+            ),
+        )}
+      </section>
       {v.can_edit && v.status === "DRAFT" && (
         <button
           className="button"
@@ -328,6 +403,9 @@ function CourseEditor({
               ...(target.startsWith("dept:")
                 ? { department_id: target.slice(5) }
                 : { user_id: target }),
+              starts_at: f.get("starts")
+                ? new Date(String(f.get("starts"))).toISOString()
+                : null,
               due_at: f.get("due")
                 ? new Date(String(f.get("due"))).toISOString()
                 : null,
@@ -337,7 +415,7 @@ function CourseEditor({
           <h3>Giao khóa học</h3>
           <label>
             Người học hoặc bộ phận
-            <select name="target" required>
+            <select name="target" aria-label="Người học hoặc bộ phận" required>
               <option value="">Chọn người nhận</option>
               <optgroup label="Bộ phận">
                 {departments.map(([id, name]) => (
@@ -354,6 +432,10 @@ function CourseEditor({
                 ))}
               </optgroup>
             </select>
+          </label>
+          <label>
+            Mở học từ
+            <input aria-label="Mở học từ" name="starts" type="datetime-local" />
           </label>
           <label>
             Hạn hoàn thành
@@ -460,6 +542,8 @@ export function TrainingManager() {
         {v && (
           <CourseEditor
             key={v.version_id + ":" + v.revision}
+            user={m.user!}
+            reload={m.reload}
             v={v}
             people={people}
             busy={m.busy}

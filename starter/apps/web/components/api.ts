@@ -8,7 +8,18 @@ export type User = {
   roles: Role[];
   csrf_token: string;
 };
+export function hasRole(
+  user: Pick<User, "roles"> | null | undefined,
+  code: string,
+) {
+  return !!user?.roles.some((r) =>
+    r.code === "SUPER_ADMIN" ? r.scope_department_id === null : r.code === code,
+  );
+}
 export type Content = {
+  equipment_id?: string | null;
+  equipment_name?: string | null;
+  tags?: { id: string; label: string }[];
   id: string;
   code: string;
   kind: string;
@@ -27,6 +38,12 @@ export type Content = {
   approver_name?: string | null;
   process_id?: string | null;
   process_name?: string | null;
+  category_id?: string | null;
+  category_name?: string | null;
+  effective_at?: string | null;
+  section_order?: string[];
+  change_note?: string;
+  is_current?: boolean;
 };
 export type ContentPage = {
   items: Content[];

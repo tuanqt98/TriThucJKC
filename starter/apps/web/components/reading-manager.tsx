@@ -37,23 +37,30 @@ export function ReadingManager({ user }: { user: User }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
-    Promise.all([
-      api<Person[]>("/workspace/people"),
-      api<{ items: Document[] }>("/documents?pageSize=100"),
-      api<Task[]>("/workspace/reading"),
-    ])
-      .then(([p, d, t]) => {
+    Promise.resolve().then(async () => {
+      if (!active) return;
+      setLoading(true);
+      setError("");
+      try {
+        const [p, d, t] = await Promise.all([
+          api<Person[]>("/workspace/people"),
+          api<{ items: Document[] }>("/documents?pageSize=100"),
+          api<Task[]>("/workspace/reading"),
+        ]);
         if (active) {
           setPeople(p);
           setDocuments(d.items);
           setTasks(t);
         }
-      })
-      .catch((e) => {
-        if (active) setError(e.message);
-      });
+      } catch (e) {
+        if (active) setError((e as Error).message);
+      } finally {
+        if (active) setLoading(false);
+      }
+    });
     return () => {
       active = false;
     };
@@ -64,19 +71,28 @@ export function ReadingManager({ user }: { user: User }) {
     ).entries(),
   ];
   return (
-    <section className="panel">
+    <section
+      className="panel"
+      aria-label="Giao và theo dõi đọc nội quy"
+      aria-busy={loading}
+    >
       <h2>Giao và theo dõi đọc nội quy</h2>
       {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
+        <div role="alert" className="error">
+          <p>{error}</p>
+          <button type="button" onClick={() => setRevision((n) => n + 1)}>
+            Thử tải lại giao đọc
+          </button>
+        </div>
       )}
       {notice && (
         <p role="status" className="notice">
           {notice}
         </p>
       )}
-      {!people.length ? (
+      {loading ? (
+        <p role="status">Đang tải giao đọc…</p>
+      ) : error ? null : !people.length ? (
         <p>Chưa có phạm vi giao đọc được cấp cho tài khoản này.</p>
       ) : (
         <form
@@ -159,41 +175,46 @@ export function ReadingManager({ user }: { user: User }) {
           </button>
         </form>
       )}
-      <label>
-        Lọc tiến độ đọc
-        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="">Tất cả</option>
-          {Object.entries(labels).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      {!tasks.filter((t) => !filter || t.status === filter).length && (
-        <p>Chưa có nhiệm vụ trong bộ lọc này.</p>
+      {!loading && !error && (
+        <>
+          <label>
+            Lọc tiến độ đọc
+            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+              <option value="">Tất cả</option>
+              {Object.entries(labels).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {!tasks.filter((t) => !filter || t.status === filter).length && (
+            <p>Chưa có nhiệm vụ trong bộ lọc này.</p>
+          )}
+          {tasks
+            .filter((t) => !filter || t.status === filter)
+            .map((t) => (
+              <article key={t.id} className="version-choice">
+                <strong>
+                  {t.full_name} — {t.title} · v{t.version_number}
+                </strong>
+                <span>
+                  {labels[t.status]} ·{" "}
+                  {t.is_current ? "Bản hiện hành" : "Bản cũ, giữ lịch sử"} · Hạn{" "}
+                  {t.due_at
+                    ? new Date(t.due_at).toLocaleString("vi-VN")
+                    : "không đặt"}
+                </span>
+                {t.acknowledged_at && (
+                  <span>
+                    Xác nhận:{" "}
+                    {new Date(t.acknowledged_at).toLocaleString("vi-VN")}
+                  </span>
+                )}
+              </article>
+            ))}
+        </>
       )}
-      {tasks
-        .filter((t) => !filter || t.status === filter)
-        .map((t) => (
-          <article key={t.id} className="version-choice">
-            <strong>
-              {t.full_name} — {t.title} · v{t.version_number}
-            </strong>
-            <span>
-              {labels[t.status]} ·{" "}
-              {t.is_current ? "Bản hiện hành" : "Bản cũ, giữ lịch sử"} · Hạn{" "}
-              {t.due_at
-                ? new Date(t.due_at).toLocaleString("vi-VN")
-                : "không đặt"}
-            </span>
-            {t.acknowledged_at && (
-              <span>
-                Xác nhận: {new Date(t.acknowledged_at).toLocaleString("vi-VN")}
-              </span>
-            )}
-          </article>
-        ))}
     </section>
   );
 }

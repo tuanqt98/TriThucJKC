@@ -24,6 +24,16 @@ test('Lọc kết hợp mã/tên không dấu, bộ phận, version và nhiệm 
  assert.equal(filterDocuments(rows,{...emptyFilters,query:'jkc-qd-001'}).length,2);
  assert.equal(filterDocuments(rows,{...emptyFilters,department:'outside'}).length,0);
 });
+
+test('Lọc loại tài liệu và ngày hiệu lực thực, không tự suy diễn ngày còn thiếu',()=>{
+ const rows=documentRows([
+  {...doc('d1'),category_id:'safety',effective_at:'2026-01-01T00:00:00Z'},
+  {...doc('d2'),category_id:'safety',effective_at:'2026-03-01T00:00:00Z'},
+  {...doc('d3'),category_id:'process',effective_at:null},
+ ],[],now);
+ assert.deepEqual(filterDocuments(rows,{...emptyFilters,category:'safety',publication:'EFFECTIVE'},now).map(r=>r.document.id),['d1']);
+ assert.deepEqual(filterDocuments(rows,{...emptyFilters,publication:'SCHEDULED'},now).map(r=>r.document.id),['d2']);
+});
 test('Đọc đủ các API page trước khi áp dụng bộ lọc',async()=>{
  const pages=[];const rows=await loadDocumentSnapshot(async page=>{pages.push(page);return {items:[doc('d'+page)],page,total:3,pageSize:1};});
  assert.deepEqual(pages,[1,2,3]);assert.equal(rows.length,3);

@@ -5,6 +5,8 @@ import { useParams, useRouter } from "next/navigation";
 import { api, ApiError, type Content, type User } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
+import { DocumentHistory } from "./document-history";
+import { PrivateImage } from "./document-editor";
 import type { ReadingTask } from "./documents-model";
 import {
   ackError,
@@ -80,6 +82,10 @@ export function DocumentDetail() {
     [ackProblem, setAckProblem] = useState(""),
     [tab, setTab] = useState<Tab>("content"),
     [open, setOpen] = useState<Set<number>>(new Set([0]));
+  const [selectedVersion, setSelectedVersion] = useState<{
+    contentId: string;
+    versionId: string;
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -97,7 +103,9 @@ export function DocumentDetail() {
           return;
         }
         const detail = await api<Content>(
-          `/documents/${encodeURIComponent(id)}`,
+          selectedVersion?.contentId === id
+            ? `/documents/${encodeURIComponent(id)}/versions/${selectedVersion.versionId}`
+            : `/documents/${encodeURIComponent(id)}`,
         );
         if (!active) return;
         setDoc(detail);
@@ -163,21 +171,23 @@ export function DocumentDetail() {
     return () => {
       active = false;
     };
-  }, [id, router, revision]);
+  }, [id, router, revision, selectedVersion]);
 
   const summary = doc
     ? readingSummary(tasks, doc.id, doc.version_id, clock)
     : readingSummary(null, "", "", 0);
-  const sections = doc ? parseSections(doc.body) : [];
+  const sections = doc ? parseSections(doc.body, doc.section_order) : [];
+  const scheduled = !!doc?.effective_at && Date.parse(doc.effective_at) > clock;
   const canAck =
     !!doc &&
+    !scheduled &&
+    doc.is_current !== false &&
     !!user &&
     !!summary.current &&
     !summary.current.acknowledged_at &&
     summary.current.version_id === doc.version_id;
   const mandatory = !!summary.current;
   const fileCount = files?.length ?? 0;
-  const historyCount = 1 + summary.history.length;
 
   async function acknowledge() {
     if (!canAck || busy || !summary.current || !doc || !user) return;
@@ -352,7 +362,11 @@ export function DocumentDetail() {
                       v{doc.version_number}
                     </span>
                     <span className={styles.chipOk}>
-                      Đã ban hành · hiện hành
+                      {doc.is_current === false
+                        ? "Bản lưu trữ"
+                        : scheduled
+                          ? "Sắp hiệu lực"
+                          : "Đã ban hành · hiện hành"}
                     </span>
                     {mandatory && (
                       <span className={styles.chipMust}>Bắt buộc</span>
@@ -380,12 +394,16 @@ export function DocumentDetail() {
                 <div>
                   <Glyph d={glyphs.calendar} />
                   <dt>Ngày ban hành</dt>
-                  <dd className={styles.missing}>Chưa cung cấp</dd>
+                  <dd>
+                    {doc.approved_at ? day(doc.approved_at) : "Chưa cung cấp"}
+                  </dd>
                 </div>
                 <div>
                   <Glyph d={glyphs.calendar} />
                   <dt>Ngày hiệu lực</dt>
-                  <dd className={styles.missing}>Chưa cung cấp</dd>
+                  <dd>
+                    {doc.effective_at ? day(doc.effective_at) : "Chưa cung cấp"}
+                  </dd>
                 </div>
                 <div>
                   <Glyph d={glyphs.shield} />
@@ -410,7 +428,7 @@ export function DocumentDetail() {
                   [
                     ["content", "Nội dung"],
                     ["files", `Tệp đính kèm (${fileCount})`],
-                    ["history", `Lịch sử (${historyCount})`],
+                    ["history", "Lịch sử phiên bản"],
                   ] as [Tab, string][]
                 ).map(([key, label]) => (
                   <button
@@ -455,6 +473,16 @@ export function DocumentDetail() {
                         </button>
                       </h2>
                       <div className={styles.sectionBody}>
+                        {(files || [])
+                          .filter(
+                            (file) =>
+                              file.section_key ===
+                                (doc.section_order?.[i] || s.title) &&
+                              file.mime_type.startsWith("image/"),
+                          )
+                          .map((file) => (
+                            <PrivateImage key={file.id} file={file} />
+                          ))}
                         {s.paragraphs.map((p, j) => (
                           <p key={j}>{p}</p>
                         ))}
@@ -484,6 +512,25 @@ export function DocumentDetail() {
               <div className={styles.desktopBanner}>{banner}</div>
               <section className={styles.ackCard} aria-labelledby="ack-title">
                 <h2 id="ack-title">Tiến độ xác nhận của bạn</h2>
+                {scheduled && (
+                  <p className={styles.muted}>
+                    Tài liệu có hiệu lực từ {day(doc.effective_at!)}. Chưa thể
+                    xác nhận đã đọc.
+                  </p>
+                )}
+                {doc.is_current === false && (
+                  <p className={styles.muted}>
+                    Đang xem bản lưu trữ.{" "}
+                    <button
+                      onClick={() => {
+                        setSelectedVersion(null);
+                        setTab("content");
+                      }}
+                    >
+                      Xem bản hiện hành
+                    </button>
+                  </p>
+                )}
                 {summary.status === "UNKNOWN" ? (
                   <p className={styles.muted}>{readingError}</p>
                 ) : (
@@ -637,6 +684,16 @@ export function DocumentDetail() {
                 aria-labelledby="history-title"
               >
                 <h2 id="history-title">Lịch sử phiên bản</h2>
+                <DocumentHistory
+                  id={doc.id}
+                  selected={doc.version_id}
+                  onSelect={(versionId) => {
+                    setSelectedVersion({ contentId: id, versionId });
+                    setTab("content");
+                    setOpen(new Set([0]));
+                  }}
+                />
+                <h3>Lịch sử xác nhận của bạn</h3>
                 <ol className={styles.timeline}>
                   <li data-current="true">
                     <div>
@@ -665,9 +722,8 @@ export function DocumentDetail() {
                   ))}
                 </ol>
                 <small className={styles.muted}>
-                  Hiển thị phiên bản hiện hành và các phiên bản bạn từng được
-                  giao đọc. Danh sách đầy đủ và nội dung thay đổi giữa các phiên
-                  bản chưa được API cung cấp.
+                  Lịch sử xác nhận gắn với từng phiên bản, không bị ghi đè khi
+                  ban hành bản mới.
                 </small>
               </section>
             </aside>

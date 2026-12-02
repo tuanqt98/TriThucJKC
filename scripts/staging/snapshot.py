@@ -42,12 +42,12 @@ def run(*command):
 
 
 if args.action == "backup":
-    # Gracefully finish in-flight HTTP requests. No workers write to DB/files in this sprint.
-    run("stop", "-t", "45", "proxy", "api", "web")
+    # Pause both HTTP writes and the reminder scheduler for one DB/files snapshot.
+    run("stop", "-t", "45", "proxy", "api", "web", "notifications")
     try:
         run("--profile", "ops", "run", "--rm", "--no-deps", "backup")
     finally:
-        run("start", "web", "api", "proxy")
+        run("start", "web", "api", "proxy", "notifications")
 else:
     volume = args.project + "_pg_data"
     exists = (
@@ -67,7 +67,20 @@ else:
     run("--profile", "ops", "run", "--rm", "restore")
     # Caddy creates the local CA during startup. A running container alone does
     # not guarantee the CA or HTTPS listener exists for the following drill.
-    run("up", "-d", "--no-build", "--pull", "never", "--wait", "--wait-timeout", "240")
+    # The scheduler starts only after verify_restore has compared the saved rows.
+    run(
+        "up",
+        "-d",
+        "--no-build",
+        "--pull",
+        "never",
+        "--wait",
+        "--wait-timeout",
+        "240",
+        "api",
+        "web",
+        "proxy",
+    )
 output = {
     "action": args.action,
     "project": args.project,

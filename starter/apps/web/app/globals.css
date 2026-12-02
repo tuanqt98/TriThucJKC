@@ -1893,7 +1893,14 @@ fieldset {
   padding: 32px;
   margin: auto;
 }
-.management-links { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; font-weight:600; font-size:13px; }
+.management-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-weight: 600;
+  font-size: 13px;
+}
 .authoring-page nav,
 .action-row {
   display: flex;
@@ -1989,5 +1996,105 @@ fieldset {
   }
   .authoring-page .panel {
     padding: 16px;
+  }
+}
+
+.classification-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid #dce6f2;
+  border-radius: 12px;
+  background: white;
+  min-width: 0;
+}
+.classification-controls > label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 140px;
+  font-size: 12px;
+  color: #173c65;
+}
+.classification-controls select {
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #d4e1ee;
+  padding: 10px;
+  border-radius: 7px;
+  background: white;
+  color: #173c65;
+}
+.classification-controls input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+}
+.lesson-media {
+  padding: 12px 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.lesson-media article {
+  display: grid;
+  gap: 8px;
+  border-bottom: 1px solid #e0e8f3;
+  padding-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.lesson-media input {
+  max-width: 100%;
+}
+.lesson-media video {
+  max-width: 100%;
+}
+.certificate-page {
+  padding: 24px;
+  max-width: 1100px;
+  margin: auto;
+  color: #173c65;
+}
+.certificate-page nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.certificate-page article {
+  text-align: center;
+  padding: 60px 25px;
+  border: 8px double #173c65;
+  background: white;
+}
+.certificate-page h1 {
+  font-size: 36px;
+}
+.certificate-page h2 {
+  font-size: 26px;
+  color: #087bea;
+}
+.certificate-page small {
+  overflow-wrap: anywhere;
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  .certificate-page {
+    max-width: none;
+    padding: 0;
+  }
+  .certificate-page nav {
+    display: none;
+  }
+  .certificate-page article {
+    break-inside: avoid;
+    padding: 30px;
+  }
+  body {
+    background: white;
   }
 }

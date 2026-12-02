@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { api } from "./api";
 import { useManagement } from "./use-management";
+import { IncidentGuideLinks } from "./incident-guide-links";
 type Solution = {
   proposed_by: string;
   id: string;
@@ -37,7 +39,13 @@ export function IncidentManager() {
     [],
   );
   const [processError, setProcessError] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const params = useSearchParams();
+  const routeId = params.get("id");
+  const [selection, setSelection] = useState<{
+    routeId: string | null;
+    id: string;
+  } | null>(null);
+  const selected = selection?.routeId === routeId ? selection.id : routeId;
   const [query, setQuery] = useState("");
   const item = m.rows.find((r) => r.id === selected);
   useEffect(() => {
@@ -175,7 +183,7 @@ export function IncidentManager() {
               <button
                 key={i.id}
                 className="version-choice"
-                onClick={() => setSelected(i.id)}
+                onClick={() => setSelection({ routeId, id: i.id })}
                 aria-pressed={i.id === selected}
               >
                 <strong>{i.title}</strong>
@@ -209,6 +217,7 @@ export function IncidentManager() {
                 </details>
               )}
             <h3>Nguyên nhân, phương án và kết quả</h3>
+            {m.user && <IncidentGuideLinks incident={item} user={m.user} />}
             {!item.solutions.length && <p>Chưa có phương án.</p>}
             {item.solutions.map((s) => (
               <article className="version-choice" key={s.id}>

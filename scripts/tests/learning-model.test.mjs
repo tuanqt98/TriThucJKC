@@ -6,7 +6,8 @@ const item = (id, status, extra = {}) => ({ id, title: `Khóa ${id}`, version_nu
 
 test('Đếm theo trạng thái backend; nhãn tiếng Việt; trạng thái lạ không làm hỏng', () => {
   const c = counts([item('a', 'NOT_STARTED'), item('b', 'IN_PROGRESS'), item('c', 'COMPLETED'), item('d', 'OVERDUE'), item('e', 'FAILED'), item('f', 'WEIRD')]);
-  assert.deepEqual(c, { NOT_STARTED: 1, IN_PROGRESS: 1, COMPLETED: 1, OVERDUE: 1, FAILED: 1 });
+  assert.deepEqual(c, { SCHEDULED:0, NOT_STARTED: 1, IN_PROGRESS: 1, COMPLETED: 1, OVERDUE: 1, FAILED: 1 });
+  assert.equal(counts([item('s','SCHEDULED')]).SCHEDULED,1);
   assert.equal(labelOf('FAILED'), 'Không đạt');
   assert.equal(labelOf('WEIRD'), 'WEIRD');
 });

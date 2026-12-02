@@ -6,7 +6,7 @@ https://{$APP_HOST:trithuc.jkc.internal} {
     tls internal
     encode zstd gzip
     request_body {
-        max_size 11MB
+        max_size 53MB
     }
     header {
         X-Content-Type-Options nosniff

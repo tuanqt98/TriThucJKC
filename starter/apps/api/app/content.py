@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from psycopg.types.json import Jsonb
 from app.db import DB
 from app.permissions import current_user, READ_ACL, acl_params, approval_scopes, fail, require_role
+from app.permissions import is_super_admin
 from app.schemas import (
     ContentPage,
     ContentView,
@@ -23,10 +24,16 @@ router = APIRouter(prefix="/api/v1", tags=["Knowledge"])
 # process uses the version's process, falling back to the legacy content_processes link.
 # UI-05B: approver_name of the published version (read-only LEFT JOIN, never filters rows).
 SELECT = """SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,
-    v.id AS version_id,v.version_number,v.body,v.status,v.created_at,v.approved_at,
+    v.id AS version_id,v.version_number,v.body,v.status,v.created_at,v.approved_at,v.effective_at,
+    coalesce(v.category_id,c.category_id) AS category_id,cat.name AS category_name,v.section_order,v.change_note,
+    c.current_published_version_id=v.id AS is_current,
+    v.equipment_id,eq.name AS equipment_name,
+    coalesce((SELECT jsonb_agg(jsonb_build_object('id',t.id,'label',t.label) ORDER BY t.label) FROM version_tags vt JOIN tags t ON t.id=vt.tag_id WHERE vt.version_id=v.id),'[]') AS tags,
     u.full_name AS author_name,ua.full_name AS approver_name,pp.id AS process_id,pp.name AS process_name
     FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id
     LEFT JOIN departments d ON d.id=c.owner_department_id
+    LEFT JOIN categories cat ON cat.id=coalesce(v.category_id,c.category_id)
+    LEFT JOIN equipment eq ON eq.id=v.equipment_id
     LEFT JOIN users u ON u.id=c.creator_id
     LEFT JOIN users ua ON ua.id=v.approved_by
     LEFT JOIN LATERAL (SELECT p.id,p.name FROM production_processes p WHERE p.id=coalesce(v.process_id,
@@ -53,24 +60,26 @@ def like_pattern(term):
 def match(count):
     return (
         " AND ".join(
-            f"({fold('coalesce(v.title,c.title)')} LIKE {fold(f'%(t{i})s::text')} OR {fold(BODY_TEXT)} LIKE {fold(f'%(t{i})s::text')})"
+            f"v.id IN (SELECT sv.id FROM content_versions sv WHERE sv.status='APPROVED' AND sv.search_text LIKE jkc_search_fold(%(t{i})s::text) UNION SELECT lv.id FROM content_versions lv JOIN contents lc ON lc.current_published_version_id=lv.id WHERE lv.title IS NULL AND jkc_search_fold(lc.title) LIKE jkc_search_fold(%(t{i})s::text) UNION SELECT current_published_version_id FROM contents WHERE jkc_search_fold(code) LIKE jkc_search_fold(%(t{i})s::text))"
             for i in range(count)
         )
         or "true"
     )
 
 
-def listing(conn, user, kind=None, q="", page=1, size=12, process_id=None):
+def listing(conn, user, kind=None, q="", page=1, size=12, process_id=None, category_id=None):
     terms = q.split()[:MAX_TERMS]
     params = {
         **acl_params(user),
         **{f"t{i}": like_pattern(t) for i, t in enumerate(terms)},
         "kind": kind,
         "process": process_id,
+        "category": category_id,
         "limit": size,
         "offset": (page - 1) * size,
     }
     where = BASE + " AND (%(kind)s::text IS NULL OR c.kind=%(kind)s) AND " + match(len(terms))
+    where += " AND (%(category)s::uuid IS NULL OR coalesce(v.category_id,c.category_id)=%(category)s)"
     where += " AND (%(process)s::uuid IS NULL OR v.process_id=%(process)s OR (v.process_id IS NULL AND EXISTS (SELECT 1 FROM content_processes cp WHERE cp.content_id=c.id AND cp.process_id=%(process)s)))"
     items = conn.execute(
         SELECT + " WHERE " + where + " ORDER BY v.created_at DESC,c.id LIMIT %(limit)s OFFSET %(offset)s", params
@@ -87,10 +96,11 @@ def documents(
     page: int = Query(1, ge=1),
     pageSize: int = Query(12, ge=1, le=100),
     processId: uuid.UUID = Query(None),
+    categoryId: uuid.UUID = Query(None),
     user=Depends(current_user),
     conn=DB,
 ):
-    return listing(conn, user, "DOCUMENT", q, page, pageSize, processId)
+    return listing(conn, user, "DOCUMENT", q, page, pageSize, processId, categoryId)
 
 
 @router.get("/articles", response_model=ContentPage)
@@ -157,9 +167,10 @@ def incident(id: uuid.UUID, user=Depends(current_user), conn=DB):
 @router.get("/my/learning", response_model=list[LearningView], tags=["Learning"])
 def learning(user=Depends(current_user), conn=DB):
     return conn.execute(
-        """SELECT a.id,c.title,v.version_number,a.due_at,a.completed_at,jkc_training_status(a.id) AS status,
+        """SELECT a.id,c.title,v.version_number,a.due_at,a.starts_at,a.completed_at,jkc_training_status(a.id) AS status,
+        (jkc_course_metrics(v.id)->>'duration_minutes')::integer AS duration_minutes,
         (SELECT count(*) FROM lesson_progress p WHERE p.assignment_id=a.id) AS completed_lessons,
-        (SELECT count(*) FROM lessons l WHERE l.course_version_id=v.id) AS total_lessons
+        (jkc_course_metrics(v.id)->>'total_lessons')::integer AS total_lessons
         FROM course_assignments a JOIN course_versions v ON v.id=a.course_version_id
         JOIN courses c ON c.id=v.course_id WHERE a.user_id=%s AND v.status='APPROVED' ORDER BY a.due_at NULLS LAST,a.id""",
         (user["id"],),
@@ -175,8 +186,8 @@ def approvals(user=Depends(current_user), conn=DB):
         """SELECT a.id,coalesce(v.title,c.title) AS title,u.full_name AS author,v.version_number,a.status,a.requested_at,v.body
         FROM approvals a JOIN content_versions v ON v.id=a.version_id JOIN contents c ON c.id=v.content_id
         JOIN users u ON u.id=c.creator_id WHERE a.assigned_department_id=ANY(%(scopes)s::uuid[])
-        AND (a.assigned_user_id IS NULL OR a.assigned_user_id=%(user)s)
-        AND c.creator_id<>%(user)s AND c.kind='ARTICLE' AND """
+        AND (a.assigned_user_id IS NULL OR a.assigned_user_id=%(user)s OR jkc_super_admin())
+        AND c.creator_id<>%(user)s AND c.kind IN ('ARTICLE','INCIDENT_GUIDE') AND """
         + READ_ACL
         + """ ORDER BY a.requested_at DESC""",
         {**acl_params(user), "scopes": scopes},
@@ -251,7 +262,7 @@ def submit(id: uuid.UUID, request: Request, user=Depends(current_user), conn=DB)
 @router.post("/approvals/{id}/approve", response_model=Message, tags=["Approvals"])
 def approve(id: uuid.UUID, data: DecisionInput, request: Request, user=Depends(current_user), conn=DB):
     row = conn.execute(
-        """SELECT a.*,v.version_number,v.status AS version_status,c.id AS content_id,c.creator_id,c.kind
+        """SELECT a.*,v.revision AS revision,v.version_number,v.status AS version_status,c.id AS content_id,c.creator_id,c.kind
         FROM approvals a JOIN content_versions v ON v.id=a.version_id JOIN contents c ON c.id=v.content_id
         WHERE a.id=%(id)s AND """
         + READ_ACL
@@ -263,12 +274,28 @@ def approve(id: uuid.UUID, data: DecisionInput, request: Request, user=Depends(c
     if (
         row["assigned_department_id"] not in approval_scopes(user)
         or row["creator_id"] == user["id"]
-        or (row["assigned_user_id"] and row["assigned_user_id"] != user["id"])
+        or (row["assigned_user_id"] and row["assigned_user_id"] != user["id"] and not is_super_admin(user))
         or row["kind"] != "ARTICLE"
     ):
         fail(403, "FORBIDDEN", "Không được tự duyệt hoặc duyệt ngoài phạm vi bộ phận.")
     if row["status"] != "PENDING" or row["version_status"] != "PENDING" or row["version_number"] != data.expectedVersion:
         fail(409, "VERSION_CONFLICT", "Phiên bản hoặc trạng thái đã thay đổi.")
+    if is_super_admin(user):
+        conn.execute(
+            "SELECT jkc_content_workflow('approve',%s,%s)",
+            (
+                Jsonb(
+                    {
+                        "content_id": str(row["content_id"]),
+                        "version_id": str(row["version_id"]),
+                        "revision": row["revision"],
+                        "remark": data.remark,
+                    }
+                ),
+                request.state.request_id,
+            ),
+        )
+        return {"message": "Đã phê duyệt phiên bản bài viết."}
     conn.execute(
         "UPDATE content_versions SET status='APPROVED',approved_by=%s,approved_at=now() WHERE id=%s", (user["id"], row["version_id"])
     )

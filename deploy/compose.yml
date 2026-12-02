@@ -96,6 +96,26 @@ services:
       interval: 10s
       timeout: 8s
       retries: 15
+  notifications:
+    <<: *api
+    command: ["python", "-m", "app.notification_worker"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://jkc_runtime:${DB_RUNTIME_PASSWORD:?Set DB_RUNTIME_PASSWORD}@db:5432/jkc
+      APP_ORIGIN: ${APP_ORIGIN:-https://trithuc.jkc.internal}
+      APP_ENV: staging
+      COOKIE_SECURE: "true"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/jkc-notifications-heartbeat').st_mtime<660"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
   db:
     image: postgres:17.11-alpine3.23
     restart: unless-stopped

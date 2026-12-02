@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
 import { ReadingManager } from "./reading-manager";
+import { ClassificationFields } from "./taxonomy";
+import { DocumentEditor } from "./document-editor";
+import { IncidentGuideSource } from "./incident-guide-links";
 
 type Version = {
   id: string;
@@ -20,6 +23,12 @@ type Version = {
   can_edit: boolean;
   can_review: boolean;
   remark: string | null;
+  equipment_id?: string | null;
+  tag_ids?: string[];
+  category_id?: string | null;
+  effective_at?: string | null;
+  section_order?: string[];
+  change_note?: string;
 };
 const states: Record<string, string> = {
   DRAFT: "Bản nháp",
@@ -31,6 +40,8 @@ const states: Record<string, string> = {
 
 export function Authoring() {
   const router = useRouter();
+  const params = useSearchParams();
+  const target = params.get("id");
   const [user, setUser] = useState<User | null>(null);
   const [rows, setRows] = useState<Version[]>([]);
   const [selected, setSelected] = useState<Version | null>(null);
@@ -43,6 +54,8 @@ export function Authoring() {
   const [loading, setLoading] = useState(true);
   const [text, setText] = useState("");
   const [title, setTitle] = useState("");
+  const [equipment, setEquipment] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
   const [process, setProcess] = useState("");
   const [remark, setRemark] = useState("");
   const load = useCallback(async () => {
@@ -53,8 +66,26 @@ export function Authoring() {
     ]);
     setUser(me);
     setRows(items);
+    const chosen = target ? items.find((v) => v.id === target) : null;
+    if (chosen) {
+      setTitle(chosen.title);
+      setText(
+        typeof chosen.body.text === "string"
+          ? chosen.body.text
+          : JSON.stringify(chosen.body, null, 2),
+      );
+      setProcess(chosen.process_id || "");
+      setEquipment(chosen.equipment_id || "");
+      setTags(chosen.tag_ids || []);
+    }
+    if (target)
+      setSelected((current) =>
+        current?.id === target
+          ? current
+          : items.find((v) => v.id === target) || null,
+      );
     setProcesses(stages);
-  }, []);
+  }, [target]);
   useEffect(() => {
     Promise.resolve()
       .then(load)
@@ -66,6 +97,8 @@ export function Authoring() {
   }, [load, router]);
   function choose(v: Version) {
     setSelected(v);
+    setEquipment(v.equipment_id || "");
+    setTags(v.tag_ids || []);
     setTitle(v.title);
     setText(
       typeof v.body.text === "string"
@@ -101,6 +134,8 @@ export function Authoring() {
                   title,
                   body: { ...selected.body, text },
                   process_id: process || null,
+                  equipment_id: equipment || null,
+                  tag_ids: tags,
                 }
               : { ...payload, remark },
           ),
@@ -227,13 +262,18 @@ export function Authoring() {
             <button
               className="version-choice"
               key={v.version_id}
+              disabled={busy}
               onClick={() => choose(v)}
               aria-pressed={selected?.version_id === v.version_id}
             >
               <strong>{v.title}</strong>
               <span>
-                {v.kind === "DOCUMENT" ? "Nội quy" : "Tri thức"} · v
-                {v.version_number} · {states[v.status] || v.status}
+                {v.kind === "DOCUMENT"
+                  ? "Nội quy"
+                  : v.kind === "INCIDENT_GUIDE"
+                    ? "Hướng dẫn sự cố"
+                    : "Tri thức"}{" "}
+                · v{v.version_number} · {states[v.status] || v.status}
               </span>
             </button>
           ))}
@@ -249,67 +289,112 @@ export function Authoring() {
             {selected.remark && (
               <p className="notice">Phản hồi: {selected.remark}</p>
             )}
-            <label>
-              Tiêu đề phiên bản
-              <input
-                value={title}
-                maxLength={200}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setTitle(e.target.value)}
+            {selected.kind === "INCIDENT_GUIDE" && (
+              <IncidentGuideSource key={selected.id} contentId={selected.id} />
+            )}
+            {selected.kind === "DOCUMENT" ||
+            selected.kind === "INCIDENT_GUIDE" ? (
+              <DocumentEditor
+                key={`${selected.version_id}-${selected.revision}`}
+                doc={selected}
+                user={user}
+                disabled={busy}
+                onBusy={setBusy}
+                onSubmit={() => void act("submit")}
+                onUpdated={async (versionId) => {
+                  await load();
+                  const items = await api<Version[]>("/workspace/contents");
+                  const updated = items.find((v) => v.version_id === versionId);
+                  if (updated) choose(updated);
+                  setNotice(
+                    "Đã lưu thay đổi và nhật ký. Lịch sử phiên bản cũ được giữ nguyên.",
+                  );
+                }}
               />
-            </label>
-            <label>
-              Nội dung phiên bản
-              <textarea
-                rows={10}
-                value={text}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setText(e.target.value)}
-              />
-            </label>
-            <label>
-              Công đoạn
-              <select
-                value={process}
-                disabled={
-                  !selected.can_edit || selected.status !== "DRAFT" || busy
-                }
-                onChange={(e) => setProcess(e.target.value)}
-              >
-                <option value="">Chọn công đoạn</option>
-                {processes.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <AttachmentsPanel
-              versionId={selected.version_id}
-              user={user}
-              canUpload={selected.can_edit && selected.status === "DRAFT"}
-            />
-            {selected.can_edit && selected.status === "DRAFT" && (
-              <div className="action-row">
-                <button
-                  className="button"
-                  disabled={busy}
-                  onClick={() => act("save")}
+            ) : (
+              <>
+                <label>
+                  Tiêu đề phiên bản
+                  <input
+                    value={title}
+                    maxLength={200}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => setTitle(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Nội dung phiên bản
+                  <textarea
+                    rows={10}
+                    value={text}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => setText(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Công đoạn
+                  <select
+                    value={process}
+                    disabled={
+                      !selected.can_edit || selected.status !== "DRAFT" || busy
+                    }
+                    onChange={(e) => {
+                      setProcess(e.target.value);
+                      setEquipment("");
+                    }}
+                  >
+                    <option value="">Chọn công đoạn</option>
+                    {processes.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <fieldset
+                  disabled={
+                    busy || !selected.can_edit || selected.status !== "DRAFT"
+                  }
+                  style={{ border: 0, padding: 0 }}
                 >
-                  Lưu chỉnh sửa
-                </button>
-                <button
-                  className="button"
-                  disabled={busy}
-                  onClick={() => act("submit")}
-                >
-                  Gửi duyệt bản đã lưu
-                </button>
-              </div>
+                  <ClassificationFields
+                    equipment={equipment}
+                    tags={tags}
+                    processId={process}
+                    onChange={(e, t) => {
+                      setEquipment(e);
+                      setTags(t);
+                    }}
+                  />
+                </fieldset>
+                <AttachmentsPanel
+                  versionId={selected.version_id}
+                  user={user}
+                  canUpload={selected.can_edit && selected.status === "DRAFT"}
+                />
+                {selected.can_edit && selected.status === "DRAFT" && (
+                  <div className="action-row">
+                    <button
+                      className="button"
+                      disabled={busy}
+                      onClick={() => act("save")}
+                    >
+                      Lưu chỉnh sửa
+                    </button>
+                    <button
+                      className="button"
+                      disabled={busy}
+                      onClick={() => act("submit")}
+                    >
+                      Gửi duyệt bản đã lưu
+                    </button>
+                  </div>
+                )}
+              </>
             )}
             {selected.can_edit &&
               ["APPROVED", "CHANGES_REQUESTED", "REJECTED"].includes(

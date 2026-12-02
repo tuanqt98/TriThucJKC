@@ -6,7 +6,7 @@ import psycopg
 from psycopg import sql
 from app.config import settings
 
-READ = """alembic_version departments users roles permissions production_processes categories tags
+READ = """alembic_version departments users roles permissions production_processes categories tags equipment version_tags training_assets training_certificates
 contents content_versions content_acl content_processes content_tags approvals approval_events
 attachments reading_assignments reading_acks courses course_versions lessons quiz_questions
 course_assignments lesson_progress quiz_attempts quiz_responses user_roles sessions login_limits password_resets""".split()
@@ -43,9 +43,11 @@ def provision(conn, username, password):
             )
         )
     conn.execute(sql.SQL("GRANT SELECT(id,question_id,answer_text) ON quiz_options TO {}").format(sql.Identifier(username)))
+    conn.execute(sql.SQL("GRANT SELECT,UPDATE(read_at) ON notifications TO {}").format(sql.Identifier(username)))
     conn.execute(sql.SQL("GRANT UPDATE(password_hash,must_change_password,token_version) ON users TO {}").format(sql.Identifier(username)))
     for signature in [
         "jkc_user()",
+        "jkc_super_admin(uuid)",
         "jkc_head(uuid)",
         "jkc_tech_admin()",
         "jkc_acl_for(uuid,uuid)",
@@ -66,6 +68,25 @@ def provision(conn, username, password):
         "jkc_course_workflow(text,jsonb,text)",
         "jkc_training_status(uuid)",
         "jkc_training_progress()",
+        "jkc_notification_visible(text,uuid,text)",
+        "jkc_refresh_due_notifications()",
+        "jkc_admin_users(text,uuid,text,integer,integer)",
+        "jkc_admin_catalog()",
+        "jkc_admin_department_available(uuid)",
+        "jkc_admin_user_update(uuid,jsonb,text)",
+        "jkc_admin_department_save(uuid,jsonb,text)",
+        "jkc_remove_draft_attachment(uuid,integer,text)",
+        "jkc_incident_guide_create(jsonb,text)",
+        "jkc_incident_guides(uuid)",
+        "jkc_incident_guide_source(uuid)",
+        "jkc_report_departments()",
+        "jkc_taxonomy_create(text,jsonb,text)",
+        "jkc_training_asset_read(uuid)",
+        "jkc_training_asset_write(text,jsonb,text)",
+        "jkc_issue_certificate(uuid,text)",
+        "jkc_certificate_read(uuid,uuid)",
+        "jkc_course_metrics(uuid)",
+        "jkc_report_rows(text,uuid,timestamptz,timestamptz,timestamptz)",
     ]:
         conn.execute(sql.SQL("REVOKE ALL ON FUNCTION {} FROM PUBLIC").format(sql.SQL(signature)))
         conn.execute(sql.SQL("GRANT EXECUTE ON FUNCTION {} TO {}").format(sql.SQL(signature), sql.Identifier(username)))

@@ -12,6 +12,8 @@ export type KnowledgeState = {
   sort: Sort;
   page: number;
   view: View;
+  equipment?: string;
+  tag?: string;
 };
 export const defaultState: KnowledgeState = {
   q: "",
@@ -44,6 +46,12 @@ export function readState(params: URLSearchParams): KnowledgeState {
   const process = params.get("processId") || "";
   const department = params.get("department") || "";
   return {
+    ...(UUID.test(params.get("equipmentId") || "")
+      ? { equipment: params.get("equipmentId")! }
+      : {}),
+    ...(UUID.test(params.get("tagId") || "")
+      ? { tag: params.get("tagId")! }
+      : {}),
     q: (params.get("q") || "").slice(0, 200),
     process: UUID.test(process) ? process : "",
     type: type === "ARTICLE" || type === "INCIDENT_GUIDE" ? type : "",
@@ -59,6 +67,8 @@ export function readState(params: URLSearchParams): KnowledgeState {
 export function writeState(state: KnowledgeState): string {
   const p = new URLSearchParams();
   if (state.q.trim()) p.set("q", state.q.trim());
+  if (state.equipment) p.set("equipmentId", state.equipment);
+  if (state.tag) p.set("tagId", state.tag);
   if (state.process) p.set("processId", state.process);
   if (state.type) p.set("type", state.type);
   if (state.department) p.set("department", state.department);
@@ -95,7 +105,13 @@ export function applyFilters(items: Content[], state: KnowledgeState) {
 }
 
 export function activeFilterCount(state: KnowledgeState) {
-  return [state.process, state.type, state.department].filter(Boolean).length;
+  return [
+    state.process,
+    state.type,
+    state.department,
+    state.equipment,
+    state.tag,
+  ].filter(Boolean).length;
 }
 
 /** Plain-text preview from the body object ({heading: text}). */

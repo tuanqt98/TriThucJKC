@@ -73,9 +73,17 @@ test("8 màn hình, dữ liệu thật và responsive", async ({ page }, testInf
     }),
   ).toBeVisible();
   await page.goto("/incidents");
+  const baselineIncident = "DEMO · Hồ sơ sự cố để thực hành tra cứu";
   await page
-    .locator(".content-card:visible, .table-action:visible")
-    .first()
+    .getByRole("textbox", { name: "Lọc theo tiêu đề", exact: true })
+    .fill(baselineIncident);
+  await page
+    .locator("form.filter-search")
+    .getByRole("button", { name: "Tìm kiếm", exact: true })
+    .click();
+  await page
+    .locator(".content-card:visible")
+    .filter({ hasText: baselineIncident })
     .click();
   await expect(
     page.getByRole("heading", {

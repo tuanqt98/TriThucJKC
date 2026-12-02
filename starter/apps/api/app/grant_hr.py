@@ -20,7 +20,9 @@ def main():
             "SELECT pg_get_userbyid(relowner)=current_user AS owner FROM pg_class WHERE oid='user_roles'::regclass"
         ).fetchone()["owner"]:
             raise RuntimeError("Only the migrator/table owner can provision explicit HR grants")
-        user = db.execute("SELECT id FROM users WHERE username=%s AND is_active", (args.username,)).fetchone()
+        # Serialize explicit HR provisioning with administrative profile/scope changes.
+        db.execute("SELECT pg_advisory_xact_lock(710010)")
+        user = db.execute("SELECT id FROM users WHERE username=%s AND is_active FOR UPDATE", (args.username,)).fetchone()
         if not user:
             raise RuntimeError("Active account not found")
         department = None

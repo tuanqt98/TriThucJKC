@@ -83,6 +83,17 @@ class ContentView(BaseModel):
     approver_name: Optional[str] = None
     process_id: Optional[UUID] = None
     process_name: Optional[str] = None
+    category_id: Optional[UUID] = None
+    category_name: Optional[str] = None
+    effective_at: Optional[datetime] = None
+    section_order: list[str] = []
+    change_note: str = ""
+    is_current: bool = True
+    equipment_id: Optional[UUID] = None
+    equipment_name: Optional[str] = None
+    tags: list[dict] = []
+    reading_state: Optional[str] = None
+    reading_task: Optional[dict] = None
 
 
 class ContentPage(BaseModel):
@@ -103,6 +114,8 @@ class DashboardView(BaseModel):
 
 
 class LearningView(BaseModel):
+    starts_at: Optional[datetime] = None
+    duration_minutes: int = 0
     status: str
     id: UUID
     title: str

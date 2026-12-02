@@ -13,4 +13,5 @@ playwright-report/
 test-results/
 deploy/backups/
 .local/
+/artifacts/
 .DS_Store

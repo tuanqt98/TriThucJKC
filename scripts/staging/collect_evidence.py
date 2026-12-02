@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -40,13 +41,14 @@ for s in services:
         "ports": s["Ports"],
         "image_id": image_id,
     }
-assert set(summary) == {"api", "web", "db", "clamav", "proxy"} and all(
+assert set(summary) == {"api", "web", "db", "clamav", "proxy", "notifications"} and all(
     s["health"] == "healthy" for s in summary.values()
 )
 script = """import json
 from app.db import connection
 from app.files import ClamAVScanner
 with connection() as c:
+ revision=c.execute('SELECT version_num FROM alembic_version').fetchone()['version_num']
  role=c.execute("SELECT current_user AS role,rolsuper,rolbypassrls,rolcreaterole,rolcreatedb FROM pg_roles WHERE rolname=current_user").fetchone()
  role['owns_tables']=c.execute("SELECT count(*) n FROM pg_class WHERE relnamespace='public'::regnamespace AND relowner=(SELECT oid FROM pg_roles WHERE rolname=current_user)").fetchone()['n']
  role['can_edit_score']=c.execute("SELECT has_table_privilege(current_user,'quiz_attempts','UPDATE') AS allowed").fetchone()['allowed']
@@ -55,7 +57,7 @@ with connection() as c:
  role['unscoped_visible_contents']=c.execute('SELECT count(*) n FROM contents').fetchone()['n']
  tables=c.execute("SELECT tablename,rowsecurity FROM pg_tables WHERE schemaname='public' AND rowsecurity ORDER BY tablename").fetchall()
  guards=c.execute("SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('fixed_content','fixed_version','frozen_lessons','attempt_history','reading_history') ORDER BY tgname").fetchall()
- print(json.dumps({'role':role,'rls':tables,'guards':guards,'scanner':ClamAVScanner().status()}))
+ print(json.dumps({'schema_revision':revision,'role':role,'rls':tables,'guards':guards,'scanner':ClamAVScanner().status()}))
 """
 facts = json.loads(
     subprocess.check_output(
@@ -85,6 +87,19 @@ assert len(facts["guards"]) == 5
     )
     + "\n"
 )
+package = json.loads(Path("starter/apps/web/package.json").read_text())
+manifest = {
+    "version": package["version"],
+    "source_sha": subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip(),
+    "source_ref": os.environ.get("GITHUB_REF", "local"),
+    "ci_run_id": os.environ.get("GITHUB_RUN_ID"),
+    "schema_revision": facts["schema_revision"],
+    "images": {service: data["image_id"] for service, data in summary.items()},
+    "acceptance": "AUTOMATED_ONLY; field acceptance and production authorization pending",
+}
+(evidence / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(
     "Infrastructure PASS: healthy services, internal-only API/DB, restricted runtime role, RLS guards and current scanner signatures."
 )
