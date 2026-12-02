@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { api, ApiError, type User } from "./api";
+import { api, ApiError, hasRole, type User } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
 import styles from "./administration.module.css";
@@ -77,7 +77,7 @@ export function Administration() {
   const [notice, setNotice] = useState("");
   const [editor, setEditor] = useState<Editor | null>(null);
   const saving = useRef(false);
-  const admin = !!user?.roles.some((r) => r.code === "TECH_ADMIN");
+  const admin = hasRole(user, "TECH_ADMIN");
 
   useEffect(() => {
     let active = true;
@@ -89,7 +89,7 @@ export function Administration() {
           return;
         }
         setUser(me);
-        if (!me.roles.some((r) => r.code === "TECH_ADMIN")) setLoading(false);
+        if (!hasRole(me, "TECH_ADMIN")) setLoading(false);
       })
       .catch((err) => {
         if (!active) return;
@@ -970,6 +970,8 @@ function DepartmentEditor({
 }
 
 const roleDescription: Record<string, string> = {
+  SUPER_ADMIN:
+    "Quản trị tối cao: xem và quản lý các module trên toàn hệ thống. Vai trò được cấp riêng bởi người vận hành và ghi nhật ký.",
   EMPLOYEE:
     "Tra cứu nội dung theo quyền, chia sẻ kiến thức và thực hiện nhiệm vụ đọc, học được giao.",
   DEPARTMENT_HEAD:

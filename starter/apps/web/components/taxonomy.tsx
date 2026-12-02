@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api, type Content, type User } from "./api";
+import { api, hasRole, type Content, type User } from "./api";
 import type { ReadingTask } from "./documents-model";
 export type LibraryContent = Content & {
   reading_state?: string;
@@ -192,7 +192,7 @@ export function TaxonomyManager() {
       })
       .catch((e) => setError(e.message));
   }, []);
-  const admin = user?.roles.some((r) => r.code === "TECH_ADMIN");
+  const admin = hasRole(user, "TECH_ADMIN");
   async function create(
     e: React.FormEvent<HTMLFormElement>,
     kind: "tag" | "equipment",

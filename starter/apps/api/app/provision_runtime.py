@@ -47,6 +47,7 @@ def provision(conn, username, password):
     conn.execute(sql.SQL("GRANT UPDATE(password_hash,must_change_password,token_version) ON users TO {}").format(sql.Identifier(username)))
     for signature in [
         "jkc_user()",
+        "jkc_super_admin(uuid)",
         "jkc_head(uuid)",
         "jkc_tech_admin()",
         "jkc_acl_for(uuid,uuid)",

@@ -164,7 +164,7 @@ def version_access(conn, user, id):
         and assigned
         and (assigned["assigned_user_id"] is None or assigned["assigned_user_id"] == user["id"])
     )
-    if not (own or published or reviewer):
+    if not (own or published or reviewer or any(r["code"] == "SUPER_ADMIN" and r["scope_department_id"] is None for r in user["roles"])):
         fail(404, "RESOURCE_NOT_FOUND", "Không tìm thấy phiên bản được quyền truy cập.")
     return row
 
@@ -182,7 +182,9 @@ def attachments(id: UUID, user=Depends(current_user), conn=DB):
 def upload(id: UUID, request: Request, file: UploadFile = File(...), user=Depends(current_user), conn=DB, av=Depends(scanner)):
     # Serialize with submit/approve: attachments cannot change after submission.
     row = version_access(conn, user, id)
-    if row["creator_id"] != user["id"] or row["status"] != "DRAFT":
+    if (
+        row["creator_id"] != user["id"] and not any(r["code"] == "SUPER_ADMIN" and r["scope_department_id"] is None for r in user["roles"])
+    ) or row["status"] != "DRAFT":
         fail(403, "FORBIDDEN", "Chỉ tác giả được đính kèm vào bản nháp chưa gửi duyệt.")
     conn.execute("SELECT id FROM content_versions WHERE id=%s FOR UPDATE", (id,))
     row = version_access(conn, user, id)

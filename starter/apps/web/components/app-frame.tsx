@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef, useState, type ReactNode, type FormEvent } from "react";
 import { Icon } from "./icon";
-import type { User } from "./api";
+import { hasRole, type User } from "./api";
 import styles from "./app-frame.module.css";
 import {
   useNotifications,
@@ -65,13 +65,19 @@ export function AppFrame({
     useState<HTMLButtonElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const head = !!user?.roles.some(
-    (r) => r.code === "DEPARTMENT_HEAD" && r.scope_department_id,
+    (r) =>
+      (r.code === "SUPER_ADMIN" && r.scope_department_id === null) ||
+      (r.code === "DEPARTMENT_HEAD" && r.scope_department_id),
   );
   const nav = user
     ? links.filter(
         ([href]) =>
           (!href.startsWith("/admin/") ||
-            user.roles.some((r) => r.code === "TECH_ADMIN")) &&
+            user.roles.some(
+              (r) =>
+                r.code === "TECH_ADMIN" ||
+                (r.code === "SUPER_ADMIN" && r.scope_department_id === null),
+            )) &&
           (href !== "/approvals" || head) &&
           (href !== "/reports" ||
             head ||
@@ -234,13 +240,15 @@ export function AppFrame({
             <span>
               <b>{user?.full_name || "Đang tải…"}</b>
               <small>
-                {head
-                  ? "Trưởng bộ phận"
-                  : user?.roles.some((r) => r.code === "HR")
-                    ? "Nhân sự"
-                    : user?.roles.some((r) => r.code === "TECH_ADMIN")
-                      ? "Quản trị kỹ thuật"
-                      : "Tài khoản nội bộ"}
+                {hasRole(user, "SUPER_ADMIN")
+                  ? "Quản trị tối cao"
+                  : head
+                    ? "Trưởng bộ phận"
+                    : user?.roles.some((r) => r.code === "HR")
+                      ? "Nhân sự"
+                      : user?.roles.some((r) => r.code === "TECH_ADMIN")
+                        ? "Quản trị kỹ thuật"
+                        : "Tài khoản nội bộ"}
               </small>
             </span>
             <span aria-hidden="true">⌄</span>

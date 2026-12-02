@@ -66,7 +66,7 @@ def test_admin_authentication_and_forbidden_roles(runtime_client):
     assert not any(key in json.dumps(result) for key in ["password_hash", "token_hash", "session_hash", PASSWORD])
     assert c.get(B + "/users?pageSize=101").status_code == 422
     catalog = c.get(B + "/catalog").json()
-    assert {r["code"] for r in catalog["roles"] if r["operator_only"]} == {"HR", "TECH_ADMIN"}
+    assert {r["code"] for r in catalog["roles"] if r["operator_only"]} == {"HR", "TECH_ADMIN", "SUPER_ADMIN"}
 
 
 def test_user_creation_first_password_and_filters(runtime_client):

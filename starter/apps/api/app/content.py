@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from psycopg.types.json import Jsonb
 from app.db import DB
 from app.permissions import current_user, READ_ACL, acl_params, approval_scopes, fail, require_role
+from app.permissions import is_super_admin
 from app.schemas import (
     ContentPage,
     ContentView,
@@ -185,7 +186,7 @@ def approvals(user=Depends(current_user), conn=DB):
         """SELECT a.id,coalesce(v.title,c.title) AS title,u.full_name AS author,v.version_number,a.status,a.requested_at,v.body
         FROM approvals a JOIN content_versions v ON v.id=a.version_id JOIN contents c ON c.id=v.content_id
         JOIN users u ON u.id=c.creator_id WHERE a.assigned_department_id=ANY(%(scopes)s::uuid[])
-        AND (a.assigned_user_id IS NULL OR a.assigned_user_id=%(user)s)
+        AND (a.assigned_user_id IS NULL OR a.assigned_user_id=%(user)s OR jkc_super_admin())
         AND c.creator_id<>%(user)s AND c.kind IN ('ARTICLE','INCIDENT_GUIDE') AND """
         + READ_ACL
         + """ ORDER BY a.requested_at DESC""",
@@ -261,7 +262,7 @@ def submit(id: uuid.UUID, request: Request, user=Depends(current_user), conn=DB)
 @router.post("/approvals/{id}/approve", response_model=Message, tags=["Approvals"])
 def approve(id: uuid.UUID, data: DecisionInput, request: Request, user=Depends(current_user), conn=DB):
     row = conn.execute(
-        """SELECT a.*,v.version_number,v.status AS version_status,c.id AS content_id,c.creator_id,c.kind
+        """SELECT a.*,v.revision AS revision,v.version_number,v.status AS version_status,c.id AS content_id,c.creator_id,c.kind
         FROM approvals a JOIN content_versions v ON v.id=a.version_id JOIN contents c ON c.id=v.content_id
         WHERE a.id=%(id)s AND """
         + READ_ACL
@@ -273,12 +274,28 @@ def approve(id: uuid.UUID, data: DecisionInput, request: Request, user=Depends(c
     if (
         row["assigned_department_id"] not in approval_scopes(user)
         or row["creator_id"] == user["id"]
-        or (row["assigned_user_id"] and row["assigned_user_id"] != user["id"])
+        or (row["assigned_user_id"] and row["assigned_user_id"] != user["id"] and not is_super_admin(user))
         or row["kind"] != "ARTICLE"
     ):
         fail(403, "FORBIDDEN", "Không được tự duyệt hoặc duyệt ngoài phạm vi bộ phận.")
     if row["status"] != "PENDING" or row["version_status"] != "PENDING" or row["version_number"] != data.expectedVersion:
         fail(409, "VERSION_CONFLICT", "Phiên bản hoặc trạng thái đã thay đổi.")
+    if is_super_admin(user):
+        conn.execute(
+            "SELECT jkc_content_workflow('approve',%s,%s)",
+            (
+                Jsonb(
+                    {
+                        "content_id": str(row["content_id"]),
+                        "version_id": str(row["version_id"]),
+                        "revision": row["revision"],
+                        "remark": data.remark,
+                    }
+                ),
+                request.state.request_id,
+            ),
+        )
+        return {"message": "Đã phê duyệt phiên bản bài viết."}
     conn.execute(
         "UPDATE content_versions SET status='APPROVED',approved_by=%s,approved_at=now() WHERE id=%s", (user["id"], row["version_id"])
     )

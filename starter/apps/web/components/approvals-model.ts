@@ -55,9 +55,15 @@ export function reviewerRoles(user: Pick<User, "roles"> | null) {
   const roles = user?.roles || [];
   return {
     head: roles.some(
-      (r) => r.code === "DEPARTMENT_HEAD" && r.scope_department_id,
+      (r) =>
+        (r.code === "SUPER_ADMIN" && r.scope_department_id === null) ||
+        (r.code === "DEPARTMENT_HEAD" && r.scope_department_id),
     ),
-    hr: roles.some((r) => r.code === "HR"),
+    hr: roles.some(
+      (r) =>
+        r.code === "HR" ||
+        (r.code === "SUPER_ADMIN" && r.scope_department_id === null),
+    ),
   };
 }
 

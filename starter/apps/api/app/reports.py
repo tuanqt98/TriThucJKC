@@ -121,6 +121,8 @@ class ReportPage(BaseModel):
 
 
 def manager(user):
+    if any(r["code"] == "SUPER_ADMIN" and r["scope_department_id"] is None for r in user["roles"]):
+        return
     if not any(r["code"] == "HR" or (r["code"] == "DEPARTMENT_HEAD" and r["scope_department_id"]) for r in user["roles"]):
         fail(403, "FORBIDDEN", "Báo cáo dành cho trưởng bộ phận hoặc HR theo phạm vi được cấp.")
 

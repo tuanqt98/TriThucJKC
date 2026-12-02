@@ -51,6 +51,8 @@ test('Vai trò duyệt theo máy chủ: trưởng bộ phận có phạm vi ho�
   assert.deepEqual(reviewerRoles({ roles: [{ code: 'DEPARTMENT_HEAD', scope_department_id: null }] }), { head: false, hr: false });
   assert.deepEqual(reviewerRoles({ roles: [{ code: 'HR', scope_department_id: null }] }), { head: false, hr: true });
   assert.deepEqual(reviewerRoles(null), { head: false, hr: false });
+  assert.deepEqual(reviewerRoles({ roles: [{ code: 'SUPER_ADMIN', scope_department_id: null }] }), { head: true, hr: true });
+  assert.deepEqual(reviewerRoles({ roles: [{ code: 'SUPER_ADMIN', scope_department_id: 'd1' }] }), { head: false, hr: false });
 });
 
 test('Lịch sử: chỉ bản đã duyệt, mới nhất trước, giới hạn', () => {

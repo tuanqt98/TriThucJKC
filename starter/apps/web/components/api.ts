@@ -8,6 +8,14 @@ export type User = {
   roles: Role[];
   csrf_token: string;
 };
+export function hasRole(
+  user: Pick<User, "roles"> | null | undefined,
+  code: string,
+) {
+  return !!user?.roles.some((r) =>
+    r.code === "SUPER_ADMIN" ? r.scope_department_id === null : r.code === code,
+  );
+}
 export type Content = {
   equipment_id?: string | null;
   equipment_name?: string | null;
