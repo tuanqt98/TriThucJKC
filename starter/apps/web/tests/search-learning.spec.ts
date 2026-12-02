@@ -228,7 +228,7 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
     }),
   );
   await page.goto("/learning/manage");
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
     "DEMO · Chưa tải được tiến độ đào tạo",
   );
   await page
@@ -238,7 +238,7 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
   await page
     .getByRole("button", { name: "Tải lại tiến độ và người học", exact: true })
     .click();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
   await page.getByLabel("Lọc trạng thái khóa quản lý").selectOption("APPROVED");
   await expect(
     page.getByText("Không tìm thấy khóa học", { exact: true }),
