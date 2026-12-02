@@ -218,7 +218,32 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
     },
     "PUT",
   );
+  await page.route("**/api/v1/workspace/courses/progress", (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        error: { message: "DEMO · Chưa tải được tiến độ đào tạo" },
+      }),
+    }),
+  );
   await page.goto("/learning/manage");
+  await expect(page.getByRole("alert")).toContainText(
+    "DEMO · Chưa tải được tiến độ đào tạo",
+  );
+  await page
+    .getByLabel("Tìm khóa quản lý", { exact: true })
+    .fill(title.replace("Học đa phương tiện", "hoc da phuong tien"));
+  await page.unroute("**/api/v1/workspace/courses/progress");
+  await page
+    .getByRole("button", { name: "Tải lại tiến độ và người học", exact: true })
+    .click();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.getByLabel("Lọc trạng thái khóa quản lý").selectOption("APPROVED");
+  await expect(
+    page.getByText("Không tìm thấy khóa học", { exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Lọc trạng thái khóa quản lý").selectOption("DRAFT");
   await page
     .getByRole("button")
     .filter({ has: page.locator("strong", { hasText: title }) })
@@ -254,10 +279,12 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
   await login(page, "head");
   row = await write(page, "/workspace/courses/approve", courseInput(row));
   await page.goto("/learning/manage");
+  await page.getByLabel("Tìm khóa quản lý", { exact: true }).fill(title);
   await page
     .getByRole("button")
     .filter({ has: page.locator("strong", { hasText: title }) })
     .click();
+  await page.getByRole("tab", { name: "Giao khóa học", exact: true }).click();
   await page
     .getByRole("combobox", { name: "Người học hoặc bộ phận", exact: true })
     .selectOption(fixtures.api.user_id);

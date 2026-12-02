@@ -302,6 +302,7 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await expect(page.getByRole("status")).toContainText("Đã lưu dữ liệu");
   // Reopen a saved draft: database lesson IDs must not be sent as input fields.
   await page.reload();
+  await page.getByLabel("Tìm khóa quản lý", { exact: true }).fill(course);
   await page
     .getByRole("button")
     .filter({ has: page.locator("strong", { hasText: course }) })
@@ -318,6 +319,7 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await logout(page);
   await login(page, "head");
   await page.goto("/learning/manage");
+  await page.getByLabel("Tìm khóa quản lý", { exact: true }).fill(course);
   await page
     .getByRole("button")
     .filter({ has: page.locator("strong", { hasText: course }) })
@@ -325,10 +327,13 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await page
     .getByRole("button", { name: "Phê duyệt khóa học", exact: true })
     .click();
+  await page.getByRole("tab", { name: "Giao khóa học", exact: true }).click();
   await page.getByLabel("Người học hoặc bộ phận").selectOption(learner.user_id);
   await page
     .getByRole("button", { name: "Giao khóa đã ban hành", exact: true })
     .click();
+  await page.getByRole("tab", { name: /Tiến độ đào tạo/ }).click();
+  await page.getByLabel("Tìm tiến độ đào tạo", { exact: true }).fill(course);
   await expect(
     page.locator("section").filter({
       has: page.getByRole("heading", {

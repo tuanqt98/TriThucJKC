@@ -1,0 +1,579 @@
+.page {
+  min-width: 0;
+}
+.editor {
+  scroll-margin-top: 90px;
+}
+.card,
+.courseCard,
+.progressCard {
+  background: white;
+  border: 1px solid #dfe7f1;
+  border-radius: 14px;
+  min-width: 0;
+}
+.courseCard,
+.progressCard {
+  padding: 25px;
+}
+.createGuide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 22px 0;
+  border-top: 1px solid #edf2f7;
+}
+.createGuide > div {
+  border: 1px solid #e6edf6;
+  background: #f8fbff;
+  border-radius: 10px;
+  padding: 17px 13px;
+  min-width: 0;
+}
+.createGuide svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 12px;
+  color: #5f9adb;
+}
+.createGuide b {
+  display: block;
+  font-size: 12px;
+  color: #385d84;
+}
+.createGuide p {
+  font-size: 11px;
+  color: #8599af;
+  line-height: 1.8;
+  margin: 7px 0 0;
+}
+.courseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
+  font-size: 11px;
+  color: #8a9db2;
+}
+.editorTabs {
+  gap: 0;
+}
+.editorTabs > button {
+  padding: 13px 12px;
+}
+.courseContent {
+  display: grid;
+  gap: 22px;
+}
+.courseFields {
+  display: grid;
+  gap: 18px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.courseFields > legend {
+  font-size: 14px;
+  font-weight: 650;
+  color: #3c6087;
+  margin-bottom: 18px;
+  padding: 0;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 18px;
+  background: #f8fbff;
+  border: 1px solid #e3ecf7;
+  border-radius: 10px;
+}
+.blockHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #284f77;
+}
+.blockHeading svg {
+  color: #6b9bcd;
+  width: 20px;
+}
+.lessonCard,
+.questionCard {
+  border: 1px solid #dfe9f5;
+  border-radius: 11px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  min-width: 0;
+}
+.lessonCard {
+  background: #fbfdff;
+}
+.questionCard {
+  background: #fcfbff;
+  border-color: #e8e3f4;
+}
+.cardCaption {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5edf6;
+  padding-bottom: 12px;
+  color: #7898ba;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.8px;
+}
+.cardCaption svg {
+  width: 19px;
+  height: 19px;
+}
+.questionCard .cardCaption {
+  color: #a08ac0;
+  border-color: #ece7f5;
+}
+.lessonCard > label:nth-of-type(1),
+.lessonCard > label:nth-of-type(2),
+.questionCard > label:first-of-type,
+.questionCard > label:last-of-type {
+  grid-column: 1/-1;
+}
+.lessonCard > button,
+.questionCard > button {
+  justify-self: end;
+  align-self: end;
+  background: white;
+  border: 1px solid #eed5dc;
+  color: #b9687a;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.courseFields > button[type="button"] {
+  color: #087bea;
+  border: 1px dashed #b9d7f7;
+  background: #f1f8ff;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.courseFields > :global(.button) {
+  justify-self: end;
+  min-width: 155px;
+  width: auto;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.mediaCard {
+  border: 1px solid #e0eaf6;
+  border-radius: 11px;
+  padding: 20px;
+  background: #fff;
+}
+.mediaCard > h3 {
+  font-size: 15px;
+  color: #335a84;
+  margin: 0 0 14px;
+}
+.mediaCard > p {
+  margin: 0 0 15px;
+  padding: 11px 13px;
+  background: #f5f9ff;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #7d94ac;
+  line-height: 1.8;
+}
+.mediaCard > div {
+  border-top: 1px solid #e8eef6;
+  padding: 16px 0 0;
+  margin-top: 16px;
+}
+.mediaCard h4 {
+  color: #5b7b9d;
+  font-size: 12px;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+.mediaCard :global(.lesson-media) {
+  display: grid;
+  gap: 14px;
+}
+.mediaCard :global(.lesson-media) > article {
+  background: #f8fbff;
+  border: 1px solid #e5edf6;
+  border-radius: 9px;
+  padding: 14px;
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+.mediaCard :global(.lesson-media) > article > b {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.mediaCard :global(.lesson-media) > article > a {
+  color: #087bea;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.mediaCard :global(.lesson-media) > article > button {
+  justify-self: start;
+  border-color: #ead8de;
+  color: #b56d7e;
+  font-size: 11px;
+}
+.mediaCard small {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #92a4b8;
+}
+.mediaCard input[type="file"] {
+  font-size: 12px;
+  padding: 9px;
+  background: #f9fbff;
+}
+.workflowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #e5edf6;
+}
+.workflowActions > button {
+  width: auto;
+  font-size: 12px;
+}
+.assignment {
+  display: grid;
+  gap: 20px;
+}
+.assignmentIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.assignmentIntro > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: #eaf5ff;
+  border-radius: 11px;
+  color: #087bea;
+}
+.assignmentIntro h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.assignmentIntro p,
+.assignment > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #849ab1;
+  margin: 0;
+}
+.assignment form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px 16px;
+  background: #f7faff;
+  border: 1px solid #e1ebf8;
+  padding: 22px;
+  border-radius: 11px;
+}
+.assignment form > h3,
+.assignment form > label:first-of-type {
+  grid-column: 1/-1;
+}
+.assignment form > h3 {
+  font-size: 14px;
+  color: #416b96;
+  margin: 0;
+}
+.assignment form > button {
+  grid-column: 1/-1;
+  justify-self: end;
+  width: auto;
+  font-size: 12px;
+}
+.retry {
+  margin-left: 12px;
+  border: 1px solid #edc9d0;
+  color: #b15e71;
+  background: white;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 11px;
+}
+.progressHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.progressHeading h2 {
+  font-size: 21px;
+  margin: 9px 0;
+  letter-spacing: -0.4px;
+}
+.progressHeading p {
+  font-size: 12px;
+  color: #869bb1;
+  line-height: 1.8;
+  margin: 0;
+}
+.progressIcon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eaf4ff;
+  color: #087bea;
+}
+.progressFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid #e2ecf8;
+  border-radius: 11px;
+  background: #f7faff;
+}
+.progressSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 20px 2px;
+  font-size: 11px;
+  color: #859ab0;
+}
+.progressSummary b {
+  font-size: 13px;
+  color: #51779e;
+}
+.progressRows {
+  border-top: 1px solid #e9eef6;
+}
+.progressRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 115px 180px;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #edf1f7;
+  padding: 18px 3px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #edf5ff;
+  color: #6e96bf;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.progressRow strong {
+  display: block;
+  color: #355d85;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.progressRow p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8197ad;
+  overflow-wrap: anywhere;
+}
+.progressBadge {
+  justify-self: start;
+  padding: 5px 9px;
+  background: #eff4fa;
+  color: #7c93ad;
+  font-size: 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.COMPLETED {
+  background: #e9f7f0;
+  color: #469374;
+}
+.IN_PROGRESS {
+  background: #eaf3ff;
+  color: #4a86c5;
+}
+.OVERDUE {
+  background: #ffedf0;
+  color: #bf667b;
+}
+.FAILED {
+  background: #fff3e5;
+  color: #b48445;
+}
+.SCHEDULED {
+  background: #f2edff;
+  color: #9a7bc0;
+}
+.due {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  color: #8da0b5;
+  font-size: 11px;
+}
+.due svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+@media (max-width: 1150px) {
+  .progressRow {
+    grid-template-columns: 36px minmax(0, 1fr) 110px;
+  }
+  .due {
+    grid-column: 2/-1;
+    justify-self: start;
+    margin-top: -6px;
+  }
+  .createGuide {
+    gap: 8px;
+  }
+  .createGuide > div {
+    padding: 13px 10px;
+  }
+}
+@media (max-width: 600px) {
+  .courseCard,
+  .progressCard {
+    padding: 20px 16px;
+  }
+  .createGuide {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 18px 0;
+  }
+  .createGuide > div {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 2px 11px;
+    padding: 14px;
+  }
+  .createGuide svg {
+    grid-row: 1/3;
+    margin: 0;
+    align-self: center;
+  }
+  .createGuide p {
+    grid-column: 2;
+    margin: 0;
+  }
+  .editorTabs > button {
+    font-size: 11px;
+    padding: 12px 7px;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+  .editorTabs svg {
+    width: 16px;
+  }
+  .settings {
+    padding: 14px;
+    gap: 12px;
+  }
+  .settings label {
+    font-size: 12px;
+  }
+  .lessonCard,
+  .questionCard {
+    padding: 15px 12px;
+    grid-template-columns: 1fr;
+  }
+  .cardCaption {
+    font-size: 10px;
+  }
+  .courseFields > :global(.button),
+  .workflowActions > button {
+    width: 100%;
+  }
+  .mediaCard {
+    padding: 16px 12px;
+  }
+  .mediaCard :global(.lesson-media) > article {
+    padding: 11px;
+  }
+  .mediaCard small {
+    font-size: 11px;
+  }
+  .assignment form {
+    padding: 16px 13px;
+    grid-template-columns: 1fr;
+  }
+  .assignment form > button {
+    justify-self: stretch;
+    width: 100%;
+  }
+  .assignmentIntro h3 {
+    font-size: 15px;
+  }
+  .progressHeading {
+    gap: 12px;
+  }
+  .progressHeading h2 {
+    font-size: 18px;
+  }
+  .progressIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .progressFilters {
+    grid-template-columns: 1fr;
+    padding: 16px 13px;
+  }
+  .progressRow {
+    grid-template-columns: 31px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 18px 0;
+  }
+  .avatar {
+    width: 31px;
+    height: 34px;
+  }
+  .progressBadge,
+  .due {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+  }
+  .progressRow strong,
+  .progressRow p {
+    font-size: 12px;
+  }
+  .progressBadge,
+  .due {
+    font-size: 11px;
+  }
+  .progressSummary {
+    font-size: 11px;
+    gap: 10px 18px;
+  }
+  .retry {
+    display: block;
+    margin: 10px 0 0;
+  }
+}
