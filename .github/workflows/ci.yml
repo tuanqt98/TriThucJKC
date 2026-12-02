@@ -62,6 +62,7 @@ jobs:
       - working-directory: starter/apps/web
         run: |
           npm ci
+          npm audit --audit-level=high --json > ../../../artifacts/foundation/npm-audit.json
           npm run lint
           npm run typecheck
           node --test ../../../scripts/tests/*.test.mjs
