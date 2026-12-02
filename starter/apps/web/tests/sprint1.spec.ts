@@ -254,6 +254,7 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await page
     .getByRole("button", { name: "Lưu phương án đề xuất", exact: true })
     .click();
+  await page.getByRole("tab", { name: /Tái diễn & kết quả/ }).click();
   await page.getByLabel("Ghi nhận tái diễn").fill("Tình huống mẫu tái diễn");
   await page
     .getByRole("button", { name: "Ghi nhận tái diễn", exact: true })

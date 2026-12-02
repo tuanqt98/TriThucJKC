@@ -74,6 +74,20 @@ test("Sự cố đã xác minh thành hướng dẫn được duyệt; báo cáo
   await expect(
     page.getByRole("heading", { name: title, exact: true }),
   ).toBeVisible();
+  const catalog = page.getByRole("region", {
+    name: "Hồ sơ trong phạm vi",
+    exact: true,
+  });
+  await catalog
+    .getByLabel("Tìm hồ sơ", { exact: true })
+    .fill(title.replace("Chuỗi tri thức", "Chuoi tri thuc"));
+  await expect(catalog.locator("strong", { hasText: title })).toHaveCount(1);
+  await catalog.getByLabel("Lọc mức độ hồ sơ").selectOption("HIGH");
+  await expect(
+    catalog.getByText("Không tìm thấy hồ sơ", { exact: true }),
+  ).toBeVisible();
+  await catalog.getByLabel("Lọc mức độ hồ sơ").selectOption("LOW");
+  await expect(catalog.locator("strong", { hasText: title })).toBeVisible();
   await page
     .getByLabel("Kết luận xác minh", { exact: true })
     .fill("Nguyên nhân DEMO đã được kiểm tra");
@@ -138,6 +152,7 @@ test("Sự cố đã xác minh thành hướng dẫn được duyệt; báo cáo
   await expect(source).toContainText("xác minh lúc");
   await screenshot(page, `incident-guide-chain-${info.project.name}`);
   await source.getByRole("link", { name: title, exact: true }).click();
+  await page.getByRole("tab", { name: /Tái diễn & kết quả/ }).click();
   await page
     .getByLabel("Ghi nhận tái diễn", { exact: true })
     .fill("DEMO · Tái diễn sau hướng dẫn");
