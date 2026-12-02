@@ -59,10 +59,38 @@ test("Tìm không dấu theo thẻ, thiết bị và phân trang trên máy ch�
   await login(page, "admin");
   await page.goto("/admin/taxonomy");
   await page.getByLabel("Tên thẻ", { exact: true }).fill(tagName);
+  await page.route(
+    "**/api/v1/taxonomy",
+    (route) =>
+      route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: { message: "DEMO · Chưa tải lại được danh mục" },
+        }),
+      }),
+    { times: 1 },
+  );
   await page.getByRole("button", { name: "Thêm thẻ", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Đã lưu danh mục nhưng chưa tải lại được danh sách",
+  );
+  await page
+    .getByRole("button", { name: "Tải lại danh mục", exact: true })
+    .click();
   await expect(
     page.getByRole("listitem").filter({ hasText: tagName }),
   ).toBeVisible();
+  await page
+    .getByLabel("Tìm thẻ nội dung", { exact: true })
+    .fill("zzzz-khong-co-the-99999");
+  await expect(
+    page.getByText("Không tìm thấy thẻ", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Xóa tìm kiếm thẻ", exact: true })
+    .click();
+  await page.getByRole("tab", { name: /Thiết bị \/ máy/ }).click();
   await page.getByLabel("Mã thiết bị", { exact: true }).fill(tagName);
   await page.getByLabel("Tên thiết bị", { exact: true }).fill("Máy DEMO");
   await page
@@ -74,6 +102,18 @@ test("Tìm không dấu theo thẻ, thiết bị và phân trang trên máy ch�
       .filter({ hasText: "Máy DEMO" })
       .filter({ hasText: tagName }),
   ).toBeVisible();
+  await page.getByLabel("Tìm thiết bị quản lý", { exact: true }).fill(tagName);
+  await page.getByLabel("Lọc công đoạn thiết bị").selectOption("assigned");
+  await expect(
+    page.getByText("Không tìm thấy thiết bị", { exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Lọc công đoạn thiết bị").selectOption("shared");
+  await page
+    .getByLabel("Tìm thiết bị quản lý", { exact: true })
+    .fill("may demo");
+  await expect(
+    page.getByRole("listitem").filter({ hasText: tagName }),
+  ).toBeVisible();
   const taxonomy = await (await page.request.get("/api/v1/taxonomy")).json();
   const tag = taxonomy.tags.find(
     (t: { label: string }) => t.label === tagName,
@@ -82,6 +122,16 @@ test("Tìm không dấu theo thẻ, thiết bị và phân trang trên máy ch�
     (e: { code: string }) => e.code === tagName.toUpperCase(),
   ).id;
   await login(page, username);
+  await page.goto("/admin/taxonomy");
+  await expect(
+    page.getByRole("heading", {
+      name: "Bạn không có quyền quản trị danh mục.",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Thêm thẻ", exact: true }),
+  ).toHaveCount(0);
   const processes = await (await page.request.get("/api/v1/processes")).json();
   const processId = processes[0].id;
   const title = `DEMO Lệch màu ${suffix}`;
