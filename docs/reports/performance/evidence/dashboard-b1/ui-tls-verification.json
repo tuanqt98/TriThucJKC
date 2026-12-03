@@ -1,0 +1,9 @@
+{
+  "transport": "HTTPS",
+  "hostname": "localhost",
+  "port": 18182,
+  "certificate_authorized": true,
+  "protocol": "TLSv1.3",
+  "status": 200,
+  "ca_chain_and_hostname_verification": true
+}

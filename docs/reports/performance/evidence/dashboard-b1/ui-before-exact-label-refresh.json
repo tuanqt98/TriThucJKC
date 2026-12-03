@@ -1,0 +1,67 @@
+[
+  {
+    "suite": "login",
+    "code": 0,
+    "seconds": 11.91,
+    "stats": {
+      "startTime": "2026-12-03T04:54:03.192Z",
+      "duration": 11313.116,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "dashboard",
+    "code": 0,
+    "seconds": 27.677,
+    "stats": {
+      "startTime": "2026-12-03T05:00:04.482Z",
+      "duration": 27108.299,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "documents",
+    "code": 0,
+    "seconds": 46.332,
+    "stats": {
+      "startTime": "2026-12-03T08:38:19.435Z",
+      "duration": 45749.044,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "document-detail",
+    "code": 0,
+    "seconds": 67.579,
+    "stats": {
+      "startTime": "2026-12-03T08:43:02.396Z",
+      "duration": 66985.826,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "knowledge",
+    "code": 1,
+    "seconds": 165.579,
+    "stats": {
+      "startTime": "2026-12-03T08:49:47.216Z",
+      "duration": 164962.694,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0
+    }
+  }
+]

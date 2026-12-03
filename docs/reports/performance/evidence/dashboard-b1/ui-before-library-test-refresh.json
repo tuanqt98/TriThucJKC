@@ -1,0 +1,41 @@
+[
+  {
+    "suite": "login",
+    "code": 0,
+    "seconds": 11.91,
+    "stats": {
+      "startTime": "2026-12-03T04:54:03.192Z",
+      "duration": 11313.116,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "dashboard",
+    "code": 0,
+    "seconds": 27.677,
+    "stats": {
+      "startTime": "2026-12-03T05:00:04.482Z",
+      "duration": 27108.299,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "suite": "documents",
+    "code": 1,
+    "seconds": 77.992,
+    "stats": {
+      "startTime": "2026-12-03T05:00:32.259Z",
+      "duration": 77300.838,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 12,
+      "flaky": 0
+    }
+  }
+]

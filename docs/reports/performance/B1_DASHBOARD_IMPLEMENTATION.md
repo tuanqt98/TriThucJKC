@@ -14,7 +14,7 @@ Thêm regression so Dashboard với các API danh sách đang có, gồm tổng 
 
 Các bước bắt buộc: backend pytest PG16/17, frontend model tests, TypeScript/ESLint/Ruff/OpenAPI, Playwright UI01–09 ở4viewport qua workflow CI; real ClamAV và restore drill vẫn giữ. Đo before/after paired ASGI trên cùng DB fixture và đo HTTP qua Caddy ở100/1k/10k/50k. Legacy handler chỉ được dựng trong harness kiểm toán, không thêm endpoint vào ứng dụng được build/deploy.
 
-Số đo và CI cuối sẽ bổ sung sau khi hoàn tất. Không suy ra giảm75% số corequery là giảm75% latency; mục tiêu Dashboard p95≤500ms cần kiểm chứng. Nếu scale lớn timeout thì ghi censored/error, không tăng timeout để pass.
+Số đo và CI được ghi ở phần kết quả bên dưới. Không suy ra giảm75% số corequery là giảm75% latency; mục tiêu Dashboard p95≤500ms cần kiểm chứng. Nếu scale lớn timeout thì ghi censored/error, không tăng timeout để pass.
 
 ## Rollback
 
@@ -66,4 +66,13 @@ Owner chỉ làm SQL reference; API và ASGI dùng runtime. Không disable RLS/B
 
 Fixture dùng DB mới `jkc_test_perf1`, cùng cluster lab riêng, giữ nguyên DB PERF-0. Append100→1k→10k→50k, nhiều kind/status/scope/version và1file JPEG qua ClamAV thật; control đã được submit/approve theo API. Text lặp dễ nén, chưa đại diện media nặng. Không chạy browser/pytest/build đồng thời với timedAPI. Docker4vCPU/~5,79GiB vẫn dùng chung host localstack, nên đây là số đo lab. CI là bằng chứng regression, không thay thế nghiệm thu thực địa.
 
-Regression UI01–09 ở4viewport trên image FE+B1 kết hợp đang được kiểm tra riêng qua HTTPS. Không merge/deploy production. Thay policy B3 và rollout vẫn cần phê duyệt riêng.
+Regression UI01–09 ở4viewport trên image FE+B1 đã hoàn tất qua HTTPS, xem kết quả kết hợp bên dưới. Không merge/deploy production. Thay policy B3 và rollout vẫn cần phê duyệt riêng.
+
+
+## Kiểm tra kết hợp hoàn tất — 03/12/2026
+
+Bản FE2 + API B1 qua HTTPS local đạt **168/168 browser tests, 0 fail, 0 skip**, gồm 10 suite trên 1440×900, 768×1024, 390×844 và 375×812: login12, Dashboard16, thư viện tài liệu16, chi tiết tài liệu16, Kho tri thức20, chi tiết bài16, chi tiết sự cố16, tạo bài24, khóa học16, phê duyệt16. Đây là functional regression, không phải phép đo tải đồng thời hoặc chứng nhận thiết bị thật. [Kết quả từng suite](evidence/dashboard-b1/ui-final-summary.json), [kiểm tra TLS](evidence/dashboard-b1/ui-tls-verification.json). Timeout suite giữ nguyên, không retry để che lỗi.
+
+Các lần chạy trung gian thất bại được giữ dưới dạng summary: cookie Secure cần HTTPS, breakpoint tablet, placeholder thông báo, mock library contract và nhãn lịch sử/hồ sơ nguồn/tái diễn cũ. Suite Kho tri thức tạo đủ dữ liệu để thực thi phân trang thay vì skip; thẻ/thiết bị kiểm tra label exact để tránh trùng aria parent. Hồ sơ sự cố dùng fixture DEMO legacy riêng trên DB mới, 3 JPEG + 1 PDF qua scanner thật; thử nháp/ngoài bộ phận/admin kỹ thuật/không đăng nhập vẫn bị chặn. Không biến hồ sơ legacy chưa liên kết thành giải pháp được xác minh.
+
+Chín suite dùng DB UI riêng; suite sự cố dùng DB incident riêng sau khi chín suite hoàn tất. Hai DB benchmark PERF-0/PERF-1 giữ nguyên; không dùng benchmark database cho các thao tác sửa/duyệt của UI. Các trial summary không chứng minh tính năng lỗi ở production: đó là kết quả ở lab trước khi chuẩn hóa transport, fixture và assertion theo contract hiện hành. Không công bố raw Playwright steps có thể chứa thông tin đăng nhập.
