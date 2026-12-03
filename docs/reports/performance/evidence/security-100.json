@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-03T02:42:26.416199+00:00",
+  "scale": 100,
+  "matrix": [
+    {
+      "actor": "employee",
+      "owner_explicit_acl_count": 31,
+      "runtime_count": 31,
+      "id_difference": 0,
+      "http_status": 200,
+      "http_total": 31,
+      "visible_page_ids_valid": true,
+      "unpublished_marker_total": 0,
+      "pass": true
+    },
+    {
+      "actor": "head",
+      "owner_explicit_acl_count": 24,
+      "runtime_count": 24,
+      "id_difference": 0,
+      "http_status": 200,
+      "http_total": 24,
+      "visible_page_ids_valid": true,
+      "unpublished_marker_total": 0,
+      "pass": true
+    },
+    {
+      "actor": "other",
+      "owner_explicit_acl_count": 19,
+      "runtime_count": 19,
+      "id_difference": 0,
+      "http_status": 200,
+      "http_total": 19,
+      "visible_page_ids_valid": true,
+      "unpublished_marker_total": 0,
+      "pass": true
+    },
+    {
+      "actor": "admin",
+      "owner_explicit_acl_count": 24,
+      "runtime_count": 24,
+      "id_difference": 0,
+      "http_status": 200,
+      "http_total": 24,
+      "visible_page_ids_valid": true,
+      "unpublished_marker_total": 0,
+      "pass": true
+    }
+  ],
+  "note": "baseline same-policy owner explicit ACL vs runtime, not B3 before/after equivalence"
+}

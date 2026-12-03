@@ -1,0 +1,8 @@
+{
+  "scale": 50000,
+  "status": "incomplete",
+  "error_type": "QueryCanceled",
+  "sqlstate": "57014",
+  "wall_seconds": 14.775479353993433,
+  "note": "No security pass claimed; stopped on unavailable/timed-out evidence"
+}

@@ -1,0 +1,207 @@
+{
+  "recorded_at": "2026-12-03T02:44:37.733185+00:00",
+  "scale": 100,
+  "transport": "in-process ASGI, runtime role, cursor instrumentation; not network latency",
+  "requests": {
+    "/api/v1/dashboard": {
+      "status": 200,
+      "total_ms": 734.9137179844547,
+      "database_execute_ms": 673.0313359585125,
+      "connection_ms": 8.895906998077407,
+      "query_count": 13,
+      "connections": 1,
+      "queries": [
+        {
+          "ms": 5.729933007387444,
+          "sql_sha256": "84718ea880ef18296580f36203ab55ea9f29e7fd69cf41deef18c2c0fb21612a",
+          "sql_prefix": "SELECT u.id,u.username,u.full_name,u.department_id,u.must_change_password\n        FROM sessions s JOIN users u ON u.id=s.user_id\n        WHERE s.sessi"
+        },
+        {
+          "ms": 0.35110898897983134,
+          "sql_sha256": "ef7f8c64d37fdeded5cd8ebca097dc12cb1a2b623a5cc0e796a62fb5b7a01320",
+          "sql_prefix": "SELECT set_config('jkc.user_id',%s,true)"
+        },
+        {
+          "ms": 2.0737479790113866,
+          "sql_sha256": "affbe5f68497ba77c280d9dccee7095d30d9bf668911fda0807b1208e2325508",
+          "sql_prefix": "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s"
+        },
+        {
+          "ms": 96.38693899614736,
+          "sql_sha256": "ffa7b0372e100ab284ef640ce4ab3245e4f052706c206682846cb48dca80c692",
+          "sql_prefix": "SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,\n    v.id AS version_id,v.version_number,"
+        },
+        {
+          "ms": 80.20056301029399,
+          "sql_sha256": "62e030bd2c75b27ab6fe6c606204720cce45c2ad62f853b816fe84aadc1e7be5",
+          "sql_prefix": "SELECT count(*) AS n FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE c.archived_at IS NULL AND v.status='APPROVED"
+        },
+        {
+          "ms": 80.08436000091024,
+          "sql_sha256": "ffa7b0372e100ab284ef640ce4ab3245e4f052706c206682846cb48dca80c692",
+          "sql_prefix": "SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,\n    v.id AS version_id,v.version_number,"
+        },
+        {
+          "ms": 78.66022697999142,
+          "sql_sha256": "62e030bd2c75b27ab6fe6c606204720cce45c2ad62f853b816fe84aadc1e7be5",
+          "sql_prefix": "SELECT count(*) AS n FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE c.archived_at IS NULL AND v.status='APPROVED"
+        },
+        {
+          "ms": 85.41978499852121,
+          "sql_sha256": "ffa7b0372e100ab284ef640ce4ab3245e4f052706c206682846cb48dca80c692",
+          "sql_prefix": "SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,\n    v.id AS version_id,v.version_number,"
+        },
+        {
+          "ms": 75.90866400278173,
+          "sql_sha256": "62e030bd2c75b27ab6fe6c606204720cce45c2ad62f853b816fe84aadc1e7be5",
+          "sql_prefix": "SELECT count(*) AS n FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE c.archived_at IS NULL AND v.status='APPROVED"
+        },
+        {
+          "ms": 11.831473995698616,
+          "sql_sha256": "8c9c405914215cc92ac67308dd31d8a17ee4127078d274aa35410208ef38205a",
+          "sql_prefix": "SELECT a.id,c.title,v.version_number,a.due_at,a.starts_at,a.completed_at,jkc_training_status(a.id) AS status,\n        (jkc_course_metrics(v.id)->>'dur"
+        },
+        {
+          "ms": 1.1651270033326,
+          "sql_sha256": "16d827acaed1b0c3b2fff6640af8cb1b27e72154942a5ee75adf4b51920514c4",
+          "sql_prefix": "SELECT id,code,name FROM production_processes ORDER BY CASE code WHEN 'OFFSET' THEN 1 WHEN 'FINISHING' THEN 2 WHEN 'PREPRESS' THEN 3 WHEN 'DIGITAL' TH"
+        },
+        {
+          "ms": 80.02865899470635,
+          "sql_sha256": "ffa7b0372e100ab284ef640ce4ab3245e4f052706c206682846cb48dca80c692",
+          "sql_prefix": "SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,\n    v.id AS version_id,v.version_number,"
+        },
+        {
+          "ms": 75.19074800075032,
+          "sql_sha256": "62e030bd2c75b27ab6fe6c606204720cce45c2ad62f853b816fe84aadc1e7be5",
+          "sql_prefix": "SELECT count(*) AS n FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE c.archived_at IS NULL AND v.status='APPROVED"
+        }
+      ]
+    },
+    "/api/v1/library?pageSize=12": {
+      "status": 200,
+      "total_ms": 264.95235701440834,
+      "database_execute_ms": 243.44545701751485,
+      "connection_ms": 8.418696001172066,
+      "query_count": 4,
+      "connections": 1,
+      "queries": [
+        {
+          "ms": 4.375201999209821,
+          "sql_sha256": "84718ea880ef18296580f36203ab55ea9f29e7fd69cf41deef18c2c0fb21612a",
+          "sql_prefix": "SELECT u.id,u.username,u.full_name,u.department_id,u.must_change_password\n        FROM sessions s JOIN users u ON u.id=s.user_id\n        WHERE s.sessi"
+        },
+        {
+          "ms": 0.33870802144519985,
+          "sql_sha256": "ef7f8c64d37fdeded5cd8ebca097dc12cb1a2b623a5cc0e796a62fb5b7a01320",
+          "sql_prefix": "SELECT set_config('jkc.user_id',%s,true)"
+        },
+        {
+          "ms": 1.845742983277887,
+          "sql_sha256": "affbe5f68497ba77c280d9dccee7095d30d9bf668911fda0807b1208e2325508",
+          "sql_prefix": "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s"
+        },
+        {
+          "ms": 236.88580401358195,
+          "sql_sha256": "7bba10da3268eaf51c49976ad0a2f652a55e5525424d359c0243c2776c992c1e",
+          "sql_prefix": "WITH base AS MATERIALIZED(SELECT c.id,c.kind,c.owner_department_id,d.name AS department_name,v.id AS vid,\n      coalesce(v.category_id,c.category_id) "
+        }
+      ]
+    },
+    "/api/v1/articles?pageSize=12": {
+      "status": 200,
+      "total_ms": 216.14132201648317,
+      "database_execute_ms": 200.4223570402246,
+      "connection_ms": 8.583699993323535,
+      "query_count": 5,
+      "connections": 1,
+      "queries": [
+        {
+          "ms": 5.2126210066489875,
+          "sql_sha256": "84718ea880ef18296580f36203ab55ea9f29e7fd69cf41deef18c2c0fb21612a",
+          "sql_prefix": "SELECT u.id,u.username,u.full_name,u.department_id,u.must_change_password\n        FROM sessions s JOIN users u ON u.id=s.user_id\n        WHERE s.sessi"
+        },
+        {
+          "ms": 0.46921102330088615,
+          "sql_sha256": "ef7f8c64d37fdeded5cd8ebca097dc12cb1a2b623a5cc0e796a62fb5b7a01320",
+          "sql_prefix": "SELECT set_config('jkc.user_id',%s,true)"
+        },
+        {
+          "ms": 2.0883480028714985,
+          "sql_sha256": "affbe5f68497ba77c280d9dccee7095d30d9bf668911fda0807b1208e2325508",
+          "sql_prefix": "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s"
+        },
+        {
+          "ms": 112.74611999397166,
+          "sql_sha256": "ffa7b0372e100ab284ef640ce4ab3245e4f052706c206682846cb48dca80c692",
+          "sql_prefix": "SELECT c.id,c.code,c.kind,coalesce(v.title,c.title) AS title,c.owner_department_id,d.name AS department_name,\n    v.id AS version_id,v.version_number,"
+        },
+        {
+          "ms": 79.90605701343156,
+          "sql_sha256": "62e030bd2c75b27ab6fe6c606204720cce45c2ad62f853b816fe84aadc1e7be5",
+          "sql_prefix": "SELECT count(*) AS n FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE c.archived_at IS NULL AND v.status='APPROVED"
+        }
+      ]
+    },
+    "/api/v1/workspace/contents": {
+      "status": 200,
+      "total_ms": 107.19709098339081,
+      "database_execute_ms": 85.4486849566456,
+      "connection_ms": 9.63742402382195,
+      "query_count": 4,
+      "connections": 1,
+      "queries": [
+        {
+          "ms": 4.379302001325414,
+          "sql_sha256": "84718ea880ef18296580f36203ab55ea9f29e7fd69cf41deef18c2c0fb21612a",
+          "sql_prefix": "SELECT u.id,u.username,u.full_name,u.department_id,u.must_change_password\n        FROM sessions s JOIN users u ON u.id=s.user_id\n        WHERE s.sessi"
+        },
+        {
+          "ms": 0.30130697996355593,
+          "sql_sha256": "ef7f8c64d37fdeded5cd8ebca097dc12cb1a2b623a5cc0e796a62fb5b7a01320",
+          "sql_prefix": "SELECT set_config('jkc.user_id',%s,true)"
+        },
+        {
+          "ms": 1.8535429844632745,
+          "sql_sha256": "affbe5f68497ba77c280d9dccee7095d30d9bf668911fda0807b1208e2325508",
+          "sql_prefix": "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s"
+        },
+        {
+          "ms": 78.91453299089335,
+          "sql_sha256": "d8355dd0502063f4ed8c8c1790d1650c1e9b710ea70346453852799dbda61ad8",
+          "sql_prefix": "SELECT jkc_content_workspace() AS items"
+        }
+      ]
+    },
+    "/api/v1/my/learning": {
+      "status": 200,
+      "total_ms": 35.72342998813838,
+      "database_execute_ms": 20.703780988696963,
+      "connection_ms": 9.323717007646337,
+      "query_count": 4,
+      "connections": 1,
+      "queries": [
+        {
+          "ms": 4.562105983495712,
+          "sql_sha256": "84718ea880ef18296580f36203ab55ea9f29e7fd69cf41deef18c2c0fb21612a",
+          "sql_prefix": "SELECT u.id,u.username,u.full_name,u.department_id,u.must_change_password\n        FROM sessions s JOIN users u ON u.id=s.user_id\n        WHERE s.sessi"
+        },
+        {
+          "ms": 0.39210901013575494,
+          "sql_sha256": "ef7f8c64d37fdeded5cd8ebca097dc12cb1a2b623a5cc0e796a62fb5b7a01320",
+          "sql_prefix": "SELECT set_config('jkc.user_id',%s,true)"
+        },
+        {
+          "ms": 1.8755439959932119,
+          "sql_sha256": "affbe5f68497ba77c280d9dccee7095d30d9bf668911fda0807b1208e2325508",
+          "sql_prefix": "SELECT r.code,ur.scope_department_id FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=%s"
+        },
+        {
+          "ms": 13.874021999072284,
+          "sql_sha256": "8c9c405914215cc92ac67308dd31d8a17ee4127078d274aa35410208ef38205a",
+          "sql_prefix": "SELECT a.id,c.title,v.version_number,a.due_at,a.starts_at,a.completed_at,jkc_training_status(a.id) AS status,\n        (jkc_course_metrics(v.id)->>'dur"
+        }
+      ]
+    }
+  }
+}

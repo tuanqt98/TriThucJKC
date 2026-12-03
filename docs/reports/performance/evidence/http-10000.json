@@ -1,0 +1,412 @@
+{
+  "recorded_at": "2026-12-03T03:18:06.768177+00:00",
+  "scale": 10000,
+  "concurrency": 1,
+  "replications": 5,
+  "timeout_seconds": 15,
+  "database_statement_cap_seconds": 10,
+  "endpoints": {
+    "dashboard": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 0,
+      "raw": [
+        {
+          "ms": 15021.804,
+          "status": 0,
+          "error_type": "ReadTimeout"
+        }
+      ]
+    },
+    "library": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10023.944,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "search_common": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10026.198,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "search_rare": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10024.689,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "articles": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 0,
+      "raw": [
+        {
+          "ms": 15012.913,
+          "status": 0,
+          "error_type": "ReadTimeout"
+        }
+      ]
+    },
+    "incidents": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 0,
+      "raw": [
+        {
+          "ms": 15014.855,
+          "status": 0,
+          "error_type": "ReadTimeout"
+        }
+      ]
+    },
+    "documents": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 0,
+      "raw": [
+        {
+          "ms": 15016.532,
+          "status": 0,
+          "error_type": "ReadTimeout"
+        }
+      ]
+    },
+    "workspace": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 14872.885,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "approvals": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 1242.58,
+      "p95_ms": 1257.39,
+      "p99_ms": 1257.39,
+      "max_bytes": 244504,
+      "raw": [
+        {
+          "ms": 1253.578,
+          "status": 200,
+          "bytes": 244504,
+          "wire_bytes": 6698,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 164
+        },
+        {
+          "ms": 1235.276,
+          "status": 200,
+          "bytes": 244504,
+          "wire_bytes": 6698,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 164
+        },
+        {
+          "ms": 1228.792,
+          "status": 200,
+          "bytes": 244504,
+          "wire_bytes": 6698,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 164
+        },
+        {
+          "ms": 1257.39,
+          "status": 200,
+          "bytes": 244504,
+          "wire_bytes": 6698,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 164
+        },
+        {
+          "ms": 1242.58,
+          "status": 200,
+          "bytes": 244504,
+          "wire_bytes": 6698,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 164
+        }
+      ]
+    },
+    "learning": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 34.033,
+      "p95_ms": 34.828,
+      "p99_ms": 34.828,
+      "max_bytes": 494,
+      "raw": [
+        {
+          "ms": 34.384,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 32.93,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 34.033,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 33.195,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 34.828,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        }
+      ]
+    },
+    "detail": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 36.201,
+      "p95_ms": 36.446,
+      "p99_ms": 36.446,
+      "max_bytes": 1097,
+      "raw": [
+        {
+          "ms": 36.201,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 36.207,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 35.716,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 35.273,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 36.446,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        }
+      ]
+    }
+  },
+  "first_request": {
+    "dashboard": {
+      "ms": 15021.804,
+      "status": 0,
+      "error_type": "ReadTimeout"
+    },
+    "library": {
+      "ms": 10023.944,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "search_common": {
+      "ms": 10026.198,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "search_rare": {
+      "ms": 10024.689,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "articles": {
+      "ms": 15012.913,
+      "status": 0,
+      "error_type": "ReadTimeout"
+    },
+    "incidents": {
+      "ms": 15014.855,
+      "status": 0,
+      "error_type": "ReadTimeout"
+    },
+    "documents": {
+      "ms": 15016.532,
+      "status": 0,
+      "error_type": "ReadTimeout"
+    },
+    "workspace": {
+      "ms": 14872.885,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "approvals": {
+      "ms": 1294.586,
+      "status": 200,
+      "bytes": 244504,
+      "wire_bytes": 6698,
+      "content_encoding": "gzip",
+      "cache_control": "no-store",
+      "items": 164
+    },
+    "learning": {
+      "ms": 33.377,
+      "status": 200,
+      "bytes": 494,
+      "wire_bytes": 494,
+      "content_encoding": null,
+      "cache_control": "no-store",
+      "items": 2
+    },
+    "detail": {
+      "ms": 36.99,
+      "status": 200,
+      "bytes": 1097,
+      "wire_bytes": 729,
+      "content_encoding": "gzip",
+      "cache_control": "no-store",
+      "total": null,
+      "items": 0
+    }
+  },
+  "safety_cancellations": {
+    "dashboard": {
+      "after_client_timeout_and_grace_seconds": 25,
+      "queries": 1,
+      "all_cancelled": true
+    }
+  }
+}
