@@ -15,3 +15,5 @@ deploy/backups/
 .local/
 /artifacts/
 .DS_Store
+/debug.log
+/debug.log

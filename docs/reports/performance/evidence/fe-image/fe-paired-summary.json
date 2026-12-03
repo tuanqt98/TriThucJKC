@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "device": "desktop",
+      "before_lcp_p75_ms": 172,
+      "after_lcp_p75_ms": 124,
+      "before_all_images_p75_bytes": 749624,
+      "after_all_images_p75_bytes": 236844,
+      "after_cls_p75": 0.045206169909148886,
+      "before_sample_count": 5,
+      "after_sample_count": 5
+    },
+    {
+      "device": "tablet",
+      "before_lcp_p75_ms": 132,
+      "after_lcp_p75_ms": 92,
+      "before_all_images_p75_bytes": 749624,
+      "after_all_images_p75_bytes": 184946,
+      "after_cls_p75": 0.026075666149457295,
+      "before_sample_count": 5,
+      "after_sample_count": 5
+    },
+    {
+      "device": "mobile390",
+      "before_lcp_p75_ms": 2036,
+      "after_lcp_p75_ms": 2028,
+      "before_all_images_p75_bytes": 879700,
+      "after_all_images_p75_bytes": 151342,
+      "after_cls_p75": 0,
+      "before_sample_count": 5,
+      "after_sample_count": 5
+    },
+    {
+      "device": "mobile375",
+      "before_lcp_p75_ms": 3804,
+      "after_lcp_p75_ms": 2052,
+      "before_all_images_p75_bytes": 879700,
+      "after_all_images_p75_bytes": 151342,
+      "after_cls_p75": 0,
+      "before_sample_count": 5,
+      "after_sample_count": 5
+    }
+  ],
+  "meaning": "LCP measured before scrolling; full image payload measured after identical scroll/decode sequence; five samples per viewport per artifact; lab only"
+}
