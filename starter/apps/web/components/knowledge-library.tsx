@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { publicIllustrationLoader } from "../lib/public-illustration-loader";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -312,9 +313,9 @@ export function KnowledgeLibrary() {
               src="/images/dashboard-demo/offset.webp"
               alt=""
               fill
-              unoptimized
+              loader={publicIllustrationLoader}
               priority
-              sizes="40vw"
+              sizes="(max-width: 767px) 1px, 40vw"
             />
           </div>
         </section>
@@ -552,8 +553,12 @@ export function KnowledgeLibrary() {
                             )}
                             alt=""
                             fill
-                            unoptimized
-                            sizes="180px"
+                            loader={publicIllustrationLoader}
+                            sizes={
+                              state.view === "grid"
+                                ? "(max-width: 767px) calc(100vw - 50px), (max-width: 1200px) 40vw, 350px"
+                                : "(max-width: 767px) 88px, 180px"
+                            }
                           />
                           <small>Ảnh minh họa</small>
                         </span>
@@ -681,7 +686,7 @@ export function KnowledgeLibrary() {
                             )}
                             alt=""
                             fill
-                            unoptimized
+                            loader={publicIllustrationLoader}
                             sizes="72px"
                           />
                         </span>

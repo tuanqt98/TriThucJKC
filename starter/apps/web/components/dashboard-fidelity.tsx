@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { publicIllustrationLoader } from "../lib/public-illustration-loader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -63,7 +64,7 @@ export function DashboardHero() {
           src={`${demoImageRoot}/offset.webp`}
           alt=""
           fill
-          unoptimized
+          loader={publicIllustrationLoader}
           priority
           sizes="(max-width: 767px) 60vw, 55vw"
         />
@@ -93,7 +94,7 @@ function Featured({ item, index }: { item: Content; index: number }) {
           src={`${demoImageRoot}/${featuredImages[index % featuredImages.length]}.webp`}
           alt="Ảnh DEMO minh họa ngành in"
           fill
-          unoptimized
+          loader={publicIllustrationLoader}
           sizes="(max-width: 767px) 100px, (max-width: 1100px) 30vw, 20vw"
         />
         <span>Minh họa DEMO</span>
@@ -290,7 +291,7 @@ export function DashboardFidelity({
                       src={`${demoImageRoot}/${processImages[p.code] || "offset"}.webp`}
                       alt={`Ảnh DEMO: ${p.name}`}
                       fill
-                      unoptimized
+                      loader={publicIllustrationLoader}
                       sizes="(max-width: 767px) 30vw, 15vw"
                     />
                   </div>

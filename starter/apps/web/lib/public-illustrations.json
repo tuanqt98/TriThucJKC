@@ -1,0 +1,110 @@
+{
+  "/images/dashboard-demo/offset.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/offset-96-54bc6873f1eb3b8d.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/offset-192-7d9b63992f0ec8d7.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/offset-384-0d11a6384fcf0d01.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/offset-1672-2f2945a966e61bbc.webp"
+    }
+  ],
+  "/images/dashboard-demo/quality.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/quality-96-bb07bc62a066e82f.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/quality-192-840ab41e3dcbe67b.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/quality-384-e2fad9c9dd20542e.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/quality-1672-b94c8c09f2522b06.webp"
+    }
+  ],
+  "/images/dashboard-demo/flexo.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/flexo-96-4042a134642921e0.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/flexo-192-76a0fa2243ca9743.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/flexo-384-6a96946e17ee6c21.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/flexo-1672-32c834c5bbf162fa.webp"
+    }
+  ],
+  "/images/dashboard-demo/finishing.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/finishing-96-9dda280a84656e0c.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/finishing-192-511f58d76e1de3b0.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/finishing-384-fe0a8c0cc4d4f5e8.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/finishing-1672-58cc8e1120182977.webp"
+    }
+  ],
+  "/images/dashboard-demo/prepress.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/prepress-96-b7950bb729e44278.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/prepress-192-00c9c381f97fa5bc.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/prepress-384-a555e83a8c4bfe4a.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/prepress-1672-3cda273c941a5809.webp"
+    }
+  ],
+  "/images/dashboard-demo/digital.webp": [
+    {
+      "width": 96,
+      "src": "/images/dashboard-demo/responsive/digital-96-2f8c206e42ccb91d.webp"
+    },
+    {
+      "width": 192,
+      "src": "/images/dashboard-demo/responsive/digital-192-77b9172cbcf3aa1d.webp"
+    },
+    {
+      "width": 384,
+      "src": "/images/dashboard-demo/responsive/digital-384-cd2cb27ce0be2469.webp"
+    },
+    {
+      "width": 1672,
+      "src": "/images/dashboard-demo/responsive/digital-1672-9e57b37206f95cb4.webp"
+    }
+  ]
+}
