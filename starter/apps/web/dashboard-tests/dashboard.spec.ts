@@ -117,14 +117,26 @@ test("UI-02: dữ liệu thật, nhiệm vụ, điều hướng và responsive",
     ),
   ).toBe(true);
   await page
-    .getByRole("button", { name: "Thông báo", exact: true })
+    .getByRole("button", { name: /^Thông báo/ })
     .filter({ visible: true })
     .first()
     .click();
+  const inbox = page.getByRole("region", { name: "Thông báo hệ thống" });
   await expect(
-    page.getByRole("region", { name: "Thông báo hệ thống" }),
-  ).toContainText("chưa được kết nối");
+    inbox.getByRole("heading", { name: "Thông báo", exact: true }),
+  ).toBeVisible();
+  await expect(
+    inbox.getByRole("checkbox", { name: "Chỉ chưa đọc" }),
+  ).toBeVisible();
+  const feed = await page.request.get("/api/v1/notifications");
+  expect(feed.status()).toBe(200);
+  await expect(
+    inbox.getByText(`${(await feed.json()).unread_count} chưa đọc`, {
+      exact: true,
+    }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Đóng thông báo" }).click();
+  await expect(inbox).toHaveCount(0);
   await page.getByLabel("Tìm trong kho tri thức").fill("khôngcókếtquảui02");
   await page.getByRole("button", { name: "Tìm kiếm", exact: true }).click();
   await expect(page).toHaveURL(/\/knowledge\?q=/);

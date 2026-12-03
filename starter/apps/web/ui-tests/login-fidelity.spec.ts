@@ -25,7 +25,8 @@ test("UI-01: assets thật, bố cục, nhớ tên và viewport bàn phím", asy
   const hero = await page.locator(".login-story").boundingBox(),
     form = await user.boundingBox(),
     brand = await logo.boundingBox();
-  if (info.project.name === "desktop")
+  // Tablet uses the same side-by-side layout above the approved 760px breakpoint.
+  if (info.project.use.viewport!.width > 760)
     expect(hero!.x + hero!.width).toBeLessThan(form!.x);
   else {
     expect(brand!.y + brand!.height).toBeLessThan(hero!.y + 1);

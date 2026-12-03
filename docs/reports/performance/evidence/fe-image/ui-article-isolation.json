@@ -1,0 +1,6 @@
+{
+  "database": "jkc_test_perf1_ui",
+  "action": "archive own DEMO UI05 fixtures before fresh suite; no deletes",
+  "archived_count": 96,
+  "benchmark_databases_untouched": true
+}

@@ -1,0 +1,97 @@
+{
+  "protocol": "PERF0 same viewport/network/cache policy; separate sequential lab campaigns, not field CWV",
+  "results": [
+    {
+      "device": "desktop",
+      "samples_before": 5,
+      "samples_after": 5,
+      "lcp_before_p75_ms": 132,
+      "lcp_after_p75_ms": 316,
+      "cls_after_p75": 0.045206169909148886,
+      "event_timing_proxy_after_p75_ms": 32,
+      "first_navigation_images_before_bytes": 879700,
+      "first_navigation_images_after_bytes": 268240,
+      "image_reduction_pct": 69.50778674548141
+    },
+    {
+      "device": "tablet",
+      "samples_before": 5,
+      "samples_after": 5,
+      "lcp_before_p75_ms": 128,
+      "lcp_after_p75_ms": 132,
+      "cls_after_p75": 0.026075666149457295,
+      "event_timing_proxy_after_p75_ms": 32,
+      "first_navigation_images_before_bytes": 749624,
+      "first_navigation_images_after_bytes": 184946,
+      "image_reduction_pct": 75.3281645198126
+    },
+    {
+      "device": "mobile390",
+      "samples_before": 5,
+      "samples_after": 5,
+      "lcp_before_p75_ms": 2088,
+      "lcp_after_p75_ms": 2236,
+      "cls_after_p75": 0,
+      "event_timing_proxy_after_p75_ms": 80,
+      "first_navigation_images_before_bytes": 561366,
+      "first_navigation_images_after_bytes": 98694,
+      "image_reduction_pct": 82.41895661653894
+    },
+    {
+      "device": "mobile375",
+      "samples_before": 5,
+      "samples_after": 5,
+      "lcp_before_p75_ms": 3808,
+      "lcp_after_p75_ms": 2384,
+      "cls_after_p75": 0,
+      "event_timing_proxy_after_p75_ms": 112,
+      "first_navigation_images_before_bytes": 150592,
+      "first_navigation_images_after_bytes": 98694,
+      "image_reduction_pct": 34.46265405864853
+    }
+  ],
+  "js_errors": 0,
+  "overflow": 0,
+  "expected_legacy_optional_source_404": [
+    {
+      "device": "desktop",
+      "route": "incident-detail",
+      "errors": [
+        {
+          "path": "/api/v1/incident-guides/869fc4f2-36fd-5691-9b5e-4498ff52c6e5/source",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "device": "tablet",
+      "route": "incident-detail",
+      "errors": [
+        {
+          "path": "/api/v1/incident-guides/869fc4f2-36fd-5691-9b5e-4498ff52c6e5/source",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "device": "mobile390",
+      "route": "incident-detail",
+      "errors": [
+        {
+          "path": "/api/v1/incident-guides/869fc4f2-36fd-5691-9b5e-4498ff52c6e5/source",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "device": "mobile375",
+      "route": "incident-detail",
+      "errors": [
+        {
+          "path": "/api/v1/incident-guides/869fc4f2-36fd-5691-9b5e-4498ff52c6e5/source",
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

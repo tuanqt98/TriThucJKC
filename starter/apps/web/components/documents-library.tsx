@@ -585,7 +585,8 @@ export function DocumentsLibrary() {
                   <div className={styles.empty}>
                     <Icon name="search" />
                     <h2>
-                      {server?.summary.total || 0
+                      {Object.values(filters).some(Boolean) ||
+                      (server?.summary.total || 0) > 0
                         ? "Không tìm thấy kết quả phù hợp."
                         : "Chưa có tài liệu được quyền xem."}
                     </h2>

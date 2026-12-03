@@ -126,7 +126,7 @@ test("UI-04: hiển thị tài liệu, tệp đính kèm và xác nhận đọc 
   expect(download.headers()["content-type"]).toContain("application/pdf");
   if (isMobile(info.project.name)) {
     await expect(page.locator("#panel-content")).toBeHidden();
-    await page.getByRole("tab", { name: "Lịch sử (1)" }).click();
+    await page.getByRole("tab", { name: "Lịch sử phiên bản", exact: true }).click();
     await expect(page.locator("#panel-history")).toContainText("v1");
     await page.getByRole("tab", { name: "Nội dung" }).click();
   }
@@ -179,7 +179,7 @@ test("UI-04: phiên bản mới phải xác nhận riêng, lịch sử ACK cũ g
   ).toBeVisible();
   await expect(status(page)).toHaveText("Chưa xác nhận");
   if (isMobile(info.project.name))
-    await page.getByRole("tab", { name: "Lịch sử (2)" }).click();
+    await page.getByRole("tab", { name: "Lịch sử phiên bản", exact: true }).click();
   const history = page.locator("#panel-history");
   await expect(history.locator("li")).toHaveCount(2);
   await expect(history.locator("li").nth(1)).toContainText("v1");

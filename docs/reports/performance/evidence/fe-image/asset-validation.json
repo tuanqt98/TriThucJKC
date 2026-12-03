@@ -1,0 +1,170 @@
+[
+  {
+    "source": "/images/dashboard-demo/offset.webp",
+    "width": 96,
+    "bytes": 8174,
+    "original_bytes": 150592,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/offset.webp",
+    "width": 192,
+    "bytes": 28974,
+    "original_bytes": 150592,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/offset.webp",
+    "width": 384,
+    "bytes": 98694,
+    "original_bytes": 150592,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/offset.webp",
+    "width": 1672,
+    "bytes": 150592,
+    "original_bytes": 150592,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/quality.webp",
+    "width": 96,
+    "bytes": 9062,
+    "original_bytes": 130076,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/quality.webp",
+    "width": 192,
+    "bytes": 31396,
+    "original_bytes": 130076,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/quality.webp",
+    "width": 384,
+    "bytes": 106832,
+    "original_bytes": 130076,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/quality.webp",
+    "width": 1672,
+    "bytes": 130076,
+    "original_bytes": 130076,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/flexo.webp",
+    "width": 96,
+    "bytes": 9098,
+    "original_bytes": 177488,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/flexo.webp",
+    "width": 192,
+    "bytes": 32626,
+    "original_bytes": 177488,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/flexo.webp",
+    "width": 384,
+    "bytes": 111644,
+    "original_bytes": 177488,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/flexo.webp",
+    "width": 1672,
+    "bytes": 177488,
+    "original_bytes": 177488,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/finishing.webp",
+    "width": 96,
+    "bytes": 9058,
+    "original_bytes": 163680,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/finishing.webp",
+    "width": 192,
+    "bytes": 32420,
+    "original_bytes": 163680,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/finishing.webp",
+    "width": 384,
+    "bytes": 111398,
+    "original_bytes": 163680,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/finishing.webp",
+    "width": 1672,
+    "bytes": 163680,
+    "original_bytes": 163680,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/prepress.webp",
+    "width": 96,
+    "bytes": 9290,
+    "original_bytes": 140846,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/prepress.webp",
+    "width": 192,
+    "bytes": 31022,
+    "original_bytes": 140846,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/prepress.webp",
+    "width": 384,
+    "bytes": 100936,
+    "original_bytes": 140846,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/prepress.webp",
+    "width": 1672,
+    "bytes": 140846,
+    "original_bytes": 140846,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/digital.webp",
+    "width": 96,
+    "bytes": 7966,
+    "original_bytes": 117018,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/digital.webp",
+    "width": 192,
+    "bytes": 27478,
+    "original_bytes": 117018,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/digital.webp",
+    "width": 384,
+    "bytes": 89134,
+    "original_bytes": 117018,
+    "resampled_pixel_difference": 0
+  },
+  {
+    "source": "/images/dashboard-demo/digital.webp",
+    "width": 1672,
+    "bytes": 117018,
+    "original_bytes": 117018,
+    "resampled_pixel_difference": 0
+  }
+]

@@ -1,4 +1,11 @@
-import { test, expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { test, expect, request, type Page } from "@playwright/test";
+import { createDocumentFixture } from "../document-detail-tests/fixture";
+
+const uat = process.env.UI_UAT_FIXTURES
+  ? JSON.parse(readFileSync(process.env.UI_UAT_FIXTURES, "utf8"))
+  : null;
+const libraryRoute = "**/api/v1/library?**";
 
 type Doc = { id: string; code: string; title: string; version_id: string };
 type Task = {
@@ -174,6 +181,15 @@ test("UI-03: tìm kiếm, bộ lọc và xem tài liệu", async ({ page }, info
 });
 
 test("UI-03: phân quyền theo ACL, admin không bypass", async ({ page }) => {
+  test.skip(!uat?.hr, "Cần fixture HR DEMO để ban hành tài liệu có phạm vi.");
+  await createDocumentFixture({
+    request,
+    password: process.env.UI_DEMO_PASSWORD!,
+    author: uat.api.username,
+    approver: uat.hr.username,
+    reader: "employee",
+    title: `DEMO UI-03 department ACL ${Date.now()}`,
+  });
   const seen: Record<string, Set<string>> = {};
   for (const user of ["employee", "other", "admin"]) {
     await login(page, user);
@@ -202,7 +218,7 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
   await login(page);
   let release: () => void = () => {};
   const gate = new Promise<void>((r) => (release = r));
-  await page.route("**/api/v1/documents?**", async (route) => {
+  await page.route(libraryRoute, async (route) => {
     await gate;
     await route.continue();
   });
@@ -210,22 +226,40 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
   await expect(
     page.getByRole("status", { name: "Đang tải thư viện tài liệu" }),
   ).toBeVisible();
+  await expect(
+    page.getByLabel("Lọc trạng thái đọc").and(page.locator(":enabled")),
+  ).toHaveCount(0);
   release();
   await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
-  await page.unroute("**/api/v1/documents?**");
+  await page.unroute(libraryRoute);
 
-  await page.route("**/api/v1/documents?**", (route) =>
+  await page.route(libraryRoute, (route) =>
     route.fulfill({
-      json: { items: [], total: 0, page: 1, pageSize: 100 },
+      json: {
+        items: [],
+        total: 0,
+        page: 1,
+        pageSize: 5,
+        pages: 1,
+        facets: { departments: [], versions: [], categories: {} },
+        summary: {
+          total: 0,
+          assigned: 0,
+          pending: 0,
+          acknowledged: 0,
+          overdue: 0,
+        },
+        required: [],
+      },
     }),
   );
   await openLibrary(page);
   await expect(
     page.getByRole("heading", { name: "Chưa có tài liệu được quyền xem." }),
   ).toBeVisible();
-  await page.unroute("**/api/v1/documents?**");
+  await page.unroute(libraryRoute);
 
-  await page.route("**/api/v1/documents?**", (route) =>
+  await page.route(libraryRoute, (route) =>
     route.fulfill({
       status: 500,
       json: { error: { code: "INTERNAL", message: "Lỗi máy chủ (giả lập)." } },
@@ -236,9 +270,12 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
     "Không thể tải tài liệu",
   );
   await expect(page.getByRole("button", { name: "Thử lại" })).toBeVisible();
-  await page.unroute("**/api/v1/documents?**");
+  await expect(
+    page.getByLabel("Lọc trạng thái đọc").and(page.locator(":enabled")),
+  ).toHaveCount(0);
+  await page.unroute(libraryRoute);
 
-  await page.route("**/api/v1/documents?**", (route) =>
+  await page.route(libraryRoute, (route) =>
     route.fulfill({
       status: 403,
       json: { error: { code: "FORBIDDEN", message: "Không đủ quyền." } },
@@ -248,17 +285,8 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
   await expect(page.locator("main").getByRole("alert")).toContainText(
     "Bạn không có quyền xem danh sách này",
   );
-  await page.unroute("**/api/v1/documents?**");
+  await page.unroute(libraryRoute);
 
-  await page.route("**/api/v1/my/reading", (route) =>
-    route.fulfill({
-      status: 500,
-      json: { error: { code: "X", message: "x" } },
-    }),
-  );
-  await openLibrary(page);
-  await expect(page.locator("main").getByRole("alert")).toContainText(
-    "Không tải được trạng thái xác nhận đọc",
-  );
-  await expect(page.getByLabel("Lọc trạng thái đọc")).toBeDisabled();
+  // Reading state now arrives atomically with /library; the loading/error
+  // assertions above keep filters disabled until that scoped response succeeds.
 });

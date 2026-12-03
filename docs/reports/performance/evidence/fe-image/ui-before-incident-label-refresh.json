@@ -1,0 +1,13 @@
+{
+  "suite": "incident-detail",
+  "code": 1,
+  "seconds": 77.842,
+  "stats": {
+    "startTime": "2026-12-03T09:20:48.297Z",
+    "duration": 76739.075,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

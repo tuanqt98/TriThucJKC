@@ -98,7 +98,8 @@ test("UI-06: dữ liệu thật từ API, thứ tự mục, giả thuyết chưa
   const status = page.getByRole("region", {
     name: "Trạng thái duyệt & xác minh",
   });
-  await expect(status).toContainText("Chưa liên kết hồ sơ");
+  // Legacy fixture has no source link: the protected source panel must not imply verification.
+  await expect(status).toContainText("Chưa có hồ sơ nguồn được quyền xem.");
   await expect(status).toContainText(api.approver_name);
   await expect(status).toContainText(day(api.approved_at));
   await expect(page.getByText("Hướng dẫn đã duyệt")).toBeVisible();
@@ -206,7 +207,9 @@ test("UI-06: dữ liệu thật từ API, thứ tự mục, giả thuyết chưa
     expect(allowed.has(href) && href !== `/incidents/${fx.main.id}`).toBe(true);
 
   const recurrence = page.getByRole("region", { name: "Tái diễn" });
-  await expect(recurrence).toContainText("Chưa có dữ liệu tái diễn liên kết");
+  await expect(recurrence).toContainText(
+    "Mở hồ sơ nguồn ở trên để xem các lần tái diễn hoặc bổ sung ghi nhận mới.",
+  );
   const record = recurrence.getByRole("link", {
     name: "Ghi nhận tái diễn trong Hồ sơ sự cố",
   });
