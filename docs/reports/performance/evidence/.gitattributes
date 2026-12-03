@@ -1,0 +1,2 @@
+# Preserve exact raw-metric bytes for the SHA-256 manifest on Windows/Linux.
+*.json -text
