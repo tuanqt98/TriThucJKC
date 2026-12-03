@@ -203,14 +203,25 @@ def processes(user=Depends(current_user), conn=DB):
 
 @router.get("/dashboard", response_model=DashboardView, tags=["Dashboard"])
 def dashboard(user=Depends(current_user), conn=DB):
+    # Same published-version/ACL scope as listing(), aggregated in one scan.
+    # Only the featured cards need bodies and display joins; counts do not.
+    counts = conn.execute(
+        """SELECT count(*) FILTER (WHERE c.kind='DOCUMENT') AS documents,
+        count(*) FILTER (WHERE c.kind='ARTICLE') AS articles,
+        count(*) FILTER (WHERE c.kind='INCIDENT_GUIDE') AS incidents
+        FROM contents c JOIN content_versions v ON v.id=c.current_published_version_id WHERE """
+        + BASE,
+        acl_params(user),
+    ).fetchone()
+    featured = conn.execute(
+        SELECT + " WHERE " + BASE + " AND c.kind='ARTICLE' ORDER BY v.created_at DESC,c.id LIMIT 3", acl_params(user)
+    ).fetchall()
     return {
-        "documents": listing(conn, user, "DOCUMENT")["total"],
-        "articles": listing(conn, user, "ARTICLE")["total"],
-        "incidents": listing(conn, user, "INCIDENT_GUIDE")["total"],
+        **counts,
         "learning": len(learning(user, conn)),
         "pending_approvals": sum(a["status"] == "PENDING" for a in approvals(user, conn)) if approval_scopes(user) else 0,
         "processes": processes(user, conn),
-        "featured": listing(conn, user, "ARTICLE", size=3)["items"],
+        "featured": featured,
     }
 
 
