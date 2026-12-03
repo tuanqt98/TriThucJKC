@@ -1,0 +1,436 @@
+{
+  "scale": 1000,
+  "transport": "HTTP through isolated Caddy, runtime API image B1",
+  "samples_requested": 30,
+  "timeout_seconds": 15,
+  "database_statement_cap_seconds": 10,
+  "warmup": {
+    "ms": 1910.11019598227,
+    "status": 200,
+    "bytes": 6787,
+    "wire_bytes": 1183,
+    "content_encoding": "gzip",
+    "cache_control": "no-store"
+  },
+  "concurrency1": {
+    "samples": 30,
+    "errors": 0,
+    "p50_ms": 1956.1516829999164,
+    "p95_ms": 2113.4941579948645,
+    "p99_ms": 2241.081201005727,
+    "raw": [
+      {
+        "ms": 1902.5126050109975,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1879.8685499932617,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2088.765038002748,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2113.4941579948645,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1921.9113449798897,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2099.6625249972567,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1956.1516829999164,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2044.4908069912344,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1879.2004699935205,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1909.9125700013246,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1891.3302900036797,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1907.612107024761,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1902.0017159928102,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1980.2963670226745,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1890.4874170257244,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1960.4647459927946,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1992.8244019974954,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1926.3411680003628,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1945.9250179934315,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1885.5618700035848,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1883.0712990020402,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1878.429178002989,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1986.6855400032364,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2008.230267005274,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 1957.462828984717,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2241.081201005727,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2000.9839769918472,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2102.795074984897,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2082.32263699756,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2020.6899100157898,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      }
+    ]
+  },
+  "concurrency4": {
+    "samples": 20,
+    "errors": 0,
+    "p50_ms": 2605.4074869898614,
+    "p95_ms": 2911.6221720178146,
+    "p99_ms": 2955.412671988597,
+    "raw": [
+      {
+        "ms": 2545.0381630216725,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2648.1100910168607,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2858.2125090179034,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2692.077703977702,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2462.338910001563,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2586.6075420053676,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2605.4074869898614,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2955.412671988597,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2911.6221720178146,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2864.5375529886223,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2832.281615003012,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2646.2989959982224,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2305.1031669892836,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2678.106008999748,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2616.322699992452,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2539.8279190121684,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2534.9859909911174,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2317.4581170023885,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2332.428730005631,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      },
+      {
+        "ms": 2442.03531902167,
+        "status": 200,
+        "bytes": 6787,
+        "wire_bytes": 1183,
+        "content_encoding": "gzip",
+        "cache_control": "no-store"
+      }
+    ],
+    "elapsed_s": 13.503889557003276,
+    "attempted_rps": 1.4810547668932736,
+    "successful_rps": 1.4810547668932736
+  }
+}

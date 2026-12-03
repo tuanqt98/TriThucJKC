@@ -1,0 +1,147 @@
+{
+  "recorded_at": "2026-12-03T09:24:59.124Z",
+  "result": "PASS",
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "390x844",
+    "375x812"
+  ],
+  "transport": "HTTPS, local CA checked independently; Secure cookies required",
+  "timeout_changes": false,
+  "suites": [
+    {
+      "suite": "login",
+      "code": 0,
+      "seconds": 11.91,
+      "stats": {
+        "startTime": "2026-12-03T04:54:03.192Z",
+        "duration": 11313.116,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "dashboard",
+      "code": 0,
+      "seconds": 27.677,
+      "stats": {
+        "startTime": "2026-12-03T05:00:04.482Z",
+        "duration": 27108.299,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "documents",
+      "code": 0,
+      "seconds": 46.332,
+      "stats": {
+        "startTime": "2026-12-03T08:38:19.435Z",
+        "duration": 45749.044,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "document-detail",
+      "code": 0,
+      "seconds": 67.579,
+      "stats": {
+        "startTime": "2026-12-03T08:43:02.396Z",
+        "duration": 66985.826,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "knowledge",
+      "code": 0,
+      "seconds": 153.56,
+      "stats": {
+        "startTime": "2026-12-03T08:58:37.141Z",
+        "duration": 152842.659,
+        "expected": 20,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "knowledge-detail",
+      "code": 0,
+      "seconds": 87.349,
+      "stats": {
+        "startTime": "2026-12-03T09:01:10.689Z",
+        "duration": 86640.29699999999,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "incident-detail",
+      "code": 0,
+      "seconds": 43.442,
+      "stats": {
+        "startTime": "2026-12-03T09:23:50.761Z",
+        "duration": 42861.918,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "knowledge-create",
+      "code": 0,
+      "seconds": 94.515,
+      "stats": {
+        "startTime": "2026-12-03T09:02:38.857Z",
+        "duration": 93824.163,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "my-courses",
+      "code": 0,
+      "seconds": 75.004,
+      "stats": {
+        "startTime": "2026-12-03T09:04:13.386Z",
+        "duration": 74294.13500000001,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "suite": "approvals",
+      "code": 0,
+      "seconds": 89.264,
+      "stats": {
+        "startTime": "2026-12-03T09:05:28.455Z",
+        "duration": 88492.592,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "total_passed": 168,
+  "total_failed": 0,
+  "total_skipped": 0
+}

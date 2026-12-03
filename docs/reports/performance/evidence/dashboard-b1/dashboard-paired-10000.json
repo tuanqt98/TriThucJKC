@@ -1,0 +1,38 @@
+{
+  "scale": 10000,
+  "transport": "in-process ASGI, runtime role, paired alternating order; not HTTP latency",
+  "samples": {
+    "legacy": [],
+    "current": [
+      {
+        "status": 503,
+        "ms": 15866.276342014316,
+        "bytes": 121,
+        "sql_count": 4,
+        "sql_ms": 15840.798521996476
+      }
+    ]
+  },
+  "business_differences": 0,
+  "statement_cap_seconds": 10,
+  "summary": {
+    "legacy": {
+      "attempts": 0,
+      "errors": 0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "sql_counts": []
+    },
+    "current": {
+      "attempts": 1,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "sql_counts": [
+        4
+      ]
+    }
+  }
+}
