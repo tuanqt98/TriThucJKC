@@ -38,7 +38,7 @@ const links = [
   ["/incidents/manage", "Hồ sơ / tái diễn", "incident"],
   ["/learning/manage", "Quản lý đào tạo", "learning"],
   ["/admin/users", "Quản trị nhân sự", "team"],
-  ["/admin/taxonomy", "Thẻ & thiết bị", "incident"],
+  ["/admin/taxonomy", "Thẻ & thiết bị", "tag"],
   ["/reports", "Báo cáo quản lý", "approval"],
 ];
 export function AppFrame({

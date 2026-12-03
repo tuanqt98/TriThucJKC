@@ -3,6 +3,8 @@ const paths: Record<string, string> = {
   home: "m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9",
   document: "M14 2H5v20h14V7Zm0 0v6h5M8 12h8M8 16h8",
   knowledge: "M4 4h6l2 2h8v15H4ZM8 10h8M8 14h8M8 18h5",
+  tag: "m20 13-7 7L3 10V3h7l10 10ZM7 7h.01",
+  equipment: "M4 5h16v14H4ZM7 9h5M7 13h3M15 9h2M15 13h2M7 19v3M17 19v3",
   incident: "m12 3 10 18H2ZM12 9v5M12 17h.01",
   learning: "m2 8 10-5 10 5-10 5ZM6 10v7q6 5 12 0v-7M22 8v9",
   approval: "M9 3h6v3H9ZM8 4H5v18h14V4h-3M8 14l3 3 5-7",
