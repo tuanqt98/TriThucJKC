@@ -1,0 +1,32 @@
+{
+  "scale": 10000,
+  "transport": "HTTP through isolated Caddy, runtime API image B1",
+  "samples_requested": 5,
+  "timeout_seconds": 15,
+  "database_statement_cap_seconds": 10,
+  "warmup": {
+    "ms": 10026.306289015338,
+    "status": 503,
+    "bytes": 121,
+    "wire_bytes": 121,
+    "content_encoding": null,
+    "cache_control": "no-store"
+  },
+  "concurrency1": {
+    "samples": 1,
+    "errors": 1,
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null,
+    "raw": [
+      {
+        "ms": 10026.306289015338,
+        "status": 503,
+        "bytes": 121,
+        "wire_bytes": 121,
+        "content_encoding": null,
+        "cache_control": "no-store"
+      }
+    ]
+  }
+}

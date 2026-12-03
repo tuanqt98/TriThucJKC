@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-03T04:26:19.602515+00:00",
+  "fixture": "repository DEMO logo; real scanner and normalizer",
+  "upload_status": 201,
+  "upload_ms": 792.9654390027281,
+  "input_bytes": 58483,
+  "download_status": 200,
+  "download_ms": 82.25971102365293,
+  "download_bytes": 33064,
+  "cache_control": "no-store",
+  "other_download_status": 404,
+  "submit_status": 200,
+  "approval_status": 200,
+  "content_id": "6af017ea-9f87-3d83-6df1-868a99165cb5",
+  "version_id": "b656b4fc-428a-9a71-8b74-40183a128360"
+}

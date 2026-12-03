@@ -1,0 +1,194 @@
+{
+  "scale": 1000,
+  "transport": "in-process ASGI, runtime role, paired alternating order; not HTTP latency",
+  "samples": {
+    "legacy": [
+      {
+        "status": 200,
+        "ms": 6382.772113982355,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6368.220349977491,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6397.1812530071475,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6383.033860940486,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6444.124208006542,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6429.918653011555,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6429.893966997042,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6416.143668058794,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6485.869689000538,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6471.6397439769935,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6485.281156987185,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6470.477041002596,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6493.326343013905,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6478.839146991959,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6671.823921002215,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6657.007617031923,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6435.148150019813,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6420.923470024718,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 6479.5931660046335,
+        "bytes": 6787,
+        "sql_count": 13,
+        "sql_ms": 6464.945077081211,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      }
+    ],
+    "current": [
+      {
+        "status": 200,
+        "ms": 1962.6545179926325,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1949.8945209779777,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1865.0772850087378,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1852.4776999547612,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1900.6853449973278,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1887.9582330409903,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1960.679021984106,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1946.6048030299135,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1969.8152740020305,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1957.0041740080342,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1990.0225500168744,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1973.498359991936,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1974.1296299907845,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1961.5863069775514,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1875.9967449877877,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1863.1580019718967,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1896.4798740053084,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1883.534712047549,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      },
+      {
+        "status": 200,
+        "ms": 1902.6952150161378,
+        "bytes": 6787,
+        "sql_count": 7,
+        "sql_ms": 1890.0986030348577,
+        "payload_sha256": "c8b97a58a70af8603aab1d9e603eda99fd168eef1c666c5d959a22d0b1a2a2f1"
+      }
+    ]
+  },
+  "business_differences": 0,
+  "statement_cap_seconds": 10,
+  "summary": {
+    "legacy": {
+      "attempts": 10,
+      "errors": 0,
+      "p50_ms": 6444.124208006542,
+      "p95_ms": 6671.823921002215,
+      "p99_ms": 6671.823921002215,
+      "sql_counts": [
+        13
+      ]
+    },
+    "current": {
+      "attempts": 10,
+      "errors": 0,
+      "p50_ms": 1902.6952150161378,
+      "p95_ms": 1990.0225500168744,
+      "p99_ms": 1990.0225500168744,
+      "sql_counts": [
+        7
+      ]
+    }
+  }
+}

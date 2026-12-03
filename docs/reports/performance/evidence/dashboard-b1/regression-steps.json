@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "python",
+      "-m",
+      "ruff",
+      "check",
+      "app",
+      "tests"
+    ],
+    "code": 0,
+    "seconds": 0.16744957800256088
+  },
+  {
+    "command": [
+      "python",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "app",
+      "tests"
+    ],
+    "code": 0,
+    "seconds": 0.1563574180181604
+  },
+  {
+    "command": [
+      "python",
+      "-m",
+      "alembic",
+      "upgrade",
+      "head"
+    ],
+    "code": 0,
+    "seconds": 1.8088223059894517
+  },
+  {
+    "command": [
+      "python",
+      "/repo/scripts/export_openapi.py",
+      "--check"
+    ],
+    "code": 0,
+    "seconds": 7.760819340997841
+  },
+  {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=/audit/regression.xml"
+    ],
+    "code": 0,
+    "seconds": 315.4797679000185
+  }
+]

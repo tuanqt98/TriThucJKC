@@ -1,0 +1,424 @@
+{
+  "database": {
+    "bytes": 146437811
+  },
+  "relations": [
+    {
+      "relname": "alembic_version",
+      "n_live_tup": 1,
+      "n_dead_tup": 15
+    },
+    {
+      "relname": "answers",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "approval_events",
+      "n_live_tup": 1,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "approvals",
+      "n_live_tup": 4999,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "attachments",
+      "n_live_tup": 1,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "audit_logs",
+      "n_live_tup": 59,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "categories",
+      "n_live_tup": 4,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "content_acl",
+      "n_live_tup": 12500,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "content_processes",
+      "n_live_tup": 50000,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "content_tags",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "content_versions",
+      "n_live_tup": 57938,
+      "n_dead_tup": 2
+    },
+    {
+      "relname": "contents",
+      "n_live_tup": 50000,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "course_assignments",
+      "n_live_tup": 2,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "course_versions",
+      "n_live_tup": 2,
+      "n_dead_tup": 2
+    },
+    {
+      "relname": "courses",
+      "n_live_tup": 2,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "departments",
+      "n_live_tup": 2,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "equipment",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "incident_guide_links",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "incident_occurrences",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "incident_solutions",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "incidents",
+      "n_live_tup": 1,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "integration_jobs",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "lesson_progress",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "lessons",
+      "n_live_tup": 2,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "login_limits",
+      "n_live_tup": 5,
+      "n_dead_tup": 4
+    },
+    {
+      "relname": "notifications",
+      "n_live_tup": 1673,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "password_resets",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "permissions",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "production_processes",
+      "n_live_tup": 5,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "questions",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "quiz_attempts",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "quiz_options",
+      "n_live_tup": 4,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "quiz_questions",
+      "n_live_tup": 2,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "quiz_responses",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "reading_acks",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "reading_assignments",
+      "n_live_tup": 1,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "role_permissions",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "roles",
+      "n_live_tup": 5,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "sessions",
+      "n_live_tup": 55,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "tags",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "training_assets",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "training_certificates",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "user_roles",
+      "n_live_tup": 4,
+      "n_dead_tup": 0
+    },
+    {
+      "relname": "users",
+      "n_live_tup": 4,
+      "n_dead_tup": 4
+    },
+    {
+      "relname": "version_tags",
+      "n_live_tup": 0,
+      "n_dead_tup": 0
+    }
+  ],
+  "connections": [
+    {
+      "usename": "jkc_owner",
+      "state": "active",
+      "n": 1
+    }
+  ],
+  "attachments": {
+    "n": 1
+  },
+  "tables": [
+    {
+      "relname": "content_versions",
+      "bytes": 89432064
+    },
+    {
+      "relname": "contents",
+      "bytes": 36290560
+    },
+    {
+      "relname": "content_processes",
+      "bytes": 6152192
+    },
+    {
+      "relname": "content_acl",
+      "bytes": 1572864
+    },
+    {
+      "relname": "notifications",
+      "bytes": 1122304
+    },
+    {
+      "relname": "approvals",
+      "bytes": 983040
+    },
+    {
+      "relname": "users",
+      "bytes": 98304
+    },
+    {
+      "relname": "audit_logs",
+      "bytes": 81920
+    },
+    {
+      "relname": "course_assignments",
+      "bytes": 73728
+    },
+    {
+      "relname": "reading_assignments",
+      "bytes": 73728
+    },
+    {
+      "relname": "incidents",
+      "bytes": 65536
+    },
+    {
+      "relname": "sessions",
+      "bytes": 65536
+    },
+    {
+      "relname": "login_limits",
+      "bytes": 65536
+    },
+    {
+      "relname": "departments",
+      "bytes": 65536
+    },
+    {
+      "relname": "attachments",
+      "bytes": 65536
+    },
+    {
+      "relname": "user_roles",
+      "bytes": 57344
+    },
+    {
+      "relname": "categories",
+      "bytes": 49152
+    },
+    {
+      "relname": "lessons",
+      "bytes": 49152
+    },
+    {
+      "relname": "courses",
+      "bytes": 49152
+    },
+    {
+      "relname": "production_processes",
+      "bytes": 49152
+    },
+    {
+      "relname": "roles",
+      "bytes": 49152
+    },
+    {
+      "relname": "course_versions",
+      "bytes": 40960
+    },
+    {
+      "relname": "quiz_questions",
+      "bytes": 32768
+    },
+    {
+      "relname": "incident_occurrences",
+      "bytes": 32768
+    },
+    {
+      "relname": "quiz_options",
+      "bytes": 32768
+    },
+    {
+      "relname": "approval_events",
+      "bytes": 32768
+    },
+    {
+      "relname": "equipment",
+      "bytes": 32768
+    },
+    {
+      "relname": "password_resets",
+      "bytes": 24576
+    },
+    {
+      "relname": "alembic_version",
+      "bytes": 24576
+    },
+    {
+      "relname": "permissions",
+      "bytes": 24576
+    },
+    {
+      "relname": "tags",
+      "bytes": 24576
+    },
+    {
+      "relname": "incident_guide_links",
+      "bytes": 24576
+    },
+    {
+      "relname": "training_assets",
+      "bytes": 24576
+    },
+    {
+      "relname": "training_certificates",
+      "bytes": 24576
+    },
+    {
+      "relname": "quiz_attempts",
+      "bytes": 24576
+    },
+    {
+      "relname": "reading_acks",
+      "bytes": 16384
+    },
+    {
+      "relname": "incident_solutions",
+      "bytes": 16384
+    },
+    {
+      "relname": "integration_jobs",
+      "bytes": 16384
+    },
+    {
+      "relname": "answers",
+      "bytes": 16384
+    },
+    {
+      "relname": "questions",
+      "bytes": 16384
+    },
+    {
+      "relname": "version_tags",
+      "bytes": 16384
+    },
+    {
+      "relname": "role_permissions",
+      "bytes": 8192
+    },
+    {
+      "relname": "quiz_responses",
+      "bytes": 8192
+    },
+    {
+      "relname": "content_tags",
+      "bytes": 8192
+    },
+    {
+      "relname": "lesson_progress",
+      "bytes": 8192
+    }
+  ]
+}

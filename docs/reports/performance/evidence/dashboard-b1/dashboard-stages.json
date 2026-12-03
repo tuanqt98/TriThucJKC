@@ -1,0 +1,142 @@
+[
+  {
+    "scale": 100,
+    "command": [
+      "python",
+      "/audit/plans_dashboard.py",
+      "100"
+    ],
+    "code": 0,
+    "seconds": 1.5395702239766251
+  },
+  {
+    "scale": 100,
+    "command": [
+      "python",
+      "/audit/http_dashboard.py",
+      "100"
+    ],
+    "code": 0,
+    "seconds": 9.333124371012673
+  },
+  {
+    "scale": 1000,
+    "command": [
+      "python",
+      "/audit/seed_scale.py",
+      "1000"
+    ],
+    "code": 0,
+    "seconds": 3.0149656260036863
+  },
+  {
+    "scale": 1000,
+    "command": [
+      "python",
+      "/audit/compare_dashboard.py",
+      "1000"
+    ],
+    "code": 0,
+    "seconds": 94.7947372419876
+  },
+  {
+    "scale": 1000,
+    "command": [
+      "python",
+      "/audit/plans_dashboard.py",
+      "1000"
+    ],
+    "code": 0,
+    "seconds": 3.2924507669813465
+  },
+  {
+    "scale": 1000,
+    "command": [
+      "python",
+      "/audit/http_dashboard.py",
+      "1000"
+    ],
+    "code": 0,
+    "seconds": 75.37855342400144
+  },
+  {
+    "scale": 10000,
+    "command": [
+      "python",
+      "/audit/seed_scale.py",
+      "10000"
+    ],
+    "code": 0,
+    "seconds": 19.504779726004926
+  },
+  {
+    "scale": 10000,
+    "command": [
+      "python",
+      "/audit/compare_dashboard.py",
+      "10000"
+    ],
+    "code": 0,
+    "seconds": 18.547299628000474
+  },
+  {
+    "scale": 10000,
+    "command": [
+      "python",
+      "/audit/plans_dashboard.py",
+      "10000"
+    ],
+    "code": 0,
+    "seconds": 22.46195368800545
+  },
+  {
+    "scale": 10000,
+    "command": [
+      "python",
+      "/audit/http_dashboard.py",
+      "10000"
+    ],
+    "code": 0,
+    "seconds": 10.921081957989372
+  },
+  {
+    "scale": 50000,
+    "command": [
+      "python",
+      "/audit/seed_scale.py",
+      "50000"
+    ],
+    "code": 0,
+    "seconds": 83.63289975302177
+  },
+  {
+    "scale": 50000,
+    "command": [
+      "python",
+      "/audit/compare_dashboard.py",
+      "50000"
+    ],
+    "code": 0,
+    "seconds": 13.697678841010202
+  },
+  {
+    "scale": 50000,
+    "command": [
+      "python",
+      "/audit/plans_dashboard.py",
+      "50000"
+    ],
+    "code": 0,
+    "seconds": 27.869461990019772
+  },
+  {
+    "scale": 50000,
+    "command": [
+      "python",
+      "/audit/http_dashboard.py",
+      "50000"
+    ],
+    "code": 0,
+    "seconds": 11.129353327007266
+  }
+]
