@@ -1,0 +1,429 @@
+{
+  "recorded_at": "2026-12-03T03:25:17.341005+00:00",
+  "scale": 50000,
+  "concurrency": 1,
+  "replications": 5,
+  "timeout_seconds": 15,
+  "database_statement_cap_seconds": 10,
+  "endpoints": {
+    "dashboard": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10028.759,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "library": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10034.821,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "search_common": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10030.655,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "search_rare": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10023.198,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "articles": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10025.159,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "incidents": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10028.902,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "documents": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10024.581,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "workspace": {
+      "samples": 1,
+      "success": 0,
+      "errors": 1,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_bytes": 121,
+      "raw": [
+        {
+          "ms": 10027.165,
+          "status": 503,
+          "bytes": 121,
+          "wire_bytes": 121,
+          "content_encoding": null,
+          "cache_control": "no-store"
+        }
+      ]
+    },
+    "approvals": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 6354.086,
+      "p95_ms": 6823.976,
+      "p99_ms": 6823.976,
+      "max_bytes": 1209828,
+      "raw": [
+        {
+          "ms": 6307.99,
+          "status": 200,
+          "bytes": 1209828,
+          "wire_bytes": 31570,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 811
+        },
+        {
+          "ms": 6354.086,
+          "status": 200,
+          "bytes": 1209828,
+          "wire_bytes": 31570,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 811
+        },
+        {
+          "ms": 6307.602,
+          "status": 200,
+          "bytes": 1209828,
+          "wire_bytes": 31570,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 811
+        },
+        {
+          "ms": 6823.976,
+          "status": 200,
+          "bytes": 1209828,
+          "wire_bytes": 31570,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 811
+        },
+        {
+          "ms": 6749.187,
+          "status": 200,
+          "bytes": 1209828,
+          "wire_bytes": 31570,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "items": 811
+        }
+      ]
+    },
+    "learning": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 35.973,
+      "p95_ms": 39.121,
+      "p99_ms": 39.121,
+      "max_bytes": 494,
+      "raw": [
+        {
+          "ms": 39.121,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 36.176,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 35.157,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 34.996,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        },
+        {
+          "ms": 35.973,
+          "status": 200,
+          "bytes": 494,
+          "wire_bytes": 494,
+          "content_encoding": null,
+          "cache_control": "no-store",
+          "items": 2
+        }
+      ]
+    },
+    "detail": {
+      "samples": 5,
+      "success": 5,
+      "errors": 0,
+      "p50_ms": 40.228,
+      "p95_ms": 41.076,
+      "p99_ms": 41.076,
+      "max_bytes": 1097,
+      "raw": [
+        {
+          "ms": 39.123,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 39.822,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 40.731,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 40.228,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        },
+        {
+          "ms": 41.076,
+          "status": 200,
+          "bytes": 1097,
+          "wire_bytes": 729,
+          "content_encoding": "gzip",
+          "cache_control": "no-store",
+          "total": null,
+          "items": 0
+        }
+      ]
+    }
+  },
+  "first_request": {
+    "dashboard": {
+      "ms": 10028.759,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "library": {
+      "ms": 10034.821,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "search_common": {
+      "ms": 10030.655,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "search_rare": {
+      "ms": 10023.198,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "articles": {
+      "ms": 10025.159,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "incidents": {
+      "ms": 10028.902,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "documents": {
+      "ms": 10024.581,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "workspace": {
+      "ms": 10027.165,
+      "status": 503,
+      "bytes": 121,
+      "wire_bytes": 121,
+      "content_encoding": null,
+      "cache_control": "no-store"
+    },
+    "approvals": {
+      "ms": 6205.954,
+      "status": 200,
+      "bytes": 1209828,
+      "wire_bytes": 31570,
+      "content_encoding": "gzip",
+      "cache_control": "no-store",
+      "items": 811
+    },
+    "learning": {
+      "ms": 54.398,
+      "status": 200,
+      "bytes": 494,
+      "wire_bytes": 494,
+      "content_encoding": null,
+      "cache_control": "no-store",
+      "items": 2
+    },
+    "detail": {
+      "ms": 39.153,
+      "status": 200,
+      "bytes": 1097,
+      "wire_bytes": 729,
+      "content_encoding": "gzip",
+      "cache_control": "no-store",
+      "total": null,
+      "items": 0
+    }
+  }
+}

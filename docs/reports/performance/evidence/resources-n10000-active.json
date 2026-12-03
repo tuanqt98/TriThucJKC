@@ -1,0 +1,168 @@
+{
+  "recorded_at": "2026-12-03T03:18:44.790Z",
+  "samples": [
+    {
+      "BlockIO": "4.47MB / 16.4kB",
+      "CPUPerc": "0.00%",
+      "Container": "c3e0f257e13486438361bfcab9521232d30b982a487419a5688fbeaf599c737e",
+      "ID": "c3e0f257e134",
+      "MemPerc": "0.33%",
+      "MemUsage": "19.29MiB / 5.79GiB",
+      "Name": "jkc-perf0-proxy-1",
+      "NetIO": "88.7MB / 44.8MB",
+      "PIDs": "10"
+    },
+    {
+      "BlockIO": "15.3MB / 36.9kB",
+      "CPUPerc": "0.11%",
+      "Container": "2cf8c2d73406eb6c796530198806852c89b87ac128734fdc8e60378fc02061ec",
+      "ID": "2cf8c2d73406",
+      "MemPerc": "1.45%",
+      "MemUsage": "86.07MiB / 5.79GiB",
+      "Name": "jkc-perf0-api-1",
+      "NetIO": "66MB / 54.5MB",
+      "PIDs": "6"
+    },
+    {
+      "BlockIO": "32.3MB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "aafa36de211056070d74981b5edb234b610c5bf85b39825b8165b8f398abbdc9",
+      "ID": "aafa36de2110",
+      "MemPerc": "1.76%",
+      "MemUsage": "104.4MiB / 5.79GiB",
+      "Name": "jkc-perf0-web-1",
+      "NetIO": "2.38MB / 38.4MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "152MB / 277MB",
+      "CPUPerc": "0.08%",
+      "Container": "4304bed4f87b603b53d69ab432568c0b9745249fc3b91b1af14304e503e60827",
+      "ID": "4304bed4f87b",
+      "MemPerc": "2.05%",
+      "MemUsage": "121.4MiB / 5.79GiB",
+      "Name": "jkc-perf0-db-1",
+      "NetIO": "7.86MB / 67.7MB",
+      "PIDs": "6"
+    },
+    {
+      "BlockIO": "21.3MB / 24.6kB",
+      "CPUPerc": "0.01%",
+      "Container": "de3d8a490ba77e9da572b61e29424fd56d0085d1a36d561c624819b9974255eb",
+      "ID": "de3d8a490ba7",
+      "MemPerc": "16.11%",
+      "MemUsage": "954.9MiB / 5.79GiB",
+      "Name": "jkc-perf0-clamav-1",
+      "NetIO": "182kB / 90.5kB",
+      "PIDs": "4"
+    },
+    {
+      "BlockIO": "9.8MB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "f32cb15995b1653d4505520f6c4d4e2fc240452b27dc47804ea0101f867a0b73",
+      "ID": "f32cb15995b1",
+      "MemPerc": "1.40%",
+      "MemUsage": "83.13MiB / 5.79GiB",
+      "Name": "jkc-local-web-1",
+      "NetIO": "1.31MB / 7.98MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "11.6MB / 893kB",
+      "CPUPerc": "5.03%",
+      "Container": "2f699573b9934cd19dcdfc7fbe5f7168a9a995222c25d166fa687a3c2f78f706",
+      "ID": "2f699573b993",
+      "MemPerc": "1.53%",
+      "MemUsage": "90.58MiB / 5.79GiB",
+      "Name": "jkc-local-api-1",
+      "NetIO": "87.3MB / 73.5MB",
+      "PIDs": "6"
+    },
+    {
+      "BlockIO": "1.5MB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "7cbd2ced65817ca2fc9bae46d9e8a2d641e3d01dd89a14cae0feac12ab08c458",
+      "ID": "7cbd2ced6581",
+      "MemPerc": "0.67%",
+      "MemUsage": "39.68MiB / 5.79GiB",
+      "Name": "jkc-local-notifications-1",
+      "NetIO": "398kB / 332kB",
+      "PIDs": "1"
+    },
+    {
+      "BlockIO": "20.7MB / 24.6kB",
+      "CPUPerc": "0.00%",
+      "Container": "cf4f99fd8ad2c339564cb89f87fadb00343782ac3a14b2da73da9129ea3d3799",
+      "ID": "cf4f99fd8ad2",
+      "MemPerc": "0.40%",
+      "MemUsage": "23.56MiB / 5.79GiB",
+      "Name": "jkc-local-proxy-1",
+      "NetIO": "281MB / 256MB",
+      "PIDs": "13"
+    },
+    {
+      "BlockIO": "171MB / 2.74GB",
+      "CPUPerc": "1.03%",
+      "Container": "c8428dcface28140fe88df05e9f66e58b273476f911e7c72b284aa4e9d976e84",
+      "ID": "c8428dcface2",
+      "MemPerc": "2.97%",
+      "MemUsage": "176.2MiB / 5.79GiB",
+      "Name": "jkc-local-db-1",
+      "NetIO": "169MB / 204MB",
+      "PIDs": "6"
+    },
+    {
+      "BlockIO": "25.9MB / 49.5MB",
+      "CPUPerc": "0.01%",
+      "Container": "a410f79db59dc101bc6256d5fa000172ca182e2430af251927db35b42970ab29",
+      "ID": "a410f79db59d",
+      "MemPerc": "15.27%",
+      "MemUsage": "905.4MiB / 5.79GiB",
+      "Name": "jkc-local-clamav-1",
+      "NetIO": "10.5MB / 6.49MB",
+      "PIDs": "4"
+    }
+  ],
+  "services": [
+    {
+      "name": "jkc-perf0-proxy-1",
+      "restarts": 0,
+      "image": "sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb",
+      "logging_driver": "json-file",
+      "log_max_size": null,
+      "log_max_file": null
+    },
+    {
+      "name": "jkc-perf0-api-1",
+      "restarts": 0,
+      "image": "sha256:94b66e4af255635d8b6f9b93dbfba62d80619b77e0c8476d1584dff54cb0d55e",
+      "logging_driver": "json-file",
+      "log_max_size": null,
+      "log_max_file": null
+    },
+    {
+      "name": "jkc-perf0-web-1",
+      "restarts": 0,
+      "image": "sha256:2204dbdb6f612dbcfde502ecf51e88ab69f949360126443bbfaf3368bb1d3a91",
+      "logging_driver": "json-file",
+      "log_max_size": null,
+      "log_max_file": null
+    },
+    {
+      "name": "jkc-perf0-db-1",
+      "restarts": 0,
+      "image": "sha256:3a5d537cf82c9dc297fe985add4a7e1111b5c9ec52439073968d0fec9cf1ed08",
+      "logging_driver": "json-file",
+      "log_max_size": null,
+      "log_max_file": null
+    },
+    {
+      "name": "jkc-perf0-clamav-1",
+      "restarts": 0,
+      "image": "sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56",
+      "logging_driver": "json-file",
+      "log_max_size": null,
+      "log_max_file": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+services:
+  db:
+    environment:
+      POSTGRES_DB: jkc_test_perf0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jkc_owner -d jkc_test_perf0"]
+  migrate:
+    environment:
+      DATABASE_URL: postgresql://jkc_owner:${DB_PASSWORD}@db:5432/jkc_test_perf0
+      APP_ENV: test
+      COOKIE_SECURE: "false"
+  api:
+    environment:
+      DATABASE_URL: postgresql://jkc_runtime:${DB_RUNTIME_PASSWORD}@db:5432/jkc_test_perf0
+      APP_ENV: test
+      APP_ORIGIN: http://localhost:18181
+      COOKIE_SECURE: "false"
+      PGOPTIONS: -c statement_timeout=10000
+  seed:
+    environment:
+      DATABASE_URL: postgresql://jkc_owner:${DB_PASSWORD}@db:5432/jkc_test_perf0
+      APP_ENV: test
+      COOKIE_SECURE: "false"
+  proxy:
+    ports: !override
+      - "127.0.0.1:18181:80"
+    volumes: !override
+      - ../.local/perf-0/Caddyfile:/etc/caddy/Caddyfile:ro
+  runner:
+    image: jkc-s01-api-tests:staging
+    profiles: [audit]
+    environment:
+      DATABASE_URL: postgresql://jkc_owner:${DB_PASSWORD}@db:5432/jkc_test_perf0
+      OWNER_DATABASE_URL: postgresql://jkc_owner:${DB_PASSWORD}@db:5432/jkc_test_perf0
+      RUNTIME_DATABASE_URL: postgresql://jkc_runtime:${DB_RUNTIME_PASSWORD}@db:5432/jkc_test_perf0
+      DB_RUNTIME_USER: jkc_runtime
+      DB_RUNTIME_PASSWORD: ${DB_RUNTIME_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      APP_ENV: test
+      APP_ORIGIN: http://localhost:18181
+      COOKIE_SECURE: "false"
+      CLAMAV_HOST: clamav
+      FILE_STORAGE_PATH: /data/uploads
+      PYTHONPATH: /repo/starter/apps/api
+    volumes:
+      - ../:/repo:ro
+      - ../.local/perf-0:/audit
+      - uploads:/data/uploads
+    working_dir: /repo/starter/apps/api
+    networks: [backend]
+    command: ["python", "/audit/bench.py"]

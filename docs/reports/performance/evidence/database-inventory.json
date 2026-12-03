@@ -1,0 +1,1209 @@
+{
+  "recorded_at": "2026-12-03T02:39:39.047617+00:00",
+  "schema": {
+    "version_num": "016"
+  },
+  "version": {
+    "version": "PostgreSQL 17.11 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "bytes": 11531955
+  },
+  "settings": [
+    {
+      "name": "effective_cache_size",
+      "setting": "524288",
+      "unit": "8kB"
+    },
+    {
+      "name": "max_connections",
+      "setting": "100",
+      "unit": null
+    },
+    {
+      "name": "max_parallel_workers_per_gather",
+      "setting": "2",
+      "unit": null
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "16384",
+      "unit": "8kB"
+    },
+    {
+      "name": "statement_timeout",
+      "setting": "0",
+      "unit": "ms"
+    },
+    {
+      "name": "track_functions",
+      "setting": "none",
+      "unit": null
+    },
+    {
+      "name": "track_io_timing",
+      "setting": "off",
+      "unit": null
+    },
+    {
+      "name": "work_mem",
+      "setting": "4096",
+      "unit": "kB"
+    }
+  ],
+  "rls": [
+    {
+      "relname": "alembic_version",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "answers",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "approval_events",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "approvals",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "attachments",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "audit_logs",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "categories",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "content_acl",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "content_processes",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "content_tags",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "content_versions",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "contents",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "course_assignments",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "course_versions",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "courses",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "departments",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "equipment",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "incident_guide_links",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "incident_occurrences",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "incident_solutions",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "incidents",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "integration_jobs",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "lesson_progress",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "lessons",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "login_limits",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "notifications",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "password_resets",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "permissions",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "production_processes",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "questions",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "quiz_attempts",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "quiz_options",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "quiz_questions",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "quiz_responses",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "reading_acks",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "reading_assignments",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "role_permissions",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "roles",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "sessions",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "tags",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "training_assets",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "training_certificates",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "user_roles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "users",
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    {
+      "relname": "version_tags",
+      "relrowsecurity": true,
+      "relforcerowsecurity": false
+    }
+  ],
+  "policies": [
+    {
+      "tablename": "approval_events",
+      "policyname": "event_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((actor_id = jkc_user()) AND (EXISTS ( SELECT 1\n   FROM approvals a\n  WHERE ((a.id = approval_events.approval_id) AND (a.decided_by = jkc_user())))))"
+    },
+    {
+      "tablename": "approval_events",
+      "policyname": "event_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM approvals a\n  WHERE (a.id = approval_events.approval_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "approvals",
+      "policyname": "approval_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((status = 'PENDING'::text) AND (EXISTS ( SELECT 1\n   FROM (content_versions v\n     JOIN contents c ON ((c.id = v.content_id)))\n  WHERE ((v.id = approvals.version_id) AND (v.status = 'PENDING'::content_state) AND (c.creator_id = jkc_user()) AND (c.owner_department_id = approvals.assigned_department_id)))))"
+    },
+    {
+      "tablename": "approvals",
+      "policyname": "approval_read",
+      "cmd": "SELECT",
+      "qual": "jkc_version_read(version_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "approvals",
+      "policyname": "approval_update",
+      "cmd": "UPDATE",
+      "qual": "(jkc_head(assigned_department_id) AND ((assigned_user_id IS NULL) OR (assigned_user_id = jkc_user())) AND (EXISTS ( SELECT 1\n   FROM content_versions v\n  WHERE ((v.id = approvals.version_id) AND jkc_review(v.content_id)))))",
+      "with_check": "((status = 'APPROVED'::text) AND (decided_by = jkc_user()) AND jkc_head(assigned_department_id))"
+    },
+    {
+      "tablename": "attachments",
+      "policyname": "attachment_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((deleted_at IS NULL) AND (section_key IS NULL) AND (uploaded_by = jkc_user()) AND (EXISTS ( SELECT 1\n   FROM (content_versions v\n     JOIN contents c ON ((c.id = v.content_id)))\n  WHERE ((v.id = attachments.content_version_id) AND (v.status = 'DRAFT'::content_state) AND (c.creator_id = jkc_user()) AND (c.archived_at IS NULL)))))"
+    },
+    {
+      "tablename": "attachments",
+      "policyname": "attachment_read",
+      "cmd": "SELECT",
+      "qual": "((deleted_at IS NULL) AND jkc_version_read(content_version_id))",
+      "with_check": null
+    },
+    {
+      "tablename": "attachments",
+      "policyname": "super_admin_attachment_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(jkc_super_admin() AND (uploaded_by = jkc_user()) AND (deleted_at IS NULL) AND (section_key IS NULL) AND (EXISTS ( SELECT 1\n   FROM (content_versions v\n     JOIN contents c ON ((c.id = v.content_id)))\n  WHERE ((v.id = attachments.content_version_id) AND (v.status = 'DRAFT'::content_state) AND (c.archived_at IS NULL)))))"
+    },
+    {
+      "tablename": "audit_logs",
+      "policyname": "audit_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(actor_id = jkc_user())"
+    },
+    {
+      "tablename": "content_acl",
+      "policyname": "acl_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM contents c\n  WHERE (c.id = content_acl.content_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "content_processes",
+      "policyname": "process_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM contents c\n  WHERE (c.id = content_processes.content_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "content_tags",
+      "policyname": "tag_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM contents c\n  WHERE (c.id = content_tags.content_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "content_versions",
+      "policyname": "version_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((created_by = jkc_user()) AND (status = 'DRAFT'::content_state) AND (EXISTS ( SELECT 1\n   FROM contents c\n  WHERE ((c.id = content_versions.content_id) AND (c.creator_id = jkc_user())))))"
+    },
+    {
+      "tablename": "content_versions",
+      "policyname": "version_read",
+      "cmd": "SELECT",
+      "qual": "jkc_version_read(id)",
+      "with_check": null
+    },
+    {
+      "tablename": "content_versions",
+      "policyname": "version_update",
+      "cmd": "UPDATE",
+      "qual": "(((status = 'DRAFT'::content_state) AND (created_by = jkc_user())) OR ((status = 'PENDING'::content_state) AND jkc_review(content_id)))",
+      "with_check": "(((status = 'PENDING'::content_state) AND (created_by = jkc_user())) OR ((status = 'APPROVED'::content_state) AND (approved_by = jkc_user()) AND jkc_review(content_id)))"
+    },
+    {
+      "tablename": "contents",
+      "policyname": "content_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((creator_id = jkc_user()) AND (kind = 'ARTICLE'::text) AND (visibility = 'DEPARTMENT'::visibility_level) AND (owner_department_id = ( SELECT users.department_id\n   FROM users\n  WHERE (users.id = jkc_user()))) AND (current_published_version_id IS NULL))"
+    },
+    {
+      "tablename": "contents",
+      "policyname": "content_read",
+      "cmd": "SELECT",
+      "qual": "((creator_id = jkc_user()) OR ((current_published_version_id IS NOT NULL) AND jkc_acl_for(id, jkc_user())) OR jkc_review(id))",
+      "with_check": null
+    },
+    {
+      "tablename": "contents",
+      "policyname": "content_update",
+      "cmd": "UPDATE",
+      "qual": "((creator_id = jkc_user()) OR jkc_review(id))",
+      "with_check": "((creator_id = jkc_user()) OR jkc_review(id))"
+    },
+    {
+      "tablename": "contents",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "course_assignments",
+      "policyname": "learning_read",
+      "cmd": "SELECT",
+      "qual": "(user_id = jkc_user())",
+      "with_check": null
+    },
+    {
+      "tablename": "course_assignments",
+      "policyname": "learning_update",
+      "cmd": "UPDATE",
+      "qual": "(user_id = jkc_user())",
+      "with_check": "(user_id = jkc_user())"
+    },
+    {
+      "tablename": "course_versions",
+      "policyname": "course_version_read",
+      "cmd": "SELECT",
+      "qual": "jkc_assigned(id)",
+      "with_check": null
+    },
+    {
+      "tablename": "course_versions",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "courses",
+      "policyname": "course_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM course_versions v\n  WHERE ((v.course_id = courses.id) AND jkc_assigned(v.id))))",
+      "with_check": null
+    },
+    {
+      "tablename": "courses",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "incident_guide_links",
+      "policyname": "guide_link_read",
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM incident_solutions s\n  WHERE ((s.id = incident_guide_links.solution_id) AND jkc_incident_read(s.incident_id)))) AND (EXISTS ( SELECT 1\n   FROM content_versions v\n  WHERE ((v.content_id = incident_guide_links.content_id) AND jkc_version_read(v.id)))))",
+      "with_check": null
+    },
+    {
+      "tablename": "incident_occurrences",
+      "policyname": "occurrence_read",
+      "cmd": "SELECT",
+      "qual": "jkc_incident_read(incident_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "incident_solutions",
+      "policyname": "solution_read",
+      "cmd": "SELECT",
+      "qual": "jkc_incident_read(incident_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "incidents",
+      "policyname": "incident_read",
+      "cmd": "SELECT",
+      "qual": "jkc_incident_read(id)",
+      "with_check": null
+    },
+    {
+      "tablename": "lesson_progress",
+      "policyname": "progress_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM (course_assignments a\n     JOIN lessons l ON ((l.course_version_id = a.course_version_id)))\n  WHERE ((a.id = lesson_progress.assignment_id) AND (a.user_id = jkc_user()) AND (l.id = lesson_progress.lesson_id) AND (COALESCE(a.starts_at, now()) <= now()))))"
+    },
+    {
+      "tablename": "lesson_progress",
+      "policyname": "progress_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM course_assignments a\n  WHERE ((a.id = lesson_progress.assignment_id) AND (a.user_id = jkc_user()))))",
+      "with_check": null
+    },
+    {
+      "tablename": "lesson_progress",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "lessons",
+      "policyname": "lesson_read",
+      "cmd": "SELECT",
+      "qual": "(jkc_assigned(course_version_id) AND (EXISTS ( SELECT 1\n   FROM course_assignments a\n  WHERE ((a.course_version_id = lessons.course_version_id) AND (a.user_id = jkc_user()) AND (COALESCE(a.starts_at, now()) <= now())))))",
+      "with_check": null
+    },
+    {
+      "tablename": "lessons",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "notifications",
+      "policyname": "notification_read",
+      "cmd": "UPDATE",
+      "qual": "((user_id = jkc_user()) AND jkc_notification_visible(source_kind, source_id, type))",
+      "with_check": "((user_id = jkc_user()) AND jkc_notification_visible(source_kind, source_id, type))"
+    },
+    {
+      "tablename": "notifications",
+      "policyname": "notification_select",
+      "cmd": "SELECT",
+      "qual": "((user_id = jkc_user()) AND jkc_notification_visible(source_kind, source_id, type))",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_attempts",
+      "policyname": "attempt_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((submitted_at IS NULL) AND (score IS NULL) AND (passed IS NULL) AND (EXISTS ( SELECT 1\n   FROM course_assignments a\n  WHERE ((a.id = quiz_attempts.assignment_id) AND (a.user_id = jkc_user()) AND (COALESCE(a.starts_at, now()) <= now())))))"
+    },
+    {
+      "tablename": "quiz_attempts",
+      "policyname": "attempt_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM course_assignments a\n  WHERE ((a.id = quiz_attempts.assignment_id) AND (a.user_id = jkc_user()))))",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_attempts",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_options",
+      "policyname": "option_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM quiz_questions q\n  WHERE ((q.id = quiz_options.question_id) AND jkc_assigned(q.course_version_id))))",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_options",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_questions",
+      "policyname": "question_read",
+      "cmd": "SELECT",
+      "qual": "(jkc_assigned(course_version_id) AND (EXISTS ( SELECT 1\n   FROM course_assignments a\n  WHERE ((a.course_version_id = quiz_questions.course_version_id) AND (a.user_id = jkc_user()) AND (COALESCE(a.starts_at, now()) <= now())))))",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_questions",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_responses",
+      "policyname": "response_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM quiz_attempts a\n  WHERE (a.id = quiz_responses.attempt_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "quiz_responses",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "reading_acks",
+      "policyname": "ack_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM ((reading_assignments a\n     JOIN content_versions v ON ((v.id = a.version_id)))\n     JOIN contents c ON ((c.id = v.content_id)))\n  WHERE ((a.id = reading_acks.assignment_id) AND (a.user_id = jkc_user()) AND (v.status = 'APPROVED'::content_state) AND (c.current_published_version_id = v.id) AND jkc_acl_for(c.id, jkc_user()))))"
+    },
+    {
+      "tablename": "reading_acks",
+      "policyname": "ack_read",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM reading_assignments a\n  WHERE ((a.id = reading_acks.assignment_id) AND (a.user_id = jkc_user()))))",
+      "with_check": null
+    },
+    {
+      "tablename": "reading_acks",
+      "policyname": "super_admin_read",
+      "cmd": "SELECT",
+      "qual": "jkc_super_admin()",
+      "with_check": null
+    },
+    {
+      "tablename": "reading_assignments",
+      "policyname": "reading_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = reading_assignments.user_id) AND u.is_active AND jkc_head(u.department_id)))) AND (EXISTS ( SELECT 1\n   FROM (content_versions v\n     JOIN contents c ON ((c.id = v.content_id)))\n  WHERE ((v.id = reading_assignments.version_id) AND (c.kind = 'DOCUMENT'::text) AND (v.status = 'APPROVED'::content_state) AND (c.current_published_version_id = v.id) AND jkc_acl_for(c.id, reading_assignments.user_id)))))"
+    },
+    {
+      "tablename": "reading_assignments",
+      "policyname": "reading_read",
+      "cmd": "SELECT",
+      "qual": "((user_id = jkc_user()) OR (EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = reading_assignments.user_id) AND jkc_head(u.department_id)))))",
+      "with_check": null
+    },
+    {
+      "tablename": "training_assets",
+      "policyname": "training_asset_read",
+      "cmd": "SELECT",
+      "qual": "((deleted_at IS NULL) AND (lesson_id IS NOT NULL) AND jkc_training_asset_read(course_version_id))",
+      "with_check": null
+    },
+    {
+      "tablename": "training_certificates",
+      "policyname": "certificate_read",
+      "cmd": "SELECT",
+      "qual": "jkc_certificate_read(user_id, course_version_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "user_roles",
+      "policyname": "user_role_insert",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(jkc_tech_admin() AND (scope_department_id IS NULL) AND (role_id = ( SELECT roles.id\n   FROM roles\n  WHERE (roles.code = 'EMPLOYEE'::text))))"
+    },
+    {
+      "tablename": "user_roles",
+      "policyname": "user_role_read",
+      "cmd": "SELECT",
+      "qual": "(user_id = jkc_user())",
+      "with_check": null
+    },
+    {
+      "tablename": "version_tags",
+      "policyname": "version_tag_read",
+      "cmd": "SELECT",
+      "qual": "jkc_version_read(version_id)",
+      "with_check": null
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "alembic_version",
+      "indexname": "alembic_version_pkc",
+      "indexdef": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+    },
+    {
+      "tablename": "answers",
+      "indexname": "answers_pkey",
+      "indexdef": "CREATE UNIQUE INDEX answers_pkey ON public.answers USING btree (id)"
+    },
+    {
+      "tablename": "approval_events",
+      "indexname": "approval_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX approval_events_pkey ON public.approval_events USING btree (id)"
+    },
+    {
+      "tablename": "approvals",
+      "indexname": "approvals_pkey",
+      "indexdef": "CREATE UNIQUE INDEX approvals_pkey ON public.approvals USING btree (id)"
+    },
+    {
+      "tablename": "approvals",
+      "indexname": "approvals_version_id_key",
+      "indexdef": "CREATE UNIQUE INDEX approvals_version_id_key ON public.approvals USING btree (version_id)"
+    },
+    {
+      "tablename": "attachments",
+      "indexname": "attachments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX attachments_pkey ON public.attachments USING btree (id)"
+    },
+    {
+      "tablename": "attachments",
+      "indexname": "attachments_storage_key_key",
+      "indexdef": "CREATE UNIQUE INDEX attachments_storage_key_key ON public.attachments USING btree (storage_key)"
+    },
+    {
+      "tablename": "attachments",
+      "indexname": "idx_attachments_version",
+      "indexdef": "CREATE INDEX idx_attachments_version ON public.attachments USING btree (content_version_id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "idx_audit_entity",
+      "indexdef": "CREATE INDEX idx_audit_entity ON public.audit_logs USING btree (entity_type, entity_id, created_at DESC)"
+    },
+    {
+      "tablename": "categories",
+      "indexname": "categories_pkey",
+      "indexdef": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)"
+    },
+    {
+      "tablename": "categories",
+      "indexname": "categories_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX categories_slug_key ON public.categories USING btree (slug)"
+    },
+    {
+      "tablename": "content_acl",
+      "indexname": "content_acl_pkey",
+      "indexdef": "CREATE UNIQUE INDEX content_acl_pkey ON public.content_acl USING btree (content_id, department_id)"
+    },
+    {
+      "tablename": "content_processes",
+      "indexname": "content_processes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX content_processes_pkey ON public.content_processes USING btree (content_id, process_id)"
+    },
+    {
+      "tablename": "content_tags",
+      "indexname": "content_tags_pkey",
+      "indexdef": "CREATE UNIQUE INDEX content_tags_pkey ON public.content_tags USING btree (content_id, tag_id)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "content_versions_content_id_version_number_key",
+      "indexdef": "CREATE UNIQUE INDEX content_versions_content_id_version_number_key ON public.content_versions USING btree (content_id, version_number)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "content_versions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX content_versions_pkey ON public.content_versions USING btree (id)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "idx_versions_content",
+      "indexdef": "CREATE INDEX idx_versions_content ON public.content_versions USING btree (content_id, status, version_number DESC)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "version_equipment",
+      "indexdef": "CREATE INDEX version_equipment ON public.content_versions USING btree (equipment_id) WHERE (status = 'APPROVED'::content_state)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "version_legacy_title",
+      "indexdef": "CREATE INDEX version_legacy_title ON public.content_versions USING btree (content_id) WHERE (title IS NULL)"
+    },
+    {
+      "tablename": "content_versions",
+      "indexname": "version_search_trgm",
+      "indexdef": "CREATE INDEX version_search_trgm ON public.content_versions USING gin (search_text gin_trgm_ops) WHERE (status = 'APPROVED'::content_state)"
+    },
+    {
+      "tablename": "contents",
+      "indexname": "content_code_search",
+      "indexdef": "CREATE INDEX content_code_search ON public.contents USING gin (jkc_search_fold(code) gin_trgm_ops)"
+    },
+    {
+      "tablename": "contents",
+      "indexname": "contents_code_key",
+      "indexdef": "CREATE UNIQUE INDEX contents_code_key ON public.contents USING btree (code)"
+    },
+    {
+      "tablename": "contents",
+      "indexname": "contents_pkey",
+      "indexdef": "CREATE UNIQUE INDEX contents_pkey ON public.contents USING btree (id)"
+    },
+    {
+      "tablename": "contents",
+      "indexname": "idx_contents_owner",
+      "indexdef": "CREATE INDEX idx_contents_owner ON public.contents USING btree (owner_department_id, kind)"
+    },
+    {
+      "tablename": "contents",
+      "indexname": "idx_contents_title_trgm",
+      "indexdef": "CREATE INDEX idx_contents_title_trgm ON public.contents USING gin (title gin_trgm_ops)"
+    },
+    {
+      "tablename": "course_assignments",
+      "indexname": "course_assignments_course_version_id_user_id_key",
+      "indexdef": "CREATE UNIQUE INDEX course_assignments_course_version_id_user_id_key ON public.course_assignments USING btree (course_version_id, user_id)"
+    },
+    {
+      "tablename": "course_assignments",
+      "indexname": "course_assignments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX course_assignments_pkey ON public.course_assignments USING btree (id)"
+    },
+    {
+      "tablename": "course_assignments",
+      "indexname": "idx_course_assignment_user",
+      "indexdef": "CREATE INDEX idx_course_assignment_user ON public.course_assignments USING btree (user_id, course_version_id)"
+    },
+    {
+      "tablename": "course_assignments",
+      "indexname": "report_learning_assigned",
+      "indexdef": "CREATE INDEX report_learning_assigned ON public.course_assignments USING btree (assigned_at)"
+    },
+    {
+      "tablename": "course_versions",
+      "indexname": "course_versions_course_id_version_number_key",
+      "indexdef": "CREATE UNIQUE INDEX course_versions_course_id_version_number_key ON public.course_versions USING btree (course_id, version_number)"
+    },
+    {
+      "tablename": "course_versions",
+      "indexname": "course_versions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX course_versions_pkey ON public.course_versions USING btree (id)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "courses_code_key",
+      "indexdef": "CREATE UNIQUE INDEX courses_code_key ON public.courses USING btree (code)"
+    },
+    {
+      "tablename": "courses",
+      "indexname": "courses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX courses_pkey ON public.courses USING btree (id)"
+    },
+    {
+      "tablename": "departments",
+      "indexname": "departments_code_key",
+      "indexdef": "CREATE UNIQUE INDEX departments_code_key ON public.departments USING btree (code)"
+    },
+    {
+      "tablename": "departments",
+      "indexname": "departments_odoo_external_id_key",
+      "indexdef": "CREATE UNIQUE INDEX departments_odoo_external_id_key ON public.departments USING btree (odoo_external_id)"
+    },
+    {
+      "tablename": "departments",
+      "indexname": "departments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX departments_pkey ON public.departments USING btree (id)"
+    },
+    {
+      "tablename": "equipment",
+      "indexname": "equipment_code_key",
+      "indexdef": "CREATE UNIQUE INDEX equipment_code_key ON public.equipment USING btree (code)"
+    },
+    {
+      "tablename": "equipment",
+      "indexname": "equipment_odoo_external_id_key",
+      "indexdef": "CREATE UNIQUE INDEX equipment_odoo_external_id_key ON public.equipment USING btree (odoo_external_id)"
+    },
+    {
+      "tablename": "equipment",
+      "indexname": "equipment_pkey",
+      "indexdef": "CREATE UNIQUE INDEX equipment_pkey ON public.equipment USING btree (id)"
+    },
+    {
+      "tablename": "incident_guide_links",
+      "indexname": "incident_guide_links_content_id_key",
+      "indexdef": "CREATE UNIQUE INDEX incident_guide_links_content_id_key ON public.incident_guide_links USING btree (content_id)"
+    },
+    {
+      "tablename": "incident_guide_links",
+      "indexname": "incident_guide_links_initial_version_id_key",
+      "indexdef": "CREATE UNIQUE INDEX incident_guide_links_initial_version_id_key ON public.incident_guide_links USING btree (initial_version_id)"
+    },
+    {
+      "tablename": "incident_guide_links",
+      "indexname": "incident_guide_links_pkey",
+      "indexdef": "CREATE UNIQUE INDEX incident_guide_links_pkey ON public.incident_guide_links USING btree (solution_id)"
+    },
+    {
+      "tablename": "incident_occurrences",
+      "indexname": "incident_occurrences_pkey",
+      "indexdef": "CREATE UNIQUE INDEX incident_occurrences_pkey ON public.incident_occurrences USING btree (id)"
+    },
+    {
+      "tablename": "incident_occurrences",
+      "indexname": "occurrence_dedup",
+      "indexdef": "CREATE UNIQUE INDEX occurrence_dedup ON public.incident_occurrences USING btree (incident_id, reported_by, request_key)"
+    },
+    {
+      "tablename": "incident_occurrences",
+      "indexname": "report_occurrences_time",
+      "indexdef": "CREATE INDEX report_occurrences_time ON public.incident_occurrences USING btree (incident_id, occurred_at)"
+    },
+    {
+      "tablename": "incident_solutions",
+      "indexname": "incident_solutions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX incident_solutions_pkey ON public.incident_solutions USING btree (id)"
+    },
+    {
+      "tablename": "incidents",
+      "indexname": "idx_incident_process",
+      "indexdef": "CREATE INDEX idx_incident_process ON public.incidents USING btree (process_id, equipment_id, created_at DESC)"
+    },
+    {
+      "tablename": "incidents",
+      "indexname": "incidents_code_key",
+      "indexdef": "CREATE UNIQUE INDEX incidents_code_key ON public.incidents USING btree (code)"
+    },
+    {
+      "tablename": "incidents",
+      "indexname": "incidents_pkey",
+      "indexdef": "CREATE UNIQUE INDEX incidents_pkey ON public.incidents USING btree (id)"
+    },
+    {
+      "tablename": "integration_jobs",
+      "indexname": "integration_jobs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX integration_jobs_pkey ON public.integration_jobs USING btree (id)"
+    },
+    {
+      "tablename": "lesson_progress",
+      "indexname": "lesson_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lesson_progress_pkey ON public.lesson_progress USING btree (assignment_id, lesson_id)"
+    },
+    {
+      "tablename": "lessons",
+      "indexname": "lessons_course_version_id_order_no_key",
+      "indexdef": "CREATE UNIQUE INDEX lessons_course_version_id_order_no_key ON public.lessons USING btree (course_version_id, order_no)"
+    },
+    {
+      "tablename": "lessons",
+      "indexname": "lessons_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lessons_pkey ON public.lessons USING btree (id)"
+    },
+    {
+      "tablename": "login_limits",
+      "indexname": "login_limits_pkey",
+      "indexdef": "CREATE UNIQUE INDEX login_limits_pkey ON public.login_limits USING btree (key)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "idx_notification_feed",
+      "indexdef": "CREATE INDEX idx_notification_feed ON public.notifications USING btree (user_id, created_at DESC, id DESC)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "idx_notifications_user",
+      "indexdef": "CREATE INDEX idx_notifications_user ON public.notifications USING btree (user_id, read_at, created_at DESC)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "notifications_pkey",
+      "indexdef": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+    },
+    {
+      "tablename": "notifications",
+      "indexname": "uq_notification_event",
+      "indexdef": "CREATE UNIQUE INDEX uq_notification_event ON public.notifications USING btree (user_id, event_key)"
+    },
+    {
+      "tablename": "password_resets",
+      "indexname": "password_resets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX password_resets_pkey ON public.password_resets USING btree (id)"
+    },
+    {
+      "tablename": "password_resets",
+      "indexname": "password_resets_token_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX password_resets_token_hash_key ON public.password_resets USING btree (token_hash)"
+    },
+    {
+      "tablename": "permissions",
+      "indexname": "permissions_code_key",
+      "indexdef": "CREATE UNIQUE INDEX permissions_code_key ON public.permissions USING btree (code)"
+    },
+    {
+      "tablename": "permissions",
+      "indexname": "permissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)"
+    },
+    {
+      "tablename": "production_processes",
+      "indexname": "production_processes_code_key",
+      "indexdef": "CREATE UNIQUE INDEX production_processes_code_key ON public.production_processes USING btree (code)"
+    },
+    {
+      "tablename": "production_processes",
+      "indexname": "production_processes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX production_processes_pkey ON public.production_processes USING btree (id)"
+    },
+    {
+      "tablename": "questions",
+      "indexname": "questions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX questions_pkey ON public.questions USING btree (id)"
+    },
+    {
+      "tablename": "quiz_attempts",
+      "indexname": "quiz_attempts_assignment_id_attempt_no_key",
+      "indexdef": "CREATE UNIQUE INDEX quiz_attempts_assignment_id_attempt_no_key ON public.quiz_attempts USING btree (assignment_id, attempt_no)"
+    },
+    {
+      "tablename": "quiz_attempts",
+      "indexname": "quiz_attempts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quiz_attempts_pkey ON public.quiz_attempts USING btree (id)"
+    },
+    {
+      "tablename": "quiz_attempts",
+      "indexname": "uq_open_attempt",
+      "indexdef": "CREATE UNIQUE INDEX uq_open_attempt ON public.quiz_attempts USING btree (assignment_id) WHERE (submitted_at IS NULL)"
+    },
+    {
+      "tablename": "quiz_options",
+      "indexname": "quiz_options_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quiz_options_pkey ON public.quiz_options USING btree (id)"
+    },
+    {
+      "tablename": "quiz_questions",
+      "indexname": "quiz_questions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quiz_questions_pkey ON public.quiz_questions USING btree (id)"
+    },
+    {
+      "tablename": "quiz_responses",
+      "indexname": "quiz_responses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX quiz_responses_pkey ON public.quiz_responses USING btree (attempt_id, question_id)"
+    },
+    {
+      "tablename": "reading_acks",
+      "indexname": "reading_acks_assignment_id_key",
+      "indexdef": "CREATE UNIQUE INDEX reading_acks_assignment_id_key ON public.reading_acks USING btree (assignment_id)"
+    },
+    {
+      "tablename": "reading_acks",
+      "indexname": "reading_acks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reading_acks_pkey ON public.reading_acks USING btree (id)"
+    },
+    {
+      "tablename": "reading_assignments",
+      "indexname": "idx_reading_user",
+      "indexdef": "CREATE INDEX idx_reading_user ON public.reading_assignments USING btree (user_id, version_id)"
+    },
+    {
+      "tablename": "reading_assignments",
+      "indexname": "reading_assignments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reading_assignments_pkey ON public.reading_assignments USING btree (id)"
+    },
+    {
+      "tablename": "reading_assignments",
+      "indexname": "reading_assignments_user_id_version_id_key",
+      "indexdef": "CREATE UNIQUE INDEX reading_assignments_user_id_version_id_key ON public.reading_assignments USING btree (user_id, version_id)"
+    },
+    {
+      "tablename": "reading_assignments",
+      "indexname": "report_reading_created",
+      "indexdef": "CREATE INDEX report_reading_created ON public.reading_assignments USING btree (created_at)"
+    },
+    {
+      "tablename": "role_permissions",
+      "indexname": "role_permissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (role_id, permission_id)"
+    },
+    {
+      "tablename": "roles",
+      "indexname": "roles_code_key",
+      "indexdef": "CREATE UNIQUE INDEX roles_code_key ON public.roles USING btree (code)"
+    },
+    {
+      "tablename": "roles",
+      "indexname": "roles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)"
+    },
+    {
+      "tablename": "sessions",
+      "indexname": "idx_sessions_user",
+      "indexdef": "CREATE INDEX idx_sessions_user ON public.sessions USING btree (user_id, expires_at)"
+    },
+    {
+      "tablename": "sessions",
+      "indexname": "sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX sessions_pkey ON public.sessions USING btree (id)"
+    },
+    {
+      "tablename": "sessions",
+      "indexname": "sessions_session_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX sessions_session_hash_key ON public.sessions USING btree (session_hash)"
+    },
+    {
+      "tablename": "tags",
+      "indexname": "tags_pkey",
+      "indexdef": "CREATE UNIQUE INDEX tags_pkey ON public.tags USING btree (id)"
+    },
+    {
+      "tablename": "tags",
+      "indexname": "tags_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX tags_slug_key ON public.tags USING btree (slug)"
+    },
+    {
+      "tablename": "training_assets",
+      "indexname": "training_asset_lesson",
+      "indexdef": "CREATE INDEX training_asset_lesson ON public.training_assets USING btree (lesson_id) WHERE (deleted_at IS NULL)"
+    },
+    {
+      "tablename": "training_assets",
+      "indexname": "training_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX training_assets_pkey ON public.training_assets USING btree (id)"
+    },
+    {
+      "tablename": "training_certificates",
+      "indexname": "training_certificates_assignment_id_key",
+      "indexdef": "CREATE UNIQUE INDEX training_certificates_assignment_id_key ON public.training_certificates USING btree (assignment_id)"
+    },
+    {
+      "tablename": "training_certificates",
+      "indexname": "training_certificates_pkey",
+      "indexdef": "CREATE UNIQUE INDEX training_certificates_pkey ON public.training_certificates USING btree (id)"
+    },
+    {
+      "tablename": "user_roles",
+      "indexname": "uq_user_roles_scope",
+      "indexdef": "CREATE UNIQUE INDEX uq_user_roles_scope ON public.user_roles USING btree (user_id, role_id, COALESCE(scope_department_id, '00000000-0000-0000-0000-000000000000'::uuid))"
+    },
+    {
+      "tablename": "user_roles",
+      "indexname": "user_roles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (id)"
+    },
+    {
+      "tablename": "user_roles",
+      "indexname": "user_roles_user_id_role_id_scope_department_id_key",
+      "indexdef": "CREATE UNIQUE INDEX user_roles_user_id_role_id_scope_department_id_key ON public.user_roles USING btree (user_id, role_id, scope_department_id)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_email_key",
+      "indexdef": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_employee_code_key",
+      "indexdef": "CREATE UNIQUE INDEX users_employee_code_key ON public.users USING btree (employee_code)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_odoo_external_id_key",
+      "indexdef": "CREATE UNIQUE INDEX users_odoo_external_id_key ON public.users USING btree (odoo_external_id)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_username_key",
+      "indexdef": "CREATE UNIQUE INDEX users_username_key ON public.users USING btree (username)"
+    },
+    {
+      "tablename": "version_tags",
+      "indexname": "version_tag_lookup",
+      "indexdef": "CREATE INDEX version_tag_lookup ON public.version_tags USING btree (tag_id, version_id)"
+    },
+    {
+      "tablename": "version_tags",
+      "indexname": "version_tags_pkey",
+      "indexdef": "CREATE UNIQUE INDEX version_tags_pkey ON public.version_tags USING btree (version_id, tag_id)"
+    }
+  ],
+  "functions": [
+    {
+      "proname": "jkc_user",
+      "prosecdef": false,
+      "provolatile": "s",
+      "definition": "CREATE OR REPLACE FUNCTION public.jkc_user()\n RETURNS uuid\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n SELECT nullif(current_setting('jkc.user_id',true),'')::uuid\n$function$\n"
+    },
+    {
+      "proname": "jkc_review",
+      "prosecdef": true,
+      "provolatile": "s",
+      "definition": "CREATE OR REPLACE FUNCTION public.jkc_review(cid uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM contents c WHERE c.id=cid AND c.creator_id<>jkc_user()\n AND jkc_acl_for(c.id,jkc_user()) AND ((c.kind IN ('ARTICLE','INCIDENT_GUIDE') AND jkc_head(c.owner_department_id))\n OR (c.kind='DOCUMENT' AND jkc_hr(c.owner_department_id,c.visibility='COMPANY'))))\n$function$\n"
+    },
+    {
+      "proname": "jkc_super_admin",
+      "prosecdef": true,
+      "provolatile": "s",
+      "definition": "CREATE OR REPLACE FUNCTION public.jkc_super_admin(member uuid DEFAULT jkc_user())\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n      SELECT EXISTS(SELECT 1 FROM users u JOIN user_roles ur ON ur.user_id=u.id JOIN roles r ON r.id=ur.role_id\n      WHERE u.id=member AND u.is_active AND r.code='SUPER_ADMIN' AND ur.scope_department_id IS NULL)\n     $function$\n"
+    },
+    {
+      "proname": "jkc_version_read",
+      "prosecdef": true,
+      "provolatile": "s",
+      "definition": "CREATE OR REPLACE FUNCTION public.jkc_version_read(vid uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM content_versions v JOIN contents c ON c.id=v.content_id WHERE v.id=vid AND c.archived_at IS NULL\n AND (jkc_super_admin() OR (c.creator_id=jkc_user()) OR (v.status='APPROVED' AND jkc_acl_for(c.id,jkc_user()))\n OR (v.status='PENDING' AND jkc_review(c.id) AND EXISTS(SELECT 1 FROM approvals a WHERE a.version_id=v.id AND\n (a.assigned_user_id IS NULL OR a.assigned_user_id=jkc_user())))))\n$function$\n"
+    },
+    {
+      "proname": "jkc_acl_for",
+      "prosecdef": true,
+      "provolatile": "s",
+      "definition": "CREATE OR REPLACE FUNCTION public.jkc_acl_for(cid uuid, actor uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM contents c JOIN users u ON u.id=actor WHERE c.id=cid AND c.archived_at IS NULL AND u.is_active AND\n (jkc_super_admin(actor) OR c.visibility='COMPANY' OR (c.visibility='DEPARTMENT' AND c.owner_department_id=u.department_id)\n OR (c.visibility='CROSS_DEPARTMENT' AND EXISTS(SELECT 1 FROM content_acl a WHERE a.content_id=c.id AND a.department_id=u.department_id))\n OR (c.visibility='RESTRICTED' AND c.creator_id=u.id)))\n$function$\n"
+    }
+  ],
+  "position_columns": [],
+  "runtime": {
+    "current_user": "jkc_runtime",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false
+  },
+  "unscoped_contents": 0
+}

@@ -1,0 +1,10 @@
+{
+  "contents": 100,
+  "versions": 113,
+  "approved": 67,
+  "pending": 17,
+  "drafts": 29,
+  "restricted": 25,
+  "seed_seconds": 0.664,
+  "scope": "synthetic-only; existing guards enabled; no policy/grant changes"
+}
