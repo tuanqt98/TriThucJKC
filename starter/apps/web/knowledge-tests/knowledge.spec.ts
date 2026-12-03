@@ -3,6 +3,7 @@ import { test, expect, request, type Page } from "@playwright/test";
 import { createArticles } from "./fixture";
 
 const password = process.env.UI_DEMO_PASSWORD || "";
+const libraryRoute = "**/api/v1/library?**";
 const uat = process.env.UI_UAT_FIXTURES
   ? JSON.parse(readFileSync(process.env.UI_UAT_FIXTURES, "utf8"))
   : null;
@@ -116,8 +117,8 @@ test("UI-05: dữ liệu thật, tìm kiếm có/không kết quả, URL, không
     await expect(count(page)).toHaveText(`Tìm thấy 1 kết quả cho “${q}”`);
     await expect(cards(page)).toHaveCount(1);
   }
-  await expect(page.getByLabel("Lọc thiết bị")).toHaveCount(0);
-  await expect(page.getByLabel("Lọc thẻ")).toHaveCount(0);
+  await expect(page.getByLabel("Lọc thiết bị", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Lọc thẻ", { exact: true })).toBeVisible();
 
   await searchBox(page).fill(`khongtontai${Date.now()}`);
   await expect(
@@ -132,7 +133,8 @@ test("UI-05: dữ liệu thật, tìm kiếm có/không kết quả, URL, không
 test("UI-05: bộ lọc công đoạn + loại + bộ phận, xóa bộ lọc, phân trang và quay lại từ bài viết", async ({
   page,
 }, info) => {
-  await seed(info.project.name);
+  // A fresh run must have more than the server's 12-item page size.
+  await seed(info.project.name, Array(13).fill("approved"));
   await login(page);
   const processes: { id: string; code: string }[] = await (
     await page.request.get("/api/v1/processes")
@@ -173,7 +175,7 @@ test("UI-05: bộ lọc công đoạn + loại + bộ phận, xóa bộ lọc, p
   await expect(page).toHaveURL(/\/knowledge$/);
 
   // Page 2, open an article, Back restores page + list.
-  test.skip(all <= 8, "Cần hơn 8 bài để kiểm tra phân trang.");
+  expect(all).toBeGreaterThan(12);
   await page.getByRole("button", { name: "Trang sau" }).click();
   await expect(page.getByText(/^Trang 2\//)).toBeVisible();
   await expect(page).toHaveURL(/page=2/);
@@ -246,7 +248,7 @@ test("UI-05: loading, rỗng, lỗi + thử lại, 403 và gõ nhanh không hi�
 
   let release: () => void = () => {};
   const gate = new Promise<void>((r) => (release = r));
-  await page.route("**/api/v1/articles?q=*", async (route) => {
+  await page.route(libraryRoute, async (route) => {
     await gate;
     await route.continue();
   });
@@ -256,21 +258,25 @@ test("UI-05: loading, rỗng, lỗi + thử lại, 403 và gõ nhanh không hi�
   ).toBeVisible();
   release();
   await ready(page);
-  await page.unroute("**/api/v1/articles?q=*");
+  await page.unroute(libraryRoute);
 
+  const emptyResponse = await page.request.get(
+    `/api/v1/library?kind=KNOWLEDGE&q=ui05empty${Date.now()}`,
+  );
+  expect(emptyResponse.ok()).toBeTruthy();
+  const emptyPage = await emptyResponse.json();
+  expect(emptyPage.total).toBe(0);
   const empty = (route: import("@playwright/test").Route) =>
-    route.fulfill({ json: { items: [], total: 0, page: 1, pageSize: 100 } });
-  await page.route("**/api/v1/articles?q=*", empty);
-  await page.route("**/api/v1/incidents?q=*", empty);
+    route.fulfill({ json: emptyPage });
+  await page.route(libraryRoute, empty);
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Chưa có bài tri thức được duyệt" }),
   ).toBeVisible();
-  await page.unroute("**/api/v1/articles?q=*");
-  await page.unroute("**/api/v1/incidents?q=*");
+  await page.unroute(libraryRoute);
 
   let fail = true;
-  await page.route("**/api/v1/articles?q=*", (route) =>
+  await page.route(libraryRoute, (route) =>
     fail
       ? route.fulfill({
           status: 500,
@@ -286,9 +292,9 @@ test("UI-05: loading, rỗng, lỗi + thử lại, 403 và gõ nhanh không hi�
   await page.getByRole("button", { name: "Thử lại" }).click();
   await ready(page);
   await expect(count(page)).toHaveText(/bài đã duyệt$/);
-  await page.unroute("**/api/v1/articles?q=*");
+  await page.unroute(libraryRoute);
 
-  await page.route("**/api/v1/articles?q=*", (route) =>
+  await page.route(libraryRoute, (route) =>
     route.fulfill({
       status: 403,
       json: { error: { code: "FORBIDDEN", message: "Không đủ quyền." } },
@@ -298,12 +304,12 @@ test("UI-05: loading, rỗng, lỗi + thử lại, 403 và gõ nhanh không hi�
   await expect(
     page.getByRole("heading", { name: "Bạn không có quyền xem kho tri thức" }),
   ).toBeVisible();
-  await page.unroute("**/api/v1/articles?q=*");
+  await page.unroute(libraryRoute);
 
   // Rapid typing: the slow response for the first keyword must not replace the newer result.
   await page.goto("/knowledge");
   await ready(page);
-  await page.route("**/api/v1/articles?q=*", async (route) => {
+  await page.route(libraryRoute, async (route) => {
     if (route.request().url().includes("cham-cham"))
       await new Promise((r) => setTimeout(r, 1500));
     await route.continue();

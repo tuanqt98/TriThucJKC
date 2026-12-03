@@ -1,0 +1,15 @@
+[
+  {
+    "suite": "login",
+    "code": 1,
+    "seconds": 13.745,
+    "stats": {
+      "startTime": "2026-12-03T04:51:01.473Z",
+      "duration": 12705.635999999999,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 5,
+      "flaky": 0
+    }
+  }
+]

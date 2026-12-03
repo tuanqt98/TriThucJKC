@@ -15,9 +15,9 @@
     "sha256": "40a88165c0334c26f4d4379b05bc9c7843ccbfc19210788aa8f445b49c17ff9e"
   },
   {
-    "file": "images-before.json",
-    "bytes": 55161,
-    "sha256": "851206b650ff41a13a938f90edb2cacfa2bf1096aa96895f36786c28182ccdc8"
+    "file": "fe-paired-summary.json",
+    "bytes": 1346,
+    "sha256": "9f33161241e53fc69757575d725380a3d2e8050b51cf701018b30f8507d98250"
   },
   {
     "file": "images-after.json",
@@ -25,8 +25,63 @@
     "sha256": "ff3a818220616a6b0762694607bd1c3fcaf2a6b944a8ea4aa37e0711e3046571"
   },
   {
-    "file": "fe-paired-summary.json",
-    "bytes": 1346,
-    "sha256": "9f33161241e53fc69757575d725380a3d2e8050b51cf701018b30f8507d98250"
+    "file": "images-before.json",
+    "bytes": 55161,
+    "sha256": "851206b650ff41a13a938f90edb2cacfa2bf1096aa96895f36786c28182ccdc8"
+  },
+  {
+    "file": "ui-article-isolation.json",
+    "bytes": 179,
+    "sha256": "26c17b2ff2deb6b20bfb9fa86b711f5593ba27d56e46ae8344e6090ec744fcba"
+  },
+  {
+    "file": "ui-before-exact-label-refresh.json",
+    "bytes": 1265,
+    "sha256": "0427c46fa81d126aba2a325723afaf837f9304a78e0a9100d9c4a250eabe0863"
+  },
+  {
+    "file": "ui-before-incident-label-refresh.json",
+    "bytes": 230,
+    "sha256": "751b9842b5367afa29f80f574266bc535736669fa6d716a197a508238bf4f6dc"
+  },
+  {
+    "file": "ui-before-knowledge-test-refresh.json",
+    "bytes": 1264,
+    "sha256": "3dd97253c94b1c984a7a7ffc1357b0e98cbad566b8b7d8abb119ec794f7fea67"
+  },
+  {
+    "file": "ui-before-library-test-refresh.json",
+    "bytes": 753,
+    "sha256": "cc7d30827070b1e8576425711af347cbc02db0fde41bb7d2bbc93d4ed296bac6"
+  },
+  {
+    "file": "ui-before-loading-assertion-refresh.json",
+    "bytes": 761,
+    "sha256": "8cd90ef01c1a222d658578a31ac7f69915078480bcb1b4225887e271400e4ed5"
+  },
+  {
+    "file": "ui-before-notification-test-refresh.json",
+    "bytes": 503,
+    "sha256": "100faa2acdcc2ffc2038c9bd9caa4ca95b2e15ba1650596fbfe6ca775f4fc955"
+  },
+  {
+    "file": "ui-before-recurrence-label-refresh.json",
+    "bytes": 230,
+    "sha256": "532d2f6754088114bb79fe2e18d4058400ab55201e5680d877d7b0abd3160511"
+  },
+  {
+    "file": "ui-final-summary.json",
+    "bytes": 3162,
+    "sha256": "841d0dbaccb2eb7136d0916292d540db6868edc377c14916dec655815689711e"
+  },
+  {
+    "file": "ui-initial-http.json",
+    "bytes": 258,
+    "sha256": "c2bf8dfc60ed4fe70c0597ebd20774fdcbe7ce221dcb80849ec9d81c2e9d505d"
+  },
+  {
+    "file": "ui-tls-verification.json",
+    "bytes": 192,
+    "sha256": "4a31e8b77d362533aefc55602b33fa468ecd68d56ddaf7112e450c5807325cb6"
   }
 ]

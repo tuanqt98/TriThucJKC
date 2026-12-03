@@ -16,4 +16,3 @@ deploy/backups/
 /artifacts/
 .DS_Store
 /debug.log
-/debug.log

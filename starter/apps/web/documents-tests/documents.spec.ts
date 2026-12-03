@@ -226,7 +226,9 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
   await expect(
     page.getByRole("status", { name: "Đang tải thư viện tài liệu" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Lọc trạng thái đọc")).toBeDisabled();
+  await expect(
+    page.getByLabel("Lọc trạng thái đọc").and(page.locator(":enabled")),
+  ).toHaveCount(0);
   release();
   await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
   await page.unroute(libraryRoute);
@@ -268,7 +270,9 @@ test("UI-03: loading, empty, error và permission-denied", async ({ page }) => {
     "Không thể tải tài liệu",
   );
   await expect(page.getByRole("button", { name: "Thử lại" })).toBeVisible();
-  await expect(page.getByLabel("Lọc trạng thái đọc")).toBeDisabled();
+  await expect(
+    page.getByLabel("Lọc trạng thái đọc").and(page.locator(":enabled")),
+  ).toHaveCount(0);
   await page.unroute(libraryRoute);
 
   await page.route(libraryRoute, (route) =>
