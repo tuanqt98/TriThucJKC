@@ -5188,6 +5188,247 @@ paths:
           description: Service Unavailable
       security:
       - sessionCookie: []
+  /api/v1/admin/users/import/template:
+    get:
+      tags:
+      - Administration
+      summary: Template
+      operationId: template_api_v1_admin_users_import_template_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+  /api/v1/admin/users/import/preview:
+    post:
+      tags:
+      - Administration
+      summary: Import Preview
+      operationId: import_preview_api_v1_admin_users_import_preview_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_import_preview_api_v1_admin_users_import_preview_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportPreview'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
+  /api/v1/admin/users/import:
+    post:
+      tags:
+      - Administration
+      summary: Import Users
+      operationId: import_users_api_v1_admin_users_import_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_import_users_api_v1_admin_users_import_post'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Phải bằng APP_ORIGIN.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Lấy từ login hoặc auth/me.
   /api/v1/document-categories:
     get:
       tags:
@@ -7443,6 +7684,31 @@ components:
       - question
       - options
       title: AuthorQuestion
+    Body_import_preview_api_v1_admin_users_import_preview_post:
+      properties:
+        file:
+          type: string
+          format: binary
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_import_preview_api_v1_admin_users_import_preview_post
+    Body_import_users_api_v1_admin_users_import_post:
+      properties:
+        file:
+          type: string
+          format: binary
+          title: File
+        fingerprint:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+          title: Fingerprint
+      type: object
+      required:
+      - file
+      - fingerprint
+      title: Body_import_users_api_v1_admin_users_import_post
     Body_upload_api_v1_content_versions__id__attachments_post:
       properties:
         file:
@@ -8384,6 +8650,69 @@ components:
       required:
       - status
       title: Health
+    ImportPreview:
+      properties:
+        fingerprint:
+          type: string
+          title: Fingerprint
+        total:
+          type: integer
+          title: Total
+        valid:
+          type: integer
+          title: Valid
+        can_import:
+          type: boolean
+          title: Can Import
+        rows:
+          items:
+            $ref: '#/components/schemas/ImportRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - fingerprint
+      - total
+      - valid
+      - can_import
+      - rows
+      title: ImportPreview
+    ImportRow:
+      properties:
+        row:
+          type: integer
+          title: Row
+        username:
+          type: string
+          title: Username
+        employee_code:
+          type: string
+          title: Employee Code
+        full_name:
+          type: string
+          title: Full Name
+        department_code:
+          type: string
+          title: Department Code
+        department_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Department Name
+        errors:
+          items:
+            type: string
+          type: array
+          title: Errors
+      type: object
+      required:
+      - row
+      - username
+      - employee_code
+      - full_name
+      - department_code
+      - errors
+      title: ImportRow
     IncidentInput:
       properties:
         title:

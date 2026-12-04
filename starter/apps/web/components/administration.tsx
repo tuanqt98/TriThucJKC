@@ -7,6 +7,7 @@ import { api, ApiError, hasRole, type User } from "./api";
 import { AppFrame } from "./app-frame";
 import { Icon } from "./icon";
 import styles from "./administration.module.css";
+import { UserImport } from "./user-import";
 
 type Role = {
   code: string;
@@ -76,6 +77,7 @@ export function Administration() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [editor, setEditor] = useState<Editor | null>(null);
+  const [importing, setImporting] = useState(false);
   const saving = useRef(false);
   const admin = hasRole(user, "TECH_ADMIN");
 
@@ -294,6 +296,15 @@ export function Administration() {
             <div
               className={`${styles.layout} ${editor ? styles.withEditor : ""}`}
             >
+              {importing && admin && user && (
+                <div style={{ gridColumn: "1 / -1", minWidth: 0 }}>
+                  <UserImport
+                    user={user}
+                    onClose={() => setImporting(false)}
+                    onImported={() => setRefresh((value) => value + 1)}
+                  />
+                </div>
+              )}
               <section className={styles.card} aria-busy={loading}>
                 {tab === "users" && (
                   <>
@@ -306,14 +317,26 @@ export function Administration() {
                             : "Đang tải dữ liệu…"}
                         </p>
                       </div>
-                      <button
-                        className={styles.primary}
-                        disabled={!admin || busy || loading}
-                        onClick={() => openEditor({ kind: "user" })}
-                      >
-                        <Icon name="plus" />
-                        Tạo tài khoản
-                      </button>
+                      <div className={styles.accountActions}>
+                        <button
+                          className={styles.secondary}
+                          disabled={!admin || busy || loading}
+                          onClick={() => {
+                            setEditor(null);
+                            setImporting(true);
+                          }}
+                        >
+                          Nhập từ Excel
+                        </button>
+                        <button
+                          className={styles.primary}
+                          disabled={!admin || busy || loading}
+                          onClick={() => openEditor({ kind: "user" })}
+                        >
+                          <Icon name="plus" />
+                          Tạo tài khoản
+                        </button>
+                      </div>
                     </div>
                     <form className={styles.filters} onSubmit={search}>
                       <label className={styles.search}>

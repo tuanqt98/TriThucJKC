@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, hasRole, type User } from "./api";
 import { AttachmentsPanel } from "./sprint01";
 import { ReadingManager } from "./reading-manager";
@@ -63,6 +63,7 @@ export function Authoring() {
   const [user, setUser] = useState<User | null>(null);
   const [rows, setRows] = useState<Version[]>([]);
   const [selected, setSelected] = useState<Version | null>(null);
+  const selectionRef = useRef<Version | null>(null);
   const [processes, setProcesses] = useState<{ id: string; name: string }[]>(
     [],
   );
@@ -84,43 +85,20 @@ export function Authoring() {
   const [createVisibility, setCreateVisibility] = useState("DEPARTMENT");
   const load = useCallback(async () => {
     const [me, items, stages] = await Promise.all([
-      api<User>("/auth/me"),
+      api<User>("/auth/me").then((me) => {
+        setUser(me);
+        return me;
+      }),
       api<Version[]>("/workspace/contents"),
       api<{ id: string; name: string }[]>("/processes"),
     ]);
     setUser(me);
     setRows(items);
-    const chosen = target ? items.find((v) => v.id === target) : null;
-    if (chosen) {
-      setTitle(chosen.title);
-      setText(
-        typeof chosen.body.text === "string"
-          ? chosen.body.text
-          : JSON.stringify(chosen.body, null, 2),
-      );
-      setProcess(chosen.process_id || "");
-      setEquipment(chosen.equipment_id || "");
-      setTags(chosen.tag_ids || []);
-    }
-    if (target)
-      setSelected((current) =>
-        current?.id === target
-          ? current
-          : items.find((v) => v.id === target) || null,
-      );
     setProcesses(stages);
     return items;
-  }, [target]);
-  useEffect(() => {
-    Promise.resolve()
-      .then(load)
-      .catch((e) => {
-        if (e instanceof ApiError && e.status === 401) router.replace("/login");
-        else setError(e.message);
-      })
-      .finally(() => setLoading(false));
-  }, [load, router]);
-  function choose(v: Version) {
+  }, []);
+  const choose = useCallback((v: Version) => {
+    selectionRef.current = v;
     setSelected(v);
     setEquipment(v.equipment_id || "");
     setTags(v.tag_ids || []);
@@ -134,7 +112,37 @@ export function Authoring() {
     setRemark("");
     setError("");
     setNotice("");
-  }
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const initialSelection = selectionRef.current;
+    Promise.resolve()
+      .then(load)
+      .then((items) => {
+        // Refresh the list without resetting an editor already opened by create,
+        // save, or a manual selection while this request was in flight.
+        if (
+          active &&
+          target &&
+          selectionRef.current === initialSelection &&
+          selectionRef.current?.id !== target
+        ) {
+          const chosen = items.find((v) => v.id === target);
+          if (chosen) choose(chosen);
+        }
+      })
+      .catch((e) => {
+        if (!active) return;
+        if (e instanceof ApiError && e.status === 401) router.replace("/login");
+        else setError(e.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [load, target, router, choose]);
   async function act(action: string) {
     if (!selected || !user) return;
     setBusy(true);
@@ -171,7 +179,10 @@ export function Authoring() {
       const items = await api<Version[]>("/workspace/contents");
       const updated = items.find((v) => v.version_id === result.version_id);
       if (updated) choose(updated);
-      else setSelected(null);
+      else {
+        selectionRef.current = null;
+        setSelected(null);
+      }
       setNotice(
         "Đã lưu thay đổi và nhật ký. Lịch sử phiên bản cũ được giữ nguyên.",
       );
@@ -191,6 +202,7 @@ export function Authoring() {
     });
   }
   function newDraft() {
+    selectionRef.current = null;
     setSelected(null);
     setError("");
     setNotice("");
