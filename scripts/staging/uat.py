@@ -118,7 +118,7 @@ passed = (
     browser.returncode == 0
     and stats["unexpected"] == 0
     and stats["skipped"] == 0
-    and stats["expected"] == 30
+    and stats["expected"] == 42
 )
 output = {
     "result": "PASS" if passed else "FAIL",
