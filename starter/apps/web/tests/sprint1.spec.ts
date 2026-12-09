@@ -179,7 +179,30 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await form.getByLabel("Loại nội dung").selectOption("ARTICLE");
   await form.getByLabel("Tiêu đề", { exact: true }).fill(article);
   await form.getByLabel("Nội dung", { exact: true }).fill("Bản đầu DEMO");
+  // Hold the URL-target refresh after create until the user has started editing.
+  // Its older snapshot must not overwrite the text or clear the chosen process.
+  let workspaceLoads = 0;
+  let releaseRefresh!: () => void;
+  let refreshReady!: () => void;
+  const refreshGate = new Promise<void>((resolve) => {
+    releaseRefresh = resolve;
+  });
+  const refreshStarted = new Promise<void>((resolve) => {
+    refreshReady = resolve;
+  });
+  const workspaceRoute = "**/api/v1/workspace/contents";
+  await page.route(workspaceRoute, async (route) => {
+    if (route.request().method() !== "GET" || ++workspaceLoads !== 2) {
+      await route.continue();
+      return;
+    }
+    const response = await route.fetch();
+    refreshReady();
+    await refreshGate;
+    await route.fulfill({ response });
+  });
   await form.getByRole("button", { name: "Tạo bản nháp", exact: true }).click();
+  await refreshStarted;
   await page
     .getByRole("button")
     .filter({ has: page.locator("strong", { hasText: article }) })
@@ -188,15 +211,54 @@ test("Sprint 1: HR ban hành/giao đọc, sửa tri thức, hồ sơ sự cố v
   await page
     .getByRole("combobox", { name: "Công đoạn", exact: true })
     .selectOption({ label: "In offset" });
+  const refreshed = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/v1/workspace/contents") &&
+      response.request().method() === "GET",
+  );
+  releaseRefresh();
+  await (await refreshed).finished();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  await expect(page.getByLabel("Nội dung phiên bản")).toHaveValue(
+    "Bản sửa DEMO",
+  );
+  await expect(
+    page.getByRole("combobox", { name: "Công đoạn", exact: true }),
+  ).toHaveValue(/.+/);
+  await page.unroute(workspaceRoute);
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/v1/workspace/contents") &&
+      response.request().method() === "PUT",
+  );
   await page
     .getByRole("button", { name: "Lưu chỉnh sửa", exact: true })
     .click();
+  const savedResponse = await saved;
+  expect(savedResponse.ok()).toBeTruthy();
+  const savedPayload = savedResponse.request().postDataJSON();
+  expect(savedPayload.body.text).toBe("Bản sửa DEMO");
+  expect(savedPayload.process_id).toBeTruthy();
   await expect(
     page.getByRole("status").filter({ hasText: "Đã lưu thay đổi" }),
   ).toBeVisible();
+  const submitted = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/v1/workspace/contents/submit") &&
+      response.request().method() === "POST",
+  );
   await page
     .getByRole("button", { name: "Gửi duyệt bản đã lưu", exact: true })
     .click();
+  expect((await submitted).ok()).toBeTruthy();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Đã lưu thay đổi" }),
+  ).toBeVisible();
   await screenshot(page, `authoring-${info.project.name}`);
   await logout(page);
   await login(page, "head");

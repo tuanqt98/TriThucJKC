@@ -96,6 +96,8 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  height: 46px;
+  align-self: start;
   background: white;
   border: 1px solid #d6e2ef;
   border-radius: 10px;
@@ -148,6 +150,15 @@
   color: white;
   font-weight: 700;
   padding: 0 22px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.classification {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.classification > div {
+  margin: 0;
 }
 .share {
   display: inline-flex;

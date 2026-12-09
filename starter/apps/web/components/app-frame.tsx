@@ -1,8 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, type ReactNode, type FormEvent } from "react";
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+  type FormEvent,
+} from "react";
 import { Icon } from "./icon";
 import { hasRole, type User } from "./api";
+import { navigationSession } from "./navigation-session";
 import styles from "./app-frame.module.css";
 import {
   useNotifications,
@@ -40,9 +47,10 @@ const links = [
   ["/admin/users", "Quản trị nhân sự", "team"],
   ["/admin/taxonomy", "Thẻ & thiết bị", "tag"],
   ["/reports", "Báo cáo quản lý", "approval"],
+  ["/help", "Hướng dẫn sử dụng", "knowledge"],
 ];
 export function AppFrame({
-  user,
+  user: pageUser,
   path,
   title,
   onSearch,
@@ -57,6 +65,12 @@ export function AppFrame({
   hideMobileSearch?: boolean;
   children: ReactNode;
 }) {
+  const sessionUser = useSyncExternalStore(
+    navigationSession.subscribe,
+    navigationSession.getSnapshot,
+    navigationSession.getServerSnapshot,
+  );
+  const user = sessionUser || pageUser;
   const [collapsed, setCollapsed] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const inbox = useNotifications(user, notifications);

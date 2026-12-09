@@ -22,10 +22,13 @@ def column_name(number):
     return name
 
 
-def sheet(rows):
+def sheet(rows, text_columns=0):
     result = [
-        f'<worksheet xmlns="{NS}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><sheetData>'
+        f'<worksheet xmlns="{NS}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews>'
     ]
+    if text_columns:
+        result.append(f'<cols><col min="1" max="{text_columns}" width="26" customWidth="1" style="1"/></cols>')
+    result.append("<sheetData>")
     for n, row in enumerate(rows, 1):
         cells = []
         for col, value in enumerate(row, 1):
@@ -41,13 +44,18 @@ def sheet(rows):
     return "".join(result)
 
 
-def workbook(sheets):
+def workbook(sheets, text_sheets=None):
+    text_sheets = text_sheets or {}
     output = BytesIO()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
         overrides = "".join(
             f'<Override PartName="/xl/worksheets/sheet{n}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
             for n in range(1, len(sheets) + 1)
         )
+        if text_sheets:
+            overrides += (
+                '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+            )
         archive.writestr(
             "[Content_Types].xml",
             '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
@@ -67,10 +75,16 @@ def workbook(sheets):
             f'<Relationship Id="rId{n}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{n}.xml"/>'
             for n in range(1, len(sheets) + 1)
         )
+        if text_sheets:
+            relationships += '<Relationship Id="styles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+            archive.writestr(
+                "xl/styles.xml",
+                f'<styleSheet xmlns="{NS}"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+            )
         archive.writestr(
             "xl/_rels/workbook.xml.rels",
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + relationships + "</Relationships>",
         )
-        for n, (_, rows) in enumerate(sheets, 1):
-            archive.writestr(f"xl/worksheets/sheet{n}.xml", sheet(rows))
+        for n, (name, rows) in enumerate(sheets, 1):
+            archive.writestr(f"xl/worksheets/sheet{n}.xml", sheet(rows, text_sheets.get(name, 0)))
     return output.getvalue()

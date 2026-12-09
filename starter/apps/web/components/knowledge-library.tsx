@@ -322,13 +322,15 @@ export function KnowledgeLibrary() {
 
         <div className={styles.layout}>
           <section className={styles.library} aria-label="Kết quả tri thức">
-            <SearchClassFilters
-              equipment={state.equipment || ""}
-              tag={state.tag || ""}
-              onChange={(key, value) =>
-                setState((s) => ({ ...s, [key]: value, page: 1 }))
-              }
-            />
+            <div className={styles.classification}>
+              <SearchClassFilters
+                equipment={state.equipment || ""}
+                tag={state.tag || ""}
+                onChange={(key, value) =>
+                  setState((s) => ({ ...s, [key]: value, page: 1 }))
+                }
+              />
+            </div>
             <form
               role="search"
               className={styles.search}

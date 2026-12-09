@@ -15,6 +15,7 @@ from app.incident_records import router as incident_router
 from app.training_authoring import router as training_authoring_router
 from app.notifications import router as notifications_router
 from app.administration import router as administration_router
+from app.user_import import router as user_import_router
 from app.document_versions import router as document_versions_router
 from app.draft_files import router as draft_files_router
 from app.incident_guides import router as incident_guides_router
@@ -130,6 +131,7 @@ def create_app():
     app.include_router(training_authoring_router)
     app.include_router(notifications_router)
     app.include_router(administration_router)
+    app.include_router(user_import_router)
     app.include_router(document_versions_router)
     app.include_router(draft_files_router)
     app.include_router(incident_guides_router)

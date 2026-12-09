@@ -1,3 +1,5 @@
+import { navigationSession } from "./navigation-session";
+
 export type Role = { code: string; scope_department_id: string | null };
 export type User = {
   id: string;
@@ -92,6 +94,7 @@ export async function api<T>(
   options: RequestInit = {},
   csrf?: string,
 ): Promise<T> {
+  const generation = navigationSession.getGeneration();
   const response = await fetch(`/api/v1${path}`, {
     ...options,
     credentials: "same-origin",
@@ -105,10 +108,27 @@ export async function api<T>(
     },
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok)
+  if (!response.ok) {
+    if (
+      response.status === 401 &&
+      generation === navigationSession.getGeneration()
+    )
+      navigationSession.clear();
     throw new ApiError(
       response.status,
       data.error?.message || "Không thể kết nối hệ thống. Vui lòng thử lại.",
     );
+  }
+  if (path === "/auth/login") {
+    navigationSession.clear();
+    navigationSession.update(data as User);
+  } else if (["/auth/logout", "/auth/password", "/auth/reset"].includes(path)) {
+    navigationSession.clear();
+  } else if (
+    path === "/auth/me" &&
+    generation === navigationSession.getGeneration()
+  ) {
+    navigationSession.update(data as User);
+  }
   return data as T;
 }
