@@ -20,6 +20,7 @@ import {
   type LearningItem,
 } from "./learning-model";
 import { LessonMedia, CourseCertificate } from "./training-media";
+import { YouTubeLesson, youtubeVideoId } from "./youtube-lesson";
 import styles from "./course-detail.module.css";
 
 const expired = "/login?reason=session-expired";
@@ -316,74 +317,103 @@ export function CourseDetail() {
                 <h2 id="lessons-title" className={styles.sectionTitle}>
                   Bài học ({course.total_lessons ?? course.lessons.length})
                 </h2>
-                {course.lessons.map((lesson, i) => (
-                  <article
-                    key={lesson.id}
-                    className={`${styles.card} ${styles.lesson}`}
-                    data-done={lesson.completed}
-                    aria-labelledby={`lesson-${lesson.id}`}
-                  >
-                    <h3 id={`lesson-${lesson.id}`}>
-                      <span className={styles.num}>
-                        {lesson.completed ? <Glyph d={glyphs.check} /> : i + 1}
-                      </span>
-                      {lesson.title}
-                    </h3>
-                    <p>{lesson.duration_minutes || 0} phút dự kiến</p>
-                    {(!course.starts_at ||
-                      Date.parse(course.starts_at) <= clock) && (
-                      <LessonMedia
-                        versionId={course.course_version_id}
-                        lessonId={lesson.id}
-                      />
-                    )}
-                    {articleSections(lesson.body).map((s, j) => (
-                      <div key={j} className={styles.lessonBody}>
-                        {s.title !== "Nội dung" && <h4>{s.title}</h4>}
-                        {s.blocks.map((b, k) =>
-                          b.type === "p" ? (
-                            <p key={k}>{b.text}</p>
-                          ) : b.type === "ul" ? (
-                            <ul key={k}>
-                              {b.items.map((t, x) => (
-                                <li key={x}>{t}</li>
-                              ))}
-                            </ul>
-                          ) : b.type === "ol" ? (
-                            <ol key={k}>
-                              {b.items.map((t, x) => (
-                                <li key={x}>{t}</li>
-                              ))}
-                            </ol>
-                          ) : null,
-                        )}
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      className={
-                        lesson.completed ? styles.doneButton : styles.secondary
-                      }
-                      disabled={
-                        busy ||
-                        lesson.completed ||
-                        (!!course.starts_at &&
-                          Date.parse(course.starts_at) > clock)
-                      }
-                      onClick={() =>
-                        act(
-                          `/my/learning/${id}/lessons/${lesson.id}/complete`,
-                          null,
-                          (r) => r.message || "Đã ghi nhận hoàn thành bài học.",
-                        )
-                      }
+                {course.lessons.map((lesson, i) => {
+                  const { youtube_url, ...body } = lesson.body;
+                  const video = youtubeVideoId(youtube_url);
+                  const lessonOpen =
+                    !course.starts_at || Date.parse(course.starts_at) <= clock;
+                  return (
+                    <article
+                      key={lesson.id}
+                      className={`${styles.card} ${styles.lesson}`}
+                      data-done={lesson.completed}
+                      aria-labelledby={`lesson-${lesson.id}`}
                     >
-                      {lesson.completed
-                        ? "Đã hoàn thành bài học"
-                        : "Tôi đã hoàn thành bài học này"}
-                    </button>
-                  </article>
-                ))}
+                      <h3 id={`lesson-${lesson.id}`}>
+                        <span className={styles.num}>
+                          {lesson.completed ? (
+                            <Glyph d={glyphs.check} />
+                          ) : (
+                            i + 1
+                          )}
+                        </span>
+                        {lesson.title}
+                      </h3>
+                      <p>{lesson.duration_minutes || 0} phút dự kiến</p>
+                      {lessonOpen && (
+                        <>
+                          {video && (
+                            <YouTubeLesson id={video} title={lesson.title} />
+                          )}
+                          <LessonMedia
+                            versionId={course.course_version_id}
+                            lessonId={lesson.id}
+                          />
+                        </>
+                      )}
+                      {articleSections(body).map((s, j) => (
+                        <div key={j} className={styles.lessonBody}>
+                          {s.title !== "Nội dung" && <h4>{s.title}</h4>}
+                          {s.blocks.map((b, k) => {
+                            const legacyVideo =
+                              lessonOpen &&
+                              b.type === "p" &&
+                              youtubeVideoId(b.text);
+                            if (legacyVideo)
+                              return legacyVideo === video ? null : (
+                                <YouTubeLesson
+                                  key={k}
+                                  id={legacyVideo}
+                                  title={lesson.title}
+                                />
+                              );
+                            return b.type === "p" ? (
+                              <p key={k}>{b.text}</p>
+                            ) : b.type === "ul" ? (
+                              <ul key={k}>
+                                {b.items.map((t, x) => (
+                                  <li key={x}>{t}</li>
+                                ))}
+                              </ul>
+                            ) : b.type === "ol" ? (
+                              <ol key={k}>
+                                {b.items.map((t, x) => (
+                                  <li key={x}>{t}</li>
+                                ))}
+                              </ol>
+                            ) : null;
+                          })}
+                        </div>
+                      ))}
+                      <button
+                        type="button"
+                        className={
+                          lesson.completed
+                            ? styles.doneButton
+                            : styles.secondary
+                        }
+                        disabled={
+                          busy ||
+                          lesson.completed ||
+                          (!!course.starts_at &&
+                            Date.parse(course.starts_at) > clock)
+                        }
+                        onClick={() =>
+                          act(
+                            `/my/learning/${id}/lessons/${lesson.id}/complete`,
+                            null,
+                            (r) =>
+                              r.message || "Đã ghi nhận hoàn thành bài học.",
+                          )
+                        }
+                      >
+                        {lesson.completed
+                          ? "Đã hoàn thành bài học"
+                          : "Tôi đã hoàn thành bài học này"}
+                      </button>
+                    </article>
+                  );
+                })}
               </section>
 
               <section

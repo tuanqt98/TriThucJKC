@@ -302,6 +302,9 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
     .filter({ has: page.locator("strong", { hasText: title }) })
     .click();
   await page.getByLabel("Thời lượng bài 1", { exact: true }).fill("8");
+  await page
+    .getByLabel("Link YouTube bài 1", { exact: true })
+    .fill("https://youtu.be/bTqVqk7FSmY");
   await page.getByRole("button", { name: "Lưu khóa học", exact: true }).click();
   const upload = page.getByLabel(/^Tải học liệu /);
   await expect(upload).toBeEnabled();
@@ -364,11 +367,24 @@ test("Đào tạo: học liệu, thời lượng, lịch mở học và chứng 
     ),
   ).toBeVisible();
   await expect(page.getByRole("img", { name: "logo.jpg" })).toHaveCount(0);
+  const youtubePlayer = page.locator('iframe[title^="Video YouTube"]');
+  await expect(youtubePlayer).toHaveCount(0);
   await login(page, member.username);
   const assignment = (
     await (await page.request.get("/api/v1/my/learning")).json()
   ).find((a: { title: string }) => a.title === title);
+  await page.route("https://www.youtube-nocookie.com/embed/**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<p>Video YouTube DEMO</p>",
+    }),
+  );
   await page.goto(`/learning/${assignment.id}`);
+  await expect(youtubePlayer).toHaveAttribute(
+    "src",
+    "https://www.youtube-nocookie.com/embed/bTqVqk7FSmY?playsinline=1",
+  );
+  await expect(youtubePlayer).toBeVisible();
   await expect(
     page.getByText("Thời lượng dự kiến: 8 phút.", { exact: true }),
   ).toBeVisible();

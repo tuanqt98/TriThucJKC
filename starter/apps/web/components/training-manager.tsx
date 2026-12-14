@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LessonMedia } from "./training-media";
+import { YouTubeLesson, youtubeVideoId } from "./youtube-lesson";
 import { api, type User } from "./api";
 import { useManagement } from "./use-management";
 import { AppFrame } from "./app-frame";
@@ -268,7 +269,7 @@ function CourseEditor({
                 <label>
                   Nội dung bài {k + 1}
                   <textarea
-                    required
+                    required={!youtubeVideoId(l.body.youtube_url)}
                     rows={4}
                     value={String(l.body.text || "")}
                     onChange={(e) =>
@@ -285,6 +286,41 @@ function CourseEditor({
                     }
                   />
                 </label>
+                <label>
+                  Link YouTube bài {k + 1}
+                  <input
+                    type="url"
+                    aria-describedby={`youtube-help-${k}`}
+                    maxLength={2048}
+                    placeholder="https://www.youtube.com/watch?v=…"
+                    value={
+                      typeof l.body.youtube_url === "string"
+                        ? l.body.youtube_url
+                        : ""
+                    }
+                    onChange={(e) => {
+                      const url = e.currentTarget.value;
+                      e.currentTarget.setCustomValidity(
+                        url && !youtubeVideoId(url)
+                          ? "Nhập đường dẫn HTTPS của một video YouTube."
+                          : "",
+                      );
+                      setLessons((rows) =>
+                        rows.map((lesson, index) =>
+                          index === k
+                            ? {
+                                ...lesson,
+                                body: { ...lesson.body, youtube_url: url },
+                              }
+                            : lesson,
+                        ),
+                      );
+                    }}
+                  />
+                </label>
+                <small id={`youtube-help-${k}`}>
+                  Video cần bật tính năng cho phép nhúng trên YouTube.
+                </small>
                 <label>
                   Thời lượng bài {k + 1} (phút)
                   <input
@@ -443,14 +479,16 @@ function CourseEditor({
               Lưu khóa học để áp dụng nội dung trước khi tải hoặc xóa học liệu.
             </p>
           )}
-          {v.lessons.map(
-            (lesson, index) =>
+          {v.lessons.map((lesson, index) => {
+            const video = youtubeVideoId(lesson.body.youtube_url);
+            return (
               lesson.id && (
                 <div key={lesson.id}>
                   <h4>
                     {index + 1}. {lesson.title} · {lesson.duration_minutes || 0}{" "}
                     phút
                   </h4>
+                  {video && <YouTubeLesson id={video} title={lesson.title} />}
                   <LessonMedia
                     versionId={v.version_id}
                     lessonId={lesson.id}
@@ -461,8 +499,9 @@ function CourseEditor({
                     onBusy={setMediaBusy}
                   />
                 </div>
-              ),
-          )}
+              )
+            );
+          })}
         </section>
         <div className={styles.workflowActions}>
           {v.can_edit && v.status === "DRAFT" && (

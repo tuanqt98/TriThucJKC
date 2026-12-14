@@ -186,13 +186,13 @@ export const guideSections: GuideSection[] = [
       "Soạn khóa học, duyệt phiên bản, giao người học và theo dõi tiến độ trong phạm vi được cấp.",
     steps: [
       "Vào Quản lý đào tạo, tạo/chọn bản nháp; nhập tiêu đề, bài học, thứ tự và thời lượng dự kiến.",
-      "Lưu khóa trước khi thêm ảnh, PDF hoặc video vào bài. Soạn câu hỏi, lựa chọn, đáp án, điểm đạt và số lượt theo yêu cầu đào tạo đã được thống nhất.",
+      "Dán đường dẫn vào ô Link YouTube của bài học rồi lưu để người học phát ngay trong JKC. Với tệp ảnh, PDF hoặc video, lưu khóa trước khi tải tệp lên. Soạn câu hỏi, lựa chọn, đáp án, điểm đạt và số lượt theo yêu cầu đào tạo.",
       "Gửi duyệt; người duyệt đúng phạm vi, khác tác giả, kiểm tra nội dung và cấu hình bài thi trước khi phê duyệt.",
       "Chọn phiên bản được duyệt, giao người/bộ phận, nhập Mở học từ và Hạn hoàn thành. Không đặt ngày mở sau hạn.",
       "Theo dõi tiến độ và kết quả theo bộ lọc. Khi cần sửa khóa đã ban hành, tạo phiên bản mới để giữ nguyên học liệu, kết quả và lịch sử cũ.",
     ],
     notes: [
-      "Ảnh/PDF tối đa 10 MiB; video MP4/WebM tối đa 50 MiB. Video chưa tự chuyển mã: nếu không phát được, kiểm tra định dạng với người phụ trách. Giao lại cùng người/phiên bản không ghi đè lịch hoặc tiến độ đã có.",
+      "Video YouTube cần cho phép nhúng và thiết bị học cần kết nối được với YouTube. Quyền giao khóa trong JKC chỉ giới hạn bài học trên JKC. Tệp ảnh/PDF tối đa 10 MiB, tệp MP4/WebM tối đa 50 MiB. Giao lại cùng người và phiên bản sẽ giữ lịch và tiến độ đã có.",
     ],
   },
   {

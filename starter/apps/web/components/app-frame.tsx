@@ -8,9 +8,11 @@ import {
   type FormEvent,
 } from "react";
 import { Icon } from "./icon";
+import { BrandLogo } from "./brand-logo";
 import { hasRole, type User } from "./api";
 import { navigationSession } from "./navigation-session";
 import styles from "./app-frame.module.css";
+import { useSeasonalTheme } from "./seasonal-theme";
 import {
   useNotifications,
   NotificationBadge,
@@ -71,6 +73,7 @@ export function AppFrame({
     navigationSession.getServerSnapshot,
   );
   const user = sessionUser || pageUser;
+  const { season } = useSeasonalTheme();
   const [collapsed, setCollapsed] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const inbox = useNotifications(user, notifications);
@@ -123,7 +126,10 @@ export function AppFrame({
     notificationTrigger.current?.focus();
   };
   return (
-    <div className={`${styles.frame} ${collapsed ? styles.collapsed : ""}`}>
+    <div
+      className={`${styles.frame} ${collapsed ? styles.collapsed : ""}`}
+      data-season={season}
+    >
       <a className="skip" href="#main">
         Chuyển đến nội dung
       </a>
@@ -133,7 +139,7 @@ export function AppFrame({
           href="/"
           aria-label="Tri Thức JKC — Trang chủ"
         >
-          <strong className={styles.mark}>JKC</strong>
+          <BrandLogo className={styles.brandLogo} />
           <span>
             <b>TRI THỨC JKC</b>
             <small>Cổng tri thức nội bộ ngành in</small>
@@ -214,12 +220,13 @@ export function AppFrame({
               <path d="M3 5h18M3 12h10M3 19h18m-5-10 3 3-3 3" />
             </svg>
           </button>
-          <Link className={styles.mobileBrand} href="/">
-            <strong className={styles.mark}>JKC</strong>
-            <span>
-              <b>Tri Thức JKC</b>
-              <small>Cổng tri thức nội bộ ngành in</small>
-            </span>
+          <Link
+            className={styles.mobileBrand}
+            href="/"
+            aria-label="Tri Thức JKC — Trang chủ"
+          >
+            <BrandLogo className={styles.brandLogo} />
+            <b>Tri Thức JKC</b>
           </Link>
           <span className={styles.pageTitle}>{title}</span>
           <form
