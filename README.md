@@ -24,6 +24,8 @@ Hồ sơ sự cố đã nối giải pháp được xác minh → bản nháp h�
 
 ## Chạy staging HTTPS cô lập
 
+Nếu dùng chung máy Windows Server với ứng dụng khác, xem [bộ cài Windows staging](deploy/windows/README.md) để kiểm tra cổng, build ZIP/SHA-256 và triển khai bằng dịch vụ riêng.
+
 Cần Docker Compose 2.24.4+, RAM đủ cho ClamAV và Node build. Trên máy đang có ứng dụng khác, chọn project/port riêng, ví dụ 18080/18443; không dùng volume/database cũ mà chưa có backup và đối chiếu schema.
 
 ```sh

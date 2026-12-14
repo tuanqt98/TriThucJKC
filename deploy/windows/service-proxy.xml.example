@@ -1,0 +1,19 @@
+<service>
+  <id>TriThucJKC-Proxy</id>
+  <name>TriThucJKC-Proxy</name>
+  <executable>C:\TriThucJKC\tools\caddy.exe</executable>
+  <arguments>run --config "C:\TriThucJKC\config\Caddyfile" --adapter caddyfile</arguments>
+  <workingdirectory>C:\TriThucJKC</workingdirectory>
+  <env name="XDG_DATA_HOME" value="C:\TriThucJKC\proxy-data" />
+  <env name="XDG_CONFIG_HOME" value="C:\TriThucJKC\proxy-config" />
+  <env name="JKC_APP_HOST" value="jkc-staging.example.internal" />
+  <env name="JKC_BIND_ADDRESS" value="127.0.0.1" />
+  <env name="JKC_HTTPS_PORT" value="18443" />
+  <env name="JKC_API_PORT" value="18100" />
+  <env name="JKC_WEB_PORT" value="18101" />
+  <startmode>Manual</startmode>
+  <stoptimeout>30 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <logpath>C:\TriThucJKC\logs</logpath>
+  <log mode="roll" />
+</service>

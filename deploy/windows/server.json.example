@@ -1,0 +1,8 @@
+{
+  "apiPort": 18100,
+  "webPort": 18101,
+  "postgresPort": 15432,
+  "nodeExecutable": "C:/TriThucJKC/tools/node22/node.exe",
+  "pgDumpExecutable": "C:/TriThucJKC/tools/postgresql/bin/pg_dump.exe",
+  "origin": "https://jkc-staging.example.internal:18443"
+}

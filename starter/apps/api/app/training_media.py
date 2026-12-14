@@ -17,6 +17,7 @@ from app.config import settings
 from app.permissions import current_user, fail
 from app.files import scanner, Scanner, filename_safe, normalize
 from app.training_authoring import CourseVersionInput
+from app.private_storage import create_blob, open_blob
 
 router = APIRouter(prefix="/api/v1", tags=["Training media and certificates"])
 
@@ -120,8 +121,8 @@ def upload(
     root = settings().file_storage_path.resolve()
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = root / key
+    fd = create_blob(path)
     try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         with os.fdopen(fd, "wb") as stream:
             stream.write(data)
             stream.flush()
@@ -163,7 +164,7 @@ def download(id: UUID, user=Depends(current_user), conn=DB):
         fail(503, "FILE_UNAVAILABLE", "Tệp chưa sẵn sàng.")
     path = settings().file_storage_path.resolve() / row["storage_key"]
     try:
-        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        fd = open_blob(path)
         with os.fdopen(fd, "rb") as stream:
             info = os.fstat(stream.fileno())
             if not stat.S_ISREG(info.st_mode) or info.st_size != row["byte_size"]:

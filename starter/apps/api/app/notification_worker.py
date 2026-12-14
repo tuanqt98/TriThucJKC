@@ -2,6 +2,7 @@
 
 import logging
 import signal
+import tempfile
 import threading
 from pathlib import Path
 from app.db import connection
@@ -18,7 +19,7 @@ def run():
         try:
             with connection() as conn:
                 conn.execute("SELECT jkc_refresh_due_notifications()")
-            Path("/tmp/jkc-notifications-heartbeat").touch()
+            (Path(tempfile.gettempdir()) / "jkc-notifications-heartbeat").touch()
             log.info("Reminder scan completed")
         except Exception:
             # Do not log connection strings, user data or driver input values.

@@ -1,0 +1,13 @@
+<service>
+  <!-- One copy per service. Set id/name to TriThucJKC-Api, TriThucJKC-Web, or TriThucJKC-Worker and change -Service accordingly. -->
+  <id>TriThucJKC-Api</id>
+  <name>TriThucJKC-Api</name>
+  <executable>C:\Program Files\PowerShell\7\pwsh.exe</executable>
+  <arguments>-NoProfile -NonInteractive -File "C:\TriThucJKC\ops\start-app.ps1" -Root "C:\TriThucJKC" -Service api</arguments>
+  <workingdirectory>C:\TriThucJKC</workingdirectory>
+  <startmode>Manual</startmode>
+  <stoptimeout>30 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <logpath>C:\TriThucJKC\logs</logpath>
+  <log mode="roll" />
+</service>

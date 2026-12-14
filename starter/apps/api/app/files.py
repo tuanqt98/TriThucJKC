@@ -20,6 +20,7 @@ from pypdf import PdfReader, PdfWriter
 from app.config import settings
 from app.db import DB
 from app.permissions import current_user, fail, READ_ACL, acl_params
+from app.private_storage import create_blob, open_blob
 
 router = APIRouter(prefix="/api/v1", tags=["Files"])
 Image.MAX_IMAGE_PIXELS = 20_000_000
@@ -216,8 +217,8 @@ def upload(id: UUID, request: Request, file: UploadFile = File(...), user=Depend
     root = settings().file_storage_path.resolve()
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = root / key
+    fd = create_blob(path)
     try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         with os.fdopen(fd, "wb") as stream:
             stream.write(data)
             stream.flush()
@@ -249,7 +250,7 @@ def download(id: UUID, user=Depends(current_user), conn=DB):
     if not re.fullmatch(r"[a-f0-9]{32}", row["storage_key"]):
         fail(503, "FILE_UNAVAILABLE", "Tệp chưa sẵn sàng.")
     try:
-        fd = os.open(settings().file_storage_path.resolve() / row["storage_key"], os.O_RDONLY | os.O_NOFOLLOW)
+        fd = open_blob(settings().file_storage_path.resolve() / row["storage_key"])
         with os.fdopen(fd, "rb") as stream:
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                 raise OSError("Not regular file")
