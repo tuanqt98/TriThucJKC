@@ -15,6 +15,7 @@ import {
 import { Icon } from "./icon";
 import { AppFrame } from "./app-frame";
 import { DashboardFidelity, DashboardHero } from "./dashboard-fidelity";
+import { ThemeControl } from "./seasonal-hero";
 import dashboardStyles from "./dashboard-fidelity.module.css";
 import { AttachmentsPanel, ReadingPanel, CoursePlayer } from "./sprint01";
 
@@ -226,9 +227,12 @@ export function Workspace({
       }}
     >
       <main id="main" className={dashboardStyles.main}>
-        <div className={dashboardStyles.demoNotice}>
-          <span className="demo-dot" /> Môi trường DEMO · Nội dung minh họa,
-          chưa phải tài liệu vận hành được ban hành.
+        <div className={dashboardStyles.pageTools}>
+          <div className={dashboardStyles.demoNotice}>
+            <span className="demo-dot" /> Môi trường DEMO · Nội dung minh họa,
+            chưa phải tài liệu vận hành được ban hành.
+          </div>
+          {path === "/" && <ThemeControl />}
         </div>
         {path === "/" ? (
           <DashboardHero />

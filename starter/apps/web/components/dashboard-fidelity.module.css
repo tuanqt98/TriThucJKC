@@ -8,6 +8,25 @@
   color: var(--muted);
   margin-bottom: 10px;
 }
+.pageTools:has(select) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.pageTools:has(select) .demoNotice {
+  margin: 0;
+}
+@media (max-width: 360px) {
+  .pageTools:has(select) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .pageTools:has(select) .demoNotice {
+    flex-basis: 100%;
+  }
+}
 .hero {
   border-radius: 12px;
   min-height: 164px;
@@ -513,6 +532,10 @@
   }
   .main .demoNotice {
     font-size: 8px;
+    margin-bottom: 8px;
+  }
+  .pageTools:has(select) {
+    gap: 8px;
     margin-bottom: 8px;
   }
   .hero {

@@ -1,0 +1,11 @@
+.player {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  margin-block: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+}

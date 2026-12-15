@@ -7,7 +7,7 @@
 - Quản trị kỹ thuật vào `/admin/taxonomy` để thêm thẻ hoặc thiết bị, chọn công đoạn của máy. Danh mục chỉ thêm mới; mã máy duy nhất, thẻ trùng tên không dấu được dùng lại.
 - Tác giả vào `/workspace`, chọn bản nháp, gắn thiết bị và các thẻ, lưu rồi gửi duyệt. Bản đã ban hành giữ nguyên phân loại; phiên bản mới kế thừa để chỉnh sửa. Tài liệu có cùng các trường này trong trình biên soạn tài liệu.
 - `/knowledge` và `/documents` tìm không phân biệt dấu tiếng Việt, lọc thiết bị/thẻ, công đoạn hoặc các bộ lọc hiện có. API `/api/v1/library` trả một trang cùng tổng số và danh mục lọc trong một snapshot SQL. Không tải toàn bộ nội dung về trình duyệt để phân trang.
-- `/learning/manage`: mỗi bài có thời lượng dự kiến theo phút. Lưu khóa học trước khi tải ảnh JPEG/PNG, PDF hoặc video MP4/WebM vào bài. Ảnh hiển thị trực tiếp, video phát bằng trình duyệt, PDF có liên kết tải riêng tư.
+- `/learning/manage`: mỗi bài có thời lượng dự kiến theo phút. Dán đường dẫn vào **Link YouTube** rồi lưu để phát video nhúng trong bài. Thiết bị học cần kết nối được với YouTube và video cần cho phép nhúng. Lưu khóa học trước khi tải ảnh JPEG/PNG, PDF hoặc video MP4/WebM vào bài. Ảnh hiển thị trực tiếp, video phát bằng trình duyệt, PDF có liên kết tải riêng tư.
 - Trưởng bộ phận duyệt khóa rồi giao người học/bộ phận với **Mở học từ** và **Hạn hoàn thành**. Trước lịch mở, người học thấy lịch và thời lượng, chưa xem nội dung/tệp, đánh dấu hoàn thành hoặc làm bài thi. Không nhập thời điểm mở sau hạn hoàn thành.
 - Khi hoàn thành tất cả bài và thi đạt, người học bấm **Nhận chứng nhận hoàn thành**. Chứng nhận lưu tên học viên, khóa, phiên bản, điểm, thời điểm hoàn thành/cấp và mã riêng; có **In / Lưu PDF** qua trình duyệt. Chỉ học viên và trưởng bộ phận đúng phạm vi xem được.
 
@@ -21,7 +21,7 @@ Tệp nằm ngoài public webroot, dùng khóa ngẫu nhiên, kiểm tra MIME/đ
 
 ## Giới hạn hiện tại
 
-- Không chuyển mã/nén video, không bảo đảm mọi codec trong MP4/WebM phát được trên mọi trình duyệt. Nên dùng MP4 H.264 hoặc WebM VP9 phù hợp thiết bị. Chưa có dịch vụ streaming ngoài hoặc phụ đề tự động.
+- Không chuyển mã/nén video, không bảo đảm mọi codec trong MP4/WebM phát được trên mọi trình duyệt. Nên dùng MP4 H.264 hoặc WebM VP9 phù hợp thiết bị. Video nhúng lưu trên YouTube và quyền xem trên YouTube do chủ video quản lý. JKC chưa hỗ trợ tạo phụ đề tự động.
 - Thời lượng là ước tính do tác giả nhập, chưa đo thời gian xem hay bắt buộc xem hết video.
 - Lịch nằm trên thẻ khóa học và trang học; chưa có lịch tuần/tháng hay lớp trực tiếp. Lịch được lưu lúc giao mới. Giao lại cùng người và phiên bản không ghi đè lịch/tiến độ cũ.
 - Chứng nhận là hoàn thành đào tạo nội bộ, không phải chứng chỉ được công nhận bên ngoài, chưa ký số hay cung cấp xác minh công khai. Bản PDF dùng chức năng in của trình duyệt.

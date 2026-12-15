@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore, type FormEvent } from "react";
 import { Icon } from "./icon";
+import { BrandLogo } from "./brand-logo";
 import styles from "./login-fidelity.module.css";
 
 const rememberedNameKey = "jkc.login.username.v1";
@@ -159,14 +159,7 @@ export function LoginFidelity({
       </section>
       <section className={styles.panel} aria-label="Đăng nhập Tri Thức JKC">
         <div className={styles.brand}>
-          <Image
-            src="/images/login-approved/logo.jpg"
-            alt="IN NHAT THAN — Tri Thức JKC"
-            width={959}
-            height={339}
-            priority
-            unoptimized
-          />
+          <BrandLogo alt="INNHATHAN — Tri Thức JKC" priority />
         </div>
         <div className={styles.formSection}>
           <header className={styles.welcome}>

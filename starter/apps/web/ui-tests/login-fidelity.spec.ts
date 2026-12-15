@@ -5,12 +5,19 @@ test("UI-01: assets thật, bố cục, nhớ tên và viewport bàn phím", asy
   await page.goto("/login");
   const user = page.getByLabel("Tên đăng nhập", { exact: true });
   await expect(user).toBeEnabled();
-  const logo = page.getByRole("img", { name: "IN NHAT THAN — Tri Thức JKC" });
+  const logo = page.getByRole("img", { name: "INNHATHAN — Tri Thức JKC" });
   await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute("src", "/images/brand/logo-innhathan.png");
+  await expect
+    .poll(() =>
+      logo.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
   const ratio = await logo.evaluate((e) => {
     const i = e as HTMLImageElement;
+    const { width, height } = i.getBoundingClientRect();
     return {
-      render: i.width / i.height,
+      render: width / height,
       natural: i.naturalWidth / i.naturalHeight,
     };
   });

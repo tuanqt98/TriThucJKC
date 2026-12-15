@@ -4,6 +4,8 @@ import Image from "next/image";
 import { publicIllustrationLoader } from "../lib/public-illustration-loader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { SeasonalHero } from "./seasonal-hero";
+import { useSeasonalTheme } from "./seasonal-theme";
 import {
   api,
   ApiError,
@@ -45,6 +47,9 @@ const processImages: Record<string, string> = {
 const featuredImages = ["offset", "quality", "flexo"];
 
 export function DashboardHero() {
+  const { season } = useSeasonalTheme();
+  if (season !== "standard")
+    return <SeasonalHero key={season} season={season} />;
   return (
     <section className={styles.hero}>
       <div className={styles.heroSymbol} aria-hidden="true" />
